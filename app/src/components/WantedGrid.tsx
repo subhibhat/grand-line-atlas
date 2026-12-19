@@ -57,12 +57,13 @@ export function WantedGrid({
               id="charSort"
               aria-label="เรียงลำดับตัวละคร"
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as 'default' | 'bounty_desc' | 'name')}
-            >
-              <option value="default">เรียง: ตัวละครหลักแนะนำ</option>
-              <option value="bounty_desc">เรียง: ค่าหัวสูงสุด → ต่ำสุด</option>
-              <option value="name">เรียง: ชื่อ (ก-ฮ / A-Z)</option>
-            </Select>
+              onValueChange={(v) => setSortBy(v as 'default' | 'bounty_desc' | 'name')}
+              options={[
+                { value: 'default', label: 'เรียง: ตัวละครหลักแนะนำ' },
+                { value: 'bounty_desc', label: 'เรียง: ค่าหัวสูงสุด → ต่ำสุด' },
+                { value: 'name', label: 'เรียง: ชื่อ (ก-ฮ / A-Z)' },
+              ]}
+            />
           </>
         }
       >
