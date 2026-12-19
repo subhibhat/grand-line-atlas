@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #06101f;
+  --color-foreground: #f8fafc;
+  --color-card: #0c1b33;
+  --color-card-foreground: #f8fafc;
+  --color-popover: #0e203d;
+  --color-popover-foreground: #f8fafc;
+  --color-primary: #eab308;
+  --color-primary-foreground: #1c1004;
+  --color-secondary: #15294a;
+  --color-secondary-foreground: #e2e8f0;
+  --color-muted: #11223e;
+  --color-muted-foreground: #94a3b8;
+  --color-accent: #1a3158;
+  --color-accent-foreground: #fef08a;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-border: rgba(234, 179, 8, 0.24);
+  --color-input: rgba(234, 179, 8, 0.28);
+  --color-ring: #eab308;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-image:
+      radial-gradient(circle at 85% 8%, rgba(234, 179, 8, 0.08) 0%, transparent 38%),
+      radial-gradient(circle at 12% 85%, rgba(220, 38, 38, 0.07) 0%, transparent 42%),
+      linear-gradient(180deg, #081529 0%, #050c18 100%);
+    min-height: 100vh;
+  }
+}
+
+.sea-chart-bg {
+  background-color: #07152b;
+  background-image:
+    linear-gradient(rgba(212, 160, 36, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 160, 36, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at center, #0e2444 0%, #050f20 85%);
+  background-size: 48px 48px, 48px 48px, 100% 100%;
+}
+
+.wanted-poster {
+  background: linear-gradient(165deg, #f6ead0 0%, #e7d3a6 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 0 26px rgba(139, 90, 43, 0.18);
+}
+
+.wanted-serif {
+  font-family: Georgia, "Times New Roman", serif;
+}

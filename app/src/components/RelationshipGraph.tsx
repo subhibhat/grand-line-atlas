@@ -1,0 +1,374 @@
+import React, { useEffect, useRef, useState } from 'react'
+import * as d3 from 'd3'
+import { RotateCcw, Compass } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import {
+  type AtlasData,
+  type Character,
+  type FactionId,
+  type RelType,
+  REL_META,
+  STATUS_META,
+  formatBountyTh,
+} from '@/types'
+import { cn } from '@/lib/utils'
+
+interface SimNode extends d3.SimulationNodeDatum, Character {
+  radius: number
+}
+
+interface SimLink extends d3.SimulationLinkDatum<SimNode> {
+  type: RelType
+  label: string
+}
+
+export function RelationshipGraph({
+  data,
+  onSelectCharacter,
+}: {
+  data: AtlasData
+  onSelectCharacter: (slug: string) => void
+}) {
+  const stageRef = useRef<HTMLDivElement>(null)
+  const svgRef = useRef<SVGSVGElement>(null)
+  const [activeFaction, setActiveFaction] = useState<'all' | FactionId>('all')
+  const [activeRels, setActiveRels] = useState<Set<RelType>>(
+    () => new Set(Object.keys(REL_META) as RelType[])
+  )
+  const [tooltip, setTooltip] = useState<{
+    x: number
+    y: number
+    html: React.ReactNode
+  } | null>(null)
+
+  const toggleRel = (rel: RelType) => {
+    setActiveRels((prev) => {
+      const next = new Set(prev)
+      if (next.has(rel)) {
+        if (next.size > 1) next.delete(rel)
+      } else {
+        next.add(rel)
+      }
+      return next
+    })
+  }
+
+  const resetView = () => {
+    setActiveFaction('all')
+    setActiveRels(new Set(Object.keys(REL_META) as RelType[]))
+  }
+
+  useEffect(() => {
+    const stage = stageRef.current
+    const svgEl = svgRef.current
+    if (!stage || !svgEl) return
+
+    const width = stage.clientWidth || 1100
+    const height = stage.clientHeight || 620
+
+    const svg = d3.select(svgEl)
+    svg.selectAll('*').remove()
+    svg.attr('viewBox', `0 0 ${width} ${height}`)
+
+    const defs = svg.append('defs')
+    const gZoom = svg.append('g')
+
+    const zoom = d3
+      .zoom<SVGSVGElement, unknown>()
+      .scaleExtent([0.25, 3.2])
+      .on('zoom', (event) => {
+        gZoom.attr('transform', event.transform.toString())
+      })
+    svg.call(zoom)
+
+    const nodes: SimNode[] = data.characters
+      .filter((c) => activeFaction === 'all' || c.faction === activeFaction)
+      .map((c) => ({ ...c, radius: 22 }))
+
+    const nodeIds = new Set(nodes.map((n) => n.slug))
+    const links: SimLink[] = data.relationships
+      .filter((l) => activeRels.has(l.type) && nodeIds.has(l.source) && nodeIds.has(l.target))
+      .map((l) => ({ source: l.source, target: l.target, type: l.type, label: l.label }))
+
+    const degree: Record<string, number> = {}
+    links.forEach((l) => {
+      const s = String(l.source)
+      const t = String(l.target)
+      degree[s] = (degree[s] || 0) + 1
+      degree[t] = (degree[t] || 0) + 1
+    })
+
+    nodes.forEach((n) => {
+      const deg = degree[n.slug] || 0
+      n.radius = Math.min(34, Math.max(18, 17 + deg * 1.4))
+      defs
+        .append('clipPath')
+        .attr('id', `clip-${n.slug}`)
+        .append('circle')
+        .attr('r', n.radius - 2.5)
+        .attr('cx', 0)
+        .attr('cy', 0)
+    })
+
+    const simulation = d3
+      .forceSimulation<SimNode>(nodes)
+      .force(
+        'link',
+        d3
+          .forceLink<SimNode, SimLink>(links)
+          .id((d) => d.slug)
+          .distance(115)
+          .strength(0.55)
+      )
+      .force('charge', d3.forceManyBody().strength(-340))
+      .force('center', d3.forceCenter(width / 2, height / 2))
+      .force('collide', d3.forceCollide<SimNode>().radius((d) => d.radius + 14))
+
+    const linkSel = gZoom
+      .append('g')
+      .attr('stroke-opacity', 0.55)
+      .selectAll('line')
+      .data(links)
+      .join('line')
+      .attr('stroke', (d) => REL_META[d.type]?.color || '#64748b')
+      .attr('stroke-width', 2)
+      .on('mouseenter', (event, d) => {
+        const rect = stage.getBoundingClientRect()
+        const s = d.source as SimNode
+        const t = d.target as SimNode
+        setTooltip({
+          x: event.clientX - rect.left + 12,
+          y: event.clientY - rect.top + 12,
+          html: (
+            <div>
+              <div className="font-semibold text-yellow-300">{d.label}</div>
+              <div className="text-slate-300 text-xs">
+                {s.name_th} ↔ {t.name_th}
+              </div>
+            </div>
+          ),
+        })
+      })
+      .on('mousemove', (event) => {
+        const rect = stage.getBoundingClientRect()
+        setTooltip((prev) =>
+          prev
+            ? { ...prev, x: event.clientX - rect.left + 12, y: event.clientY - rect.top + 12 }
+            : null
+        )
+      })
+      .on('mouseleave', () => setTooltip(null))
+
+    const nodeSel = gZoom
+      .append('g')
+      .selectAll<SVGGElement, SimNode>('g')
+      .data(nodes)
+      .join('g')
+      .style('cursor', 'pointer')
+      .call(
+        d3
+          .drag<SVGGElement, SimNode>()
+          .on('start', (event, d) => {
+            if (!event.active) simulation.alphaTarget(0.3).restart()
+            d.fx = d.x
+            d.fy = d.y
+          })
+          .on('drag', (event, d) => {
+            d.fx = event.x
+            d.fy = event.y
+          })
+          .on('end', (event, d) => {
+            if (!event.active) simulation.alphaTarget(0)
+            d.fx = null
+            d.fy = null
+          })
+      )
+      .on('mouseenter', (event, d) => {
+        const rect = stage.getBoundingClientRect()
+        const f = data.factions[d.faction]
+        const st = STATUS_META[d.status]
+        setTooltip({
+          x: event.clientX - rect.left + 12,
+          y: event.clientY - rect.top + 12,
+          html: (
+            <div className="space-y-0.5">
+              <div className="font-bold text-white">
+                {d.name_th} <span className="text-slate-400 font-normal">({d.name_en})</span>
+              </div>
+              <div className="text-xs" style={{ color: f?.color }}>
+                {f?.name_th} • <span className="text-slate-200">{st.label}</span>
+              </div>
+              <div className="text-xs font-semibold text-amber-300">
+                {formatBountyTh(d.bounty_num)}
+              </div>
+            </div>
+          ),
+        })
+      })
+      .on('mousemove', (event) => {
+        const rect = stage.getBoundingClientRect()
+        setTooltip((prev) =>
+          prev
+            ? { ...prev, x: event.clientX - rect.left + 12, y: event.clientY - rect.top + 12 }
+            : null
+        )
+      })
+      .on('mouseleave', () => setTooltip(null))
+      .on('click', (event, d) => {
+        event.stopPropagation()
+        const connected = new Set<string>([d.slug])
+        links.forEach((l) => {
+          const s = (l.source as SimNode).slug
+          const t = (l.target as SimNode).slug
+          if (s === d.slug) connected.add(t)
+          if (t === d.slug) connected.add(s)
+        })
+        nodeSel.attr('opacity', (n) => (connected.has(n.slug) ? 1 : 0.16))
+        linkSel
+          .attr('stroke-opacity', (l) => {
+            const s = (l.source as SimNode).slug
+            const t = (l.target as SimNode).slug
+            return s === d.slug || t === d.slug ? 0.95 : 0.06
+          })
+          .attr('stroke-width', (l) => {
+            const s = (l.source as SimNode).slug
+            const t = (l.target as SimNode).slug
+            return s === d.slug || t === d.slug ? 3 : 1.5
+          })
+        onSelectCharacter(d.slug)
+      })
+
+    nodeSel
+      .append('circle')
+      .attr('r', (d) => d.radius)
+      .attr('fill', '#07152b')
+      .attr('stroke', (d) => data.factions[d.faction]?.color || '#eab308')
+      .attr('stroke-width', 3)
+
+    nodeSel
+      .append('image')
+      .attr('href', (d) => d.face_url || d.image_url)
+      .attr('x', (d) => -(d.radius - 2.5))
+      .attr('y', (d) => -(d.radius - 2.5))
+      .attr('width', (d) => (d.radius - 2.5) * 2)
+      .attr('height', (d) => (d.radius - 2.5) * 2)
+      .attr('preserveAspectRatio', 'xMidYMid slice')
+      .attr('clip-path', (d) => `url(#clip-${d.slug})`)
+
+    nodeSel
+      .append('text')
+      .text((d) => d.name_th.split(' (')[0])
+      .attr('y', (d) => d.radius + 14)
+      .attr('text-anchor', 'middle')
+      .attr('fill', '#f1f5f9')
+      .attr('font-size', '11px')
+      .attr('font-weight', '600')
+      .style('pointer-events', 'none')
+      .style('text-shadow', '0 1px 4px #000')
+
+    svg.on('click', () => {
+      nodeSel.attr('opacity', 1)
+      linkSel.attr('stroke-opacity', 0.55).attr('stroke-width', 2)
+    })
+
+    simulation.on('tick', () => {
+      linkSel
+        .attr('x1', (d) => (d.source as SimNode).x ?? 0)
+        .attr('y1', (d) => (d.source as SimNode).y ?? 0)
+        .attr('x2', (d) => (d.target as SimNode).x ?? 0)
+        .attr('y2', (d) => (d.target as SimNode).y ?? 0)
+
+      nodeSel.attr('transform', (d) => `translate(${d.x ?? 0},${d.y ?? 0})`)
+    })
+
+    return () => {
+      simulation.stop()
+    }
+  }, [data, activeFaction, activeRels, onSelectCharacter])
+
+  return (
+    <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap gap-1.5">
+          <Button
+            size="sm"
+            variant={activeFaction === 'all' ? 'default' : 'outline'}
+            className="rounded-full"
+            onClick={() => setActiveFaction('all')}
+          >
+            ทั้งหมด ({data.characters.length})
+          </Button>
+          {Object.values(data.factions).map((f) => {
+            const count = data.characters.filter((c) => c.faction === f.id).length
+            const active = activeFaction === f.id
+            return (
+              <Button
+                key={f.id}
+                size="sm"
+                variant={active ? 'default' : 'outline'}
+                className="rounded-full"
+                onClick={() => setActiveFaction(f.id)}
+              >
+                <span
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{ backgroundColor: f.color }}
+                />
+                {f.name_th} ({count})
+              </Button>
+            )
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+          {(Object.entries(REL_META) as [RelType, { label: string; color: string }][]).map(
+            ([key, meta]) => {
+              const on = activeRels.has(key)
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => toggleRel(key)}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 rounded-md px-2 py-1 border border-transparent hover:border-border transition-opacity cursor-pointer',
+                    !on && 'opacity-35'
+                  )}
+                >
+                  <span
+                    className="h-1 w-3.5 rounded-full"
+                    style={{ backgroundColor: meta.color }}
+                  />
+                  <span>{meta.label}</span>
+                </button>
+              )
+            }
+          )}
+          <Button size="sm" variant="outline" onClick={resetView}>
+            <RotateCcw className="h-3.5 w-3.5" />
+            รีเซ็ตมุมมอง
+          </Button>
+        </div>
+      </div>
+
+      <div
+        ref={stageRef}
+        className="sea-chart-bg relative h-[calc(100vh-205px)] min-h-[540px] w-full overflow-hidden rounded-2xl border-2 border-primary/35 shadow-inner"
+      >
+        <div className="pointer-events-none absolute right-5 top-5 opacity-20">
+          <Compass className="h-24 w-24 text-yellow-400 animate-[spin_60s_linear_infinite]" strokeWidth={1.1} />
+        </div>
+        <svg ref={svgRef} className="relative z-10 h-full w-full cursor-grab active:cursor-grabbing" />
+        {tooltip && (
+          <div
+            className="pointer-events-none absolute z-30 max-w-[260px] rounded-xl border border-primary/70 bg-slate-950/95 px-3 py-2 text-xs shadow-2xl"
+            style={{ left: tooltip.x, top: tooltip.y }}
+          >
+            {tooltip.html}
+          </div>
+        )}
+        <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg border border-border bg-background/85 px-3 py-1.5 text-[11px] text-slate-300 backdrop-blur-sm">
+          🧭 ลากโหนดเพื่อจัดวาง • เลื่อนลูกกลิ้งเพื่อซูม • คลิกตัวละครเพื่อดูใบประกาศจับและประวัติ
+        </div>
+      </div>
+    </div>
+  )
+}

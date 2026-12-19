@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Line Atlas — แผนที่ความสัมพันธ์ &amp; ไทม์ไลน์ ONE PIECE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="vendor/d3.v7.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="28" height="28" fill="none">
+          <!-- Stylized Straw Hat -->
+          <ellipse cx="32" cy="40" rx="28" ry="8" fill="#facc15" stroke="#78350f" stroke-width="2.5"/>
+          <path d="M14 38 C14 20, 50 20, 50 38 Z" fill="#fde047" stroke="#78350f" stroke-width="2.5"/>
+          <path d="M15 33 Q32 37 49 33 L50 38 Q32 42 14 38 Z" fill="#dc2626"/>
+        </svg>
+      </div>
+      <div>
+        <h1>GRAND LINE ATLAS <span class="brand-sub-tag">ONE PIECE</span></h1>
+        <p>คู่มือความสัมพันธ์ สถานะตัวละคร &amp; ไทม์ไลน์สำหรับผู้เริ่มต้น (แปลไทยครบ • ข้อมูลจาก one-piece.com)</p>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" data-view="graph">🧭 แผนที่ความสัมพันธ์</button>
+      <button class="tab-btn" data-view="timeline">📜 ไทม์ไลน์ 20 ภาค</button>
+      <button class="tab-btn" data-view="characters">🏴‍☠️ ใบประกาศจับ &amp; สถานะ</button>
+    </nav>
+
+    <div class="search-wrap">
+      <input id="globalSearch" type="search" placeholder="ค้นหาตัวละคร (เช่น ลูฟี่, แชงค์ส, อิม)..." autocomplete="off" />
+      <div id="searchResults" class="search-dropdown hidden"></div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- VIEW 1: RELATIONSHIP GRAPH -->
+    <section id="view-graph" class="view active">
+      <div class="graph-toolbar">
+        <div class="filter-group" id="factionFilters"></div>
+        <div class="rel-legend">
+          <span class="legend-item" data-rel="crew"><i style="background:#ef4444"></i>กัปตัน/ลูกเรือ</span>
+          <span class="legend-item" data-rel="family"><i style="background:#f59e0b"></i>ครอบครัว/พี่น้อง</span>
+          <span class="legend-item" data-rel="ally"><i style="background:#10b981"></i>พันธมิตร/อาจารย์</span>
+          <span class="legend-item" data-rel="rival"><i style="background:#ec4899"></i>คู่ปรับ/ศัตรู</span>
+          <span class="legend-item" data-rel="gov"><i style="background:#a855f7"></i>องค์กร/ผู้บังคับบัญชา</span>
+          <button id="resetGraphBtn" class="btn-ghost">รีเซ็ตมุมมอง</button>
+        </div>
+      </div>
+
+      <div class="graph-stage">
+        <div class="compass-watermark" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="120" height="120" fill="none">
+            <circle cx="60" cy="60" r="52" stroke="#d4a024" stroke-width="1.2" stroke-dasharray="3 4"/>
+            <circle cx="60" cy="60" r="36" stroke="#d4a024" stroke-width="0.8"/>
+            <polygon points="60,6 66,54 60,60 54,54" fill="#d4a024"/>
+            <polygon points="60,114 66,66 60,60 54,66" fill="#d4a024" opacity="0.5"/>
+            <polygon points="6,60 54,54 60,60 54,66" fill="#d4a024" opacity="0.5"/>
+            <polygon points="114,60 66,54 60,60 66,66" fill="#d4a024" opacity="0.5"/>
+          </svg>
+        </div>
+        <svg id="graphSvg"></svg>
+        <div id="graphTooltip" class="tooltip hidden"></div>
+        <div class="graph-hint">🧭 ลากโหนดเพื่อจัดวาง • เลื่อนลูกกลิ้งเพื่อซูม • คลิกตัวละครเพื่อดูใบประกาศจับและประวัติ</div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: STORY TIMELINE -->
+    <section id="view-timeline" class="view">
+      <div class="section-header">
+        <div>
+          <h2>บันทึกการเดินเรือ 20 ภาค (Log Pose Timeline: East Blue → Elbaph)</h2>
+          <p>สรุปเรื่องราวทั้งหมดตั้งแต่ตอนแรกจนถึงภาคล่าสุด สำหรับคนที่ยังไม่เคยตามอ่านมาก่อน คลิกตัวละครในแต่ละภาคเพื่อดูรายละเอียดได้ทันที</p>
+        </div>
+        <div class="timeline-stats" id="timelineStats"></div>
+      </div>
+      <div id="timelineList" class="timeline-list"></div>
+    </section>
+
+    <!-- VIEW 3: CHARACTER STATUS & WANTED POSTERS -->
+    <section id="view-characters" class="view">
+      <div class="chars-toolbar">
+        <div class="status-filters" id="statusFilters">
+          <button class="pill active" data-status="all">สถานะทั้งหมด</button>
+          <button class="pill" data-status="alive">🟢 ยังมีชีวิต</button>
+          <button class="pill" data-status="deceased">⚫ เสียชีวิต</button>
+          <button class="pill" data-status="missing">🟡 หายสาบสูญ/หลบซ่อน</button>
+          <button class="pill" data-status="unknown">🟣 ไม่ทราบแน่ชัด</button>
+        </div>
+        <div class="sort-wrap">
+          <label for="charSort">เรียงตาม:</label>
+          <select id="charSort">
+            <option value="default">ตัวละครหลักแนะนำ</option>
+            <option value="bounty_desc">ค่าหัวสูงสุด → ต่ำสุด</option>
+            <option value="name">ชื่อ (ก-ฮ / A-Z)</option>
+          </select>
+        </div>
+      </div>
+      <div id="characterGrid" class="character-grid"></div>
+    </section>
+  </main>
+
+  <!-- CHARACTER DETAIL DRAWER -->
+  <aside id="charDrawer" class="drawer hidden" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel">
+      <button id="closeDrawerBtn" class="drawer-close" aria-label="ปิด">&times;</button>
+      <div id="drawerContent"></div>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

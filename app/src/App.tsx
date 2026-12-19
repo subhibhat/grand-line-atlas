@@ -1,0 +1,202 @@
+import { useEffect, useMemo, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Compass, ScrollText, Skull, Search } from 'lucide-react'
+import { Input } from '@/components/ui/input'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { RelationshipGraph } from '@/components/RelationshipGraph'
+import { StoryTimeline } from '@/components/StoryTimeline'
+import { WantedGrid } from '@/components/WantedGrid'
+import { CharacterSheet } from '@/components/CharacterSheet'
+import type { AtlasData, Character } from '@/types'
+
+export function App() {
+  const [data, setData] = useState<AtlasData | null>(null)
+  const [tab, setTab] = useState('graph')
+  const [query, setQuery] = useState('')
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null)
+
+  useEffect(() => {
+    fetch('/data.json')
+      .then((r) => r.json())
+      .then((d: AtlasData) => setData(d))
+  }, [])
+
+  const charMap = useMemo(() => {
+    const map = new Map<string, Character>()
+    data?.characters.forEach((c) => map.set(c.slug, c))
+    return map
+  }, [data])
+
+  const searchMatches = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    if (!q || !data) return []
+    return data.characters
+      .filter(
+        (c) =>
+          c.name_th.toLowerCase().includes(q) ||
+          c.name_en.toLowerCase().includes(q) ||
+          c.name_jp.toLowerCase().includes(q) ||
+          c.role_th.toLowerCase().includes(q)
+      )
+      .slice(0, 8)
+  }, [data, query])
+
+  if (!data) {
+    return (
+      <div className="grid min-h-screen place-items-center text-yellow-200">
+        <motion.div
+          animate={{ opacity: [0.5, 1, 0.5] }}
+          transition={{ duration: 1.4, repeat: Infinity }}
+        >
+          กำลังกางแผนที่ Grand Line...
+        </motion.div>
+      </div>
+    )
+  }
+
+  const selectedChar = selectedSlug ? charMap.get(selectedSlug) ?? null : null
+
+  return (
+    <div className="min-h-screen">
+      <header className="sticky top-0 z-40 border-b-2 border-primary/40 bg-[#06101f]/92 backdrop-blur-md shadow-xl">
+        <div className="mx-auto flex max-w-[1520px] flex-wrap items-center justify-between gap-3 px-5 py-3">
+          <div className="flex items-center gap-3">
+            <motion.div
+              whileHover={{ rotate: [-4, 4, -2, 0], scale: 1.06 }}
+              transition={{ duration: 0.35 }}
+              className="grid h-11 w-11 place-items-center rounded-xl border-2 border-primary bg-slate-900 shadow-md shadow-amber-500/20 cursor-pointer"
+            >
+              <svg viewBox="0 0 64 64" width="28" height="28" fill="none">
+                <ellipse cx="32" cy="40" rx="28" ry="8" fill="#facc15" stroke="#78350f" strokeWidth="2.5" />
+                <path d="M14 38 C14 20, 50 20, 50 38 Z" fill="#fde047" stroke="#78350f" strokeWidth="2.5" />
+                <path d="M15 33 Q32 37 49 33 L50 38 Q32 42 14 38 Z" fill="#dc2626" />
+              </svg>
+            </motion.div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="wanted-serif text-lg font-extrabold tracking-wider text-yellow-200">
+                  GRAND LINE ATLAS
+                </h1>
+                <span className="rounded bg-destructive px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-white">
+                  ONE PIECE
+                </span>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                คู่มือความสัมพันธ์ สถานะตัวละคร &amp; ไทม์ไลน์ (แปลไทยครบ • ข้อมูลจาก one-piece.com)
+              </p>
+            </div>
+          </div>
+
+          <Tabs value={tab} onValueChange={setTab} className="w-auto">
+            <TabsList>
+              <TabsTrigger value="graph">
+                <Compass className="h-3.5 w-3.5" />
+                แผนที่ความสัมพันธ์
+              </TabsTrigger>
+              <TabsTrigger value="timeline">
+                <ScrollText className="h-3.5 w-3.5" />
+                ไทม์ไลน์ 20 ภาค
+              </TabsTrigger>
+              <TabsTrigger value="characters">
+                <Skull className="h-3.5 w-3.5" />
+                ใบประกาศจับ &amp; สถานะ
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+
+          <div className="relative w-full sm:w-72">
+            <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="ค้นหาตัวละคร (เช่น ลูฟี่, แชงค์ส, อิม)..."
+              className="pl-9"
+            />
+            <AnimatePresence>
+              {query.trim() && (
+                <motion.div
+                  initial={{ opacity: 0, y: -6, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute left-0 right-0 top-11 z-50 max-h-80 overflow-y-auto rounded-xl border border-border bg-card shadow-2xl"
+                >
+                  {searchMatches.length ? (
+                    searchMatches.map((c) => (
+                      <motion.button
+                        key={c.slug}
+                        type="button"
+                        whileHover={{ x: 3, backgroundColor: 'rgba(234, 179, 8, 0.1)' }}
+                        onClick={() => {
+                          setSelectedSlug(c.slug)
+                          setQuery('')
+                        }}
+                        className="flex w-full items-center gap-2.5 border-b border-border/30 px-3 py-2 text-left cursor-pointer"
+                      >
+                        <img
+                          src={c.face_url || c.image_url}
+                          alt={c.name_th}
+                          className="h-8 w-8 rounded-full border border-primary/50 object-cover"
+                        />
+                        <div>
+                          <div className="text-sm font-semibold text-white">{c.name_th}</div>
+                          <div className="text-[11px] text-muted-foreground">
+                            {c.name_en} • {c.role_th}
+                          </div>
+                        </div>
+                      </motion.button>
+                    ))
+                  ) : (
+                    <div className="px-3 py-2.5 text-xs text-muted-foreground">
+                      ไม่พบตัวละครที่ค้นหา
+                    </div>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-[1520px] px-5 py-5 pb-12">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={tab}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+          >
+            {tab === 'graph' && (
+              <RelationshipGraph data={data} onSelectCharacter={(slug) => setSelectedSlug(slug)} />
+            )}
+            {tab === 'timeline' && (
+              <StoryTimeline
+                data={data}
+                charMap={charMap}
+                onSelectCharacter={(slug) => setSelectedSlug(slug)}
+              />
+            )}
+            {tab === 'characters' && (
+              <WantedGrid data={data} onSelectCharacter={(slug) => setSelectedSlug(slug)} />
+            )}
+          </motion.div>
+        </AnimatePresence>
+      </main>
+
+      <CharacterSheet
+        character={selectedChar}
+        data={data}
+        charMap={charMap}
+        open={Boolean(selectedChar)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedSlug(null)
+        }}
+        onSelectCharacter={(slug) => setSelectedSlug(slug)}
+      />
+    </div>
+  )
+}
+
+export default App
