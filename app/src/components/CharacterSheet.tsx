@@ -1,10 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Bookmark, Check, ChevronLeft, ChevronRight, ExternalLink, Flame, Link2, Shield, Sparkles } from 'lucide-react'
 import { Sheet, SheetContent } from '@/components/ui/sheet'
+import { FilterChip } from '@/components/shared/FilterChip'
 import {
   type AtlasData,
   type Character,
+  type RelType,
   DF_TYPE_META,
   HAKI_META,
   REL_META,
@@ -35,6 +37,11 @@ export function CharacterSheet({
   onSelectCharacter: (slug: string) => void
 }) {
   const [copied, setCopied] = useState(false)
+  const [relFilter, setRelFilter] = useState<'all' | RelType>('all')
+
+  useEffect(() => {
+    setRelFilter('all')
+  }, [character?.slug])
 
   if (!character) return null
 
@@ -53,6 +60,13 @@ export function CharacterSheet({
       return other ? { ...r, other } : null
     })
     .filter((x): x is NonNullable<typeof x> => Boolean(x))
+
+  const relCounts = rels.reduce<Partial<Record<RelType, number>>>((acc, r) => {
+    acc[r.type] = (acc[r.type] ?? 0) + 1
+    return acc
+  }, {})
+
+  const filteredRels = relFilter === 'all' ? rels : rels.filter((r) => r.type === relFilter)
 
   const copyLink = () => {
     const url = `${window.location.origin}/#char-${character.slug}`
@@ -244,12 +258,38 @@ export function CharacterSheet({
           </div>
 
           <div>
-            <h4 className="text-sm font-bold text-[#162538] mb-2.5">
-              ความสัมพันธ์ที่เกี่ยวข้อง ({rels.length})
+            <h4 className="text-sm font-bold text-[#162538] mb-2">
+              ความสัมพันธ์ที่เกี่ยวข้อง ({filteredRels.length}{relFilter !== 'all' ? ` / ${rels.length}` : ''})
             </h4>
+            {rels.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mb-2.5">
+                <FilterChip active={relFilter === 'all'} onClick={() => setRelFilter('all')}>
+                  ทั้งหมด ({rels.length})
+                </FilterChip>
+                {(Object.keys(REL_META) as RelType[]).map((type) => {
+                  const count = relCounts[type] ?? 0
+                  if (!count) return null
+                  return (
+                    <FilterChip
+                      key={type}
+                      active={relFilter === type}
+                      onClick={() => setRelFilter(type)}
+                    >
+                      <span
+                        className="h-2 w-2 rounded-full shrink-0"
+                        style={{ backgroundColor: REL_META[type].color }}
+                      />
+                      <span>
+                        {REL_META[type].label} ({count})
+                      </span>
+                    </FilterChip>
+                  )
+                })}
+              </div>
+            )}
             <div className="space-y-2">
-              {rels.length ? (
-                rels.map((r, idx) => (
+              {filteredRels.length ? (
+                filteredRels.map((r, idx) => (
                   <motion.button
                     key={`${r.other.slug}-${idx}`}
                     type="button"
@@ -258,25 +298,30 @@ export function CharacterSheet({
                     onClick={() => onSelectCharacter(r.other.slug)}
                     className="flex w-full items-center justify-between gap-3 rounded-xl border border-[#e2d7c4] bg-[#fffcf5] px-3 py-2 text-left transition-colors cursor-pointer"
                   >
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-2.5 min-w-0">
                       <img
                         src={r.other.face_url || r.other.image_url}
                         alt={r.other.name_th}
-                        className="h-8 w-8 rounded-full object-cover bg-[#f5e7c6] mix-blend-multiply"
+                        className="h-8 w-8 rounded-full object-cover bg-[#f5e7c6] mix-blend-multiply shrink-0"
                       />
-                      <div>
-                        <div className="text-sm font-semibold text-[#162538]">{r.other.name_th}</div>
-                        <div className="text-xs text-[#726a5d]">{r.label}</div>
+                      <div className="min-w-0">
+                        <div className="text-sm font-semibold text-[#162538] truncate">{r.other.name_th}</div>
+                        <div className="text-xs text-[#726a5d] truncate">{r.label}</div>
                       </div>
                     </div>
-                    <span
-                      className="h-2.5 w-2.5 rounded-full shrink-0"
-                      style={{ backgroundColor: REL_META[r.type]?.color }}
-                    />
+                    <span className="inline-flex items-center gap-1.5 shrink-0 text-[10px] font-semibold text-[#726a5d]">
+                      <span className="hidden sm:inline">{REL_META[r.type]?.label}</span>
+                      <span
+                        className="h-2.5 w-2.5 rounded-full shrink-0"
+                        style={{ backgroundColor: REL_META[r.type]?.color }}
+                      />
+                    </span>
                   </motion.button>
                 ))
               ) : (
-                <p className="text-xs text-[#726a5d]">ไม่มีข้อมูลความสัมพันธ์ที่เชื่อมไว้</p>
+                <p className="text-xs text-[#726a5d]">
+                  {rels.length ? 'ไม่พบความสัมพันธ์ในประเภทที่เลือก' : 'ไม่มีข้อมูลความสัมพันธ์ที่เชื่อมไว้'}
+                </p>
               )}
             </div>
           </div>
