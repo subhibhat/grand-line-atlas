@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react'
 import * as d3 from 'd3'
 import { RotateCcw, Compass, ZoomIn, ZoomOut, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { PageToolbar } from '@/components/shared/PageToolbar'
+import { FilterChip } from '@/components/shared/FilterChip'
 import {
   type AtlasData,
   type Character,
@@ -313,39 +315,38 @@ export function RelationshipGraph({
   }, [data, activeFaction, activeRels, onSelectCharacter])
 
   return (
-    <div className="mx-auto max-w-[1440px] space-y-4">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3 rounded-2xl border border-border bg-white/75 p-3 sm:p-4 shadow-xs backdrop-blur-xs">
-        <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-          <Button
-            size="sm"
-            variant={activeFaction === 'all' ? 'default' : 'outline'}
-            className="rounded-full shrink-0"
-            onClick={() => setActiveFaction('all')}
-          >
-            ทั้งหมด ({data.characters.length})
+    <div className="mx-auto max-w-[1440px] space-y-5">
+      <PageToolbar
+        title="แผนที่ความสัมพันธ์ & ขั้วอำนาจ (Grand Line Network)"
+        subtitle="สำรวจเครือข่ายความเชื่อมโยงระหว่างตัวละคร องค์กร ครอบครัว และคู่ปรับ"
+        rightSlot={
+          <Button size="sm" variant="outline" onClick={resetView}>
+            <RotateCcw className="h-3.5 w-3.5" />
+            รีเซ็ตมุมมอง
           </Button>
+        }
+      >
+        <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+          <FilterChip active={activeFaction === 'all'} onClick={() => setActiveFaction('all')}>
+            ทั้งหมด ({data.characters.length})
+          </FilterChip>
           {Object.values(data.factions).map((f) => {
             const count = data.characters.filter((c) => c.faction === f.id).length
-            const active = activeFaction === f.id
             return (
-              <Button
+              <FilterChip
                 key={f.id}
-                size="sm"
-                variant={active ? 'default' : 'outline'}
-                className="rounded-full shrink-0"
+                active={activeFaction === f.id}
+                dotColor={f.color}
                 onClick={() => setActiveFaction(f.id)}
               >
-                <span
-                  className="h-2.5 w-2.5 rounded-full"
-                  style={{ backgroundColor: f.color }}
-                />
                 {f.name_th} ({count})
-              </Button>
+              </FilterChip>
             )
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-2 border-t border-border/50 text-[11px] sm:text-xs text-muted-foreground">
+          <span className="font-semibold text-stone-700 mr-1">ประเภทเส้น:</span>
           {(Object.entries(REL_META) as [RelType, { label: string; color: string }][]).map(
             ([key, meta]) => {
               const on = activeRels.has(key)
@@ -356,7 +357,7 @@ export function RelationshipGraph({
                   aria-pressed={on}
                   onClick={() => toggleRel(key)}
                   className={cn(
-                    'inline-flex min-h-[32px] items-center gap-1.5 rounded-md px-2 py-1 border border-transparent hover:border-border transition-opacity cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    'inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 border border-transparent hover:border-border transition-opacity cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
                     !on && 'opacity-35'
                   )}
                 >
@@ -369,12 +370,8 @@ export function RelationshipGraph({
               )
             }
           )}
-          <Button size="sm" variant="outline" onClick={resetView}>
-            <RotateCcw className="h-3.5 w-3.5" />
-            รีเซ็ตมุมมอง
-          </Button>
         </div>
-      </div>
+      </PageToolbar>
 
       <div
         ref={stageRef}

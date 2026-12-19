@@ -2,8 +2,10 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Anchor, Skull, Sparkles, TrendingUp, Users } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
-import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import { PageToolbar } from '@/components/shared/PageToolbar'
+import { FilterChip } from '@/components/shared/FilterChip'
+import { CharacterChip } from '@/components/shared/CharacterChip'
 import type { AtlasData, Character, StoryArc } from '@/types'
 import { cn } from '@/lib/utils'
 
@@ -43,64 +45,37 @@ export function StoryTimeline({
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6">
-      {/* Header & Filter Wrapper */}
-      <div className="rounded-2xl border border-border bg-white/75 p-4 sm:p-5 shadow-xs backdrop-blur-xs space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-amber-950">
-              บันทึกการเดินเรือ 20 ภาค (Log Pose Timeline)
-            </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-              ดูสรุปเหตุการณ์ ใครขึ้นเรือ ใครเสียชีวิต และจุดเปลี่ยนสำคัญในแต่ละภาค คลิกที่การ์ดเพื่อเจาะลึกได้เลย
-            </p>
-          </div>
+    <div className="mx-auto max-w-[1440px] space-y-5">
+      <PageToolbar
+        title="บันทึกการเดินเรือ 20 ภาค (Log Pose Timeline)"
+        subtitle="ดูสรุปเหตุการณ์ ใครขึ้นเรือ ใครเสียชีวิต และจุดเปลี่ยนสำคัญในแต่ละภาค คลิกที่การ์ดเพื่อเจาะลึกได้เลย"
+        rightSlot={
           <Badge className="shrink-0">
             แสดง {filteredStories.length} / {data.stories.length} ภาค
           </Badge>
-        </div>
-
+        }
+      >
         <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-          <Button
-            size="sm"
-            variant={filter === 'all' ? 'default' : 'outline'}
-            className="rounded-full shrink-0"
-            onClick={() => setFilter('all')}
-          >
+          <FilterChip active={filter === 'all'} onClick={() => setFilter('all')}>
             ทั้งหมด ({data.stories.length} ภาค)
-          </Button>
-          <Button
-            size="sm"
-            variant={filter === 'joined' ? 'default' : 'outline'}
-            className="rounded-full shrink-0"
-            onClick={() => setFilter('joined')}
-          >
-            <Anchor className="h-3.5 w-3.5 text-emerald-600" />
+          </FilterChip>
+          <FilterChip active={filter === 'joined'} onClick={() => setFilter('joined')}>
+            <Anchor className="h-3.5 w-3.5" />
             มีลูกเรือขึ้นเรือ ({data.stories.filter((s) => s.joined_crew.length > 0).length} ภาค)
-          </Button>
-          <Button
-            size="sm"
-            variant={filter === 'deaths' ? 'default' : 'outline'}
-            className="rounded-full shrink-0"
-            onClick={() => setFilter('deaths')}
-          >
-            <Skull className="h-3.5 w-3.5 text-rose-600" />
+          </FilterChip>
+          <FilterChip active={filter === 'deaths'} onClick={() => setFilter('deaths')}>
+            <Skull className="h-3.5 w-3.5" />
             มีตัวละครเสียชีวิต ({data.stories.filter((s) => s.deaths.length > 0).length} ภาค)
-          </Button>
-          <Button
-            size="sm"
-            variant={filter === 'milestone' ? 'default' : 'outline'}
-            className="rounded-full shrink-0"
-            onClick={() => setFilter('milestone')}
-          >
-            <TrendingUp className="h-3.5 w-3.5 text-amber-600" />
+          </FilterChip>
+          <FilterChip active={filter === 'milestone'} onClick={() => setFilter('milestone')}>
+            <TrendingUp className="h-3.5 w-3.5" />
             ค่าหัวพุ่ง / จุดเปลี่ยนโลก
-          </Button>
+          </FilterChip>
         </div>
-      </div>
+      </PageToolbar>
 
       {/* Precision-Aligned Timeline Track + Cards */}
-      <div className="flex flex-col">
+      <div className="mx-auto max-w-5xl flex flex-col">
         {filteredStories.map((s, idx) => {
           const isFirst = idx === 0
           const isLast = idx === filteredStories.length - 1
@@ -122,25 +97,12 @@ export function StoryTimeline({
               return <span className="text-xs text-muted-foreground">{emptyMsg}</span>
             }
             return chars.map((c) => (
-              <motion.button
+              <CharacterChip
                 key={c.slug}
-                type="button"
-                whileHover={{ scale: 1.06, y: -1 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  onSelectCharacter(c.slug)
-                }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-amber-700/20 bg-white py-1 pl-1 pr-3 text-xs font-medium text-stone-800 hover:border-amber-500 hover:bg-amber-50 transition-colors cursor-pointer shadow-2xs"
-              >
-                <img
-                  src={c.face_url || c.image_url}
-                  alt={c.name_th}
-                  className="h-5 w-5 rounded-full object-cover border"
-                  style={{ borderColor: ringColor || 'transparent' }}
-                />
-                <span>{c.name_th.split(' (')[0]}</span>
-              </motion.button>
+                character={c}
+                ringColor={ringColor}
+                onClick={onSelectCharacter}
+              />
             ))
           }
 

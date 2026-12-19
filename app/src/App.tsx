@@ -139,54 +139,56 @@ export function App() {
           ข้ามไปยังเนื้อหาหลัก
         </a>
 
-        <header className="sticky top-0 z-40 border-b-2 border-amber-500/35 bg-[#fffcf4]/92 backdrop-blur-md shadow-sm">
-          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2.5 sm:gap-3 px-4 sm:px-6 py-2.5 sm:py-3">
-            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <motion.div
-                whileHover={{ rotate: [-4, 4, -2, 0], scale: 1.06 }}
-                transition={{ duration: 0.35 }}
-                className="grid h-9 w-9 sm:h-11 sm:w-11 shrink-0 place-items-center rounded-xl border-2 border-amber-500 bg-sky-50 shadow-sm cursor-pointer"
-              >
-                <svg viewBox="0 0 64 64" className="h-6 w-6 sm:h-7 sm:w-7" fill="none" aria-hidden="true">
-                  <ellipse cx="32" cy="40" rx="28" ry="8" fill="#facc15" stroke="#78350f" strokeWidth="2.5" />
-                  <path d="M14 38 C14 20, 50 20, 50 38 Z" fill="#fde047" stroke="#78350f" strokeWidth="2.5" />
-                  <path d="M15 33 Q32 37 49 33 L50 38 Q32 42 14 38 Z" fill="#dc2626" />
-                </svg>
-              </motion.div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <h1 className="wanted-serif text-base sm:text-lg font-extrabold tracking-wider text-amber-950 truncate">
-                    GRAND LINE ATLAS
-                  </h1>
-                  <span className="rounded bg-destructive px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold tracking-wider text-white shrink-0">
-                    ONE PIECE
-                  </span>
+        <header className="sticky top-0 z-40 border-b border-border bg-[#fffdf7]/95 backdrop-blur-md shadow-xs">
+          <div className="mx-auto max-w-[1440px] px-4 sm:px-6 py-3 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-6">
+            {/* Brand + Mobile Search Row */}
+            <div className="flex items-center justify-between gap-3 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <motion.div
+                  whileHover={{ rotate: [-4, 4, -2, 0], scale: 1.05 }}
+                  transition={{ duration: 0.3 }}
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-amber-400/70 bg-amber-50 shadow-2xs cursor-pointer"
+                >
+                  <svg viewBox="0 0 64 64" className="h-6 w-6" fill="none" aria-hidden="true">
+                    <ellipse cx="32" cy="40" rx="28" ry="8" fill="#facc15" stroke="#78350f" strokeWidth="2.5" />
+                    <path d="M14 38 C14 20, 50 20, 50 38 Z" fill="#fde047" stroke="#78350f" strokeWidth="2.5" />
+                    <path d="M15 33 Q32 37 49 33 L50 38 Q32 42 14 38 Z" fill="#dc2626" />
+                  </svg>
+                </motion.div>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <h1 className="wanted-serif text-base sm:text-lg font-black tracking-wide text-amber-950 truncate">
+                      GRAND LINE ATLAS
+                    </h1>
+                    <span className="rounded-md bg-destructive px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-white shrink-0">
+                      ONE PIECE
+                    </span>
+                  </div>
                 </div>
-                <p className="hidden sm:block text-xs text-muted-foreground">
-                  คู่มือความสัมพันธ์ สถานะตัวละคร &amp; ไทม์ไลน์ (แปลไทยครบ • ข้อมูลจาก one-piece.com)
-                </p>
               </div>
             </div>
 
-            <Tabs value={tab} onValueChange={setTab} className="w-full md:w-auto order-3 md:order-2">
+            {/* Center Navigation */}
+            <Tabs value={tab} onValueChange={setTab} className="w-full md:w-auto flex justify-center">
               <TabsList className="w-full md:w-auto grid grid-cols-3 md:inline-flex">
-                <TabsTrigger value="graph" className="px-2 sm:px-3.5 text-[11px] sm:text-sm">
-                  <Compass className="h-3.5 w-3.5 shrink-0" />
+                <TabsTrigger value="graph" className="px-2 sm:px-4 text-[11px] sm:text-sm">
+                  <Compass className="h-3.5 w-3.5 shrink-0 text-amber-600" />
                   <span className="truncate">ความสัมพันธ์</span>
                 </TabsTrigger>
-                <TabsTrigger value="timeline" className="px-2 sm:px-3.5 text-[11px] sm:text-sm">
-                  <ScrollText className="h-3.5 w-3.5 shrink-0" />
+                <TabsTrigger value="timeline" className="px-2 sm:px-4 text-[11px] sm:text-sm">
+                  <ScrollText className="h-3.5 w-3.5 shrink-0 text-amber-600" />
                   <span className="truncate">ไทม์ไลน์ 20 ภาค</span>
                 </TabsTrigger>
-                <TabsTrigger value="characters" className="px-2 sm:px-3.5 text-[11px] sm:text-sm">
-                  <Skull className="h-3.5 w-3.5 shrink-0" />
+                <TabsTrigger value="characters" className="px-2 sm:px-4 text-[11px] sm:text-sm">
+                  <Skull className="h-3.5 w-3.5 shrink-0 text-amber-600" />
                   <span className="truncate">ใบประกาศจับ</span>
                 </TabsTrigger>
               </TabsList>
             </Tabs>
 
-            <div className="relative w-full sm:w-64 lg:w-72 order-2 md:order-3">
-              <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+            {/* Right Search Combobox */}
+            <div className="relative w-full md:w-64 lg:w-72 shrink-0">
+              <Search className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
               <Input
                 ref={searchRef}
                 type="search"
@@ -207,7 +209,7 @@ export function App() {
                 className="pl-9 pr-8"
               />
               {!query && (
-                <kbd className="pointer-events-none absolute right-2.5 top-2 hidden sm:inline-flex h-5 items-center rounded border border-border bg-amber-50 px-1.5 text-[10px] font-bold text-amber-800">
+                <kbd className="pointer-events-none absolute right-2.5 top-2.5 hidden sm:inline-flex h-5 items-center rounded border border-border bg-amber-50 px-1.5 text-[10px] font-bold text-amber-800">
                   /
                 </kbd>
               )}

@@ -68,7 +68,7 @@ export function TabsList({
       aria-label={ariaLabel}
       onKeyDown={handleKeyDown}
       className={cn(
-        'inline-flex items-center justify-center rounded-xl border border-border bg-card/90 p-1 text-muted-foreground',
+        'inline-flex items-center gap-1 rounded-xl bg-amber-100/55 p-1 border border-border',
         className
       )}
     >
@@ -99,11 +99,11 @@ export function TabsTrigger({
       aria-selected={active}
       aria-controls={panelId}
       tabIndex={active ? 0 : -1}
-      whileTap={{ scale: 0.96 }}
+      whileTap={{ scale: 0.97 }}
       onClick={() => ctx?.onValueChange(value)}
       className={cn(
-        'relative inline-flex min-h-[36px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 py-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        active ? 'text-stone-950 font-bold' : 'text-muted-foreground hover:text-foreground',
+        'relative inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        active ? 'text-amber-950 font-bold' : 'text-stone-600 hover:text-stone-900',
         className
       )}
     >
@@ -111,7 +111,7 @@ export function TabsTrigger({
         <motion.span
           layoutId="activeTabPill"
           transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-          className="absolute inset-0 rounded-lg bg-gradient-to-r from-yellow-400 to-amber-500 shadow-md shadow-amber-500/25"
+          className="absolute inset-0 rounded-lg bg-white shadow-xs border border-amber-400/50"
         />
       )}
       <span className="relative z-10 inline-flex items-center gap-1.5">{children}</span>
