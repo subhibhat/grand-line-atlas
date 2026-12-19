@@ -17,7 +17,7 @@ export function PageToolbar({
   return (
     <section
       className={cn(
-        'rounded-2xl border border-border bg-white/85 p-4 sm:p-5 shadow-sm backdrop-blur-xs space-y-3.5',
+        'relative z-20 rounded-2xl border border-border bg-white/85 p-4 sm:p-5 shadow-sm backdrop-blur-xs space-y-3.5',
         className
       )}
     >
