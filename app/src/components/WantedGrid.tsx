@@ -125,8 +125,8 @@ export function WantedGrid({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.94 }}
                   transition={{ duration: 0.25, delay: Math.min(idx * 0.015, 0.22) }}
-                  whileHover={{ y: -5, rotate: -0.5, scale: 1.01 }}
-                  className="wanted-poster group relative flex flex-col justify-between rounded-xl border-[2.5px] border-[#8b6234] px-4 py-3.5 text-[#162538]"
+                  whileHover={{ y: -5, rotate: -0.4, scale: 1.01 }}
+                  className="wanted-poster group relative flex flex-col rounded-xl border border-[#d6c3a0] bg-[#fffcf5] p-2 shadow-md transition-shadow hover:shadow-xl text-[#162538]"
                 >
                   <button
                     type="button"
@@ -137,10 +137,10 @@ export function WantedGrid({
                       onToggleBookmark(c.slug)
                     }}
                     className={cn(
-                      'absolute top-2.5 right-2.5 z-10 grid h-7 w-7 place-items-center rounded-lg border transition-colors cursor-pointer',
+                      'absolute top-3.5 right-3.5 z-30 grid h-7 w-7 place-items-center rounded-lg border transition-colors cursor-pointer shadow-xs',
                       isSaved
                         ? 'border-[#a33826] bg-[#a33826] text-white'
-                        : 'border-[#ab782e]/40 bg-[#fffcf5]/80 text-[#726a5d] hover:text-[#162538]'
+                        : 'border-[#ab782e]/50 bg-[#fffcf5]/90 text-[#726a5d] hover:text-[#162538]'
                     )}
                   >
                     <Bookmark className="h-3.5 w-3.5" fill={isSaved ? 'currentColor' : 'none'} />
@@ -153,79 +153,87 @@ export function WantedGrid({
                       onSelectCharacter(c.slug)
                     }}
                     aria-label={`เปิดใบประกาศจับ ${c.name_th} (${c.name_en}) ค่าหัว ${formatPosterBounty(c.bounty_num)}`}
-                    className="flex flex-col justify-between h-full text-left cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-ring rounded-lg"
+                    className="relative block w-full aspect-[772/1154] overflow-hidden rounded-lg bg-[#e8d6b2] cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-ring"
                   >
-                    <div>
-                      <div className="wanted-serif text-center text-[26px] leading-none font-black tracking-[0.2em] text-[#162538] pb-1.5 border-b-2 border-[#ab782e]/60">
-                        WANTED
-                      </div>
-
-                      <div className="relative mt-2.5 aspect-[6/5] w-full overflow-hidden rounded-lg border-2 border-[#8b6234]/80 bg-gradient-to-b from-[#f5ebd4] to-[#e9d8b3] shadow-inner">
-                        <img
-                          src={c.image_url || c.face_url}
-                          alt={c.name_th}
-                          loading="lazy"
-                          className="h-full w-full object-contain p-1 mix-blend-multiply sepia-[0.12] contrast-[1.04] transition-transform duration-300 group-hover:scale-[1.04]"
-                        />
-                        <span
-                          className={cn(
-                            'absolute top-2 left-2 inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold shadow-xs',
-                            st.badgeClass
-                          )}
-                        >
-                          {st.label}
-                        </span>
-                      </div>
-
-                      <div className="wanted-serif mt-2 text-center text-[12px] font-extrabold tracking-[0.24em] text-[#3b4145]">
-                        DEAD OR ALIVE
-                      </div>
-
-                      <div className="mt-1 text-center">
-                        <div className="wanted-serif text-lg font-black uppercase tracking-wide text-[#162538] leading-tight">
-                          {c.name_en}
-                        </div>
-                        <div className="text-xs font-bold text-[#726a5d] mt-0.5">{c.name_th}</div>
-                      </div>
+                    {/* Character art inside the official transparent photo window */}
+                    <div className="absolute left-[9.58%] top-[21.84%] w-[82.64%] h-[41.94%] overflow-hidden bg-gradient-to-b from-[#f3e6c8] to-[#e4cfa2]">
+                      <img
+                        src={c.image_url || c.face_url}
+                        alt={c.name_th}
+                        loading="lazy"
+                        className="h-full w-full object-contain p-1 mix-blend-multiply sepia-[0.1] contrast-[1.04] transition-transform duration-300 group-hover:scale-[1.04]"
+                      />
                     </div>
 
-                    <div className="mt-2.5 pt-2 border-t border-[#ab782e]/35">
-                      <div className="wanted-serif text-center text-[18px] font-black tracking-wide text-[#162538]">
-                        {formatPosterBounty(c.bounty_num)}
-                      </div>
+                    {/* Authentic One Piece Wanted Poster frame */}
+                    <img
+                      src="/assets/wanted/one-piece-wanted.png"
+                      alt=""
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-10 h-full w-full object-fill select-none"
+                    />
+
+                    {/* Status pill inside top-left of photo window */}
+                    <span
+                      className={cn(
+                        'absolute left-[11.5%] top-[23.4%] z-20 inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold shadow-xs',
+                        st.badgeClass
+                      )}
+                    >
+                      {st.label}
+                    </span>
+
+                    {/* Character English Name in official WANTED name slot */}
+                    <div className="pointer-events-none absolute left-[10.5%] top-[71.58%] z-20 flex h-[9.88%] w-[77.5%] items-center justify-center px-1">
+                      <span className="wanted-serif text-center font-black uppercase tracking-[0.02em] text-[#3a2614] leading-[1.08] text-[clamp(11px,1.2vw,15px)]">
+                        {c.name_en}
+                      </span>
+                    </div>
+
+                    {/* Bounty amount with official Belly symbol */}
+                    <div className="pointer-events-none absolute left-[10.62%] top-[83.02%] z-20 flex h-[7.37%] w-[76.68%] items-center justify-center gap-1.5 px-1">
+                      {c.bounty_num > 0 ? (
+                        <>
+                          <img
+                            src="/assets/wanted/belly.png"
+                            alt="฿"
+                            aria-hidden="true"
+                            className="h-[62%] w-auto object-contain opacity-90"
+                          />
+                          <span className="wanted-serif font-black tracking-[0.07em] text-[#3a2614] leading-none text-[clamp(13px,1.5vw,18px)]">
+                            {c.bounty_num.toLocaleString('en-US')}-
+                          </span>
+                        </>
+                      ) : (
+                        <span className="wanted-serif font-black tracking-[0.12em] text-[#5e462d] leading-none text-[clamp(11px,1.2vw,14px)]">
+                          NO BOUNTY
+                        </span>
+                      )}
+                    </div>
+                  </a>
+
+                  {/* Compact Thai name & Haki/Issuer metadata below poster */}
+                  <div className="mt-2 px-1 pb-0.5 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold text-[#162538] truncate">{c.name_th}</div>
                       {c.bounty_issuer === 'cross_guild' && (
-                        <div className="mt-0.5 text-center text-[10px] font-bold text-[#a33826]">
+                        <div className="text-[10px] font-bold text-[#a33826] truncate">
                           ค่าหัวล่าทหารเรือ (Cross Guild)
                         </div>
                       )}
-
-                      <div className="mt-2 flex items-center justify-between gap-2">
-                        <div className="flex flex-wrap gap-1">
-                          {c.haki?.slice(0, 3).map((h) => (
-                            <span
-                              key={h}
-                              title={HAKI_META[h]?.label}
-                              className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#162538]/10 text-[#162538]"
-                            >
-                              {HAKI_META[h]?.short}
-                            </span>
-                          ))}
-                        </div>
-                        <span
-                          className={cn(
-                            'wanted-serif text-[11px] font-black tracking-[0.18em] shrink-0',
-                            c.bounty_issuer === 'cross_guild' ? 'text-[#a33826]' : 'text-[#726a5d]'
-                          )}
-                        >
-                          {c.bounty_issuer === 'cross_guild'
-                            ? 'CROSS GUILD'
-                            : c.bounty_issuer === 'marine'
-                            ? 'MARINE'
-                            : 'OFFICIAL'}
-                        </span>
-                      </div>
                     </div>
-                  </a>
+                    <div className="flex flex-wrap justify-end gap-1 shrink-0">
+                      {c.haki?.slice(0, 3).map((h) => (
+                        <span
+                          key={h}
+                          title={HAKI_META[h]?.label}
+                          className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#162538]/10 text-[#162538]"
+                        >
+                          {HAKI_META[h]?.short}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </motion.div>
               )
             })}
