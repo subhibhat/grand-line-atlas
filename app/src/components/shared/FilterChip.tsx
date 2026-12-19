@@ -18,8 +18,8 @@ export function FilterChip({
       className={cn(
         'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
         active
-          ? 'border-amber-600 bg-primary text-primary-foreground shadow-xs'
-          : 'border-border bg-white text-stone-700 hover:border-amber-500/60 hover:bg-amber-50',
+          ? 'border-[#902f21] bg-[#a33826] text-[#fffcf5] shadow-xs'
+          : 'border-[#e2d7c4] bg-[#fffcf5] text-[#162538] hover:border-[#ab782e] hover:bg-[#f5e7c6]/60',
         className
       )}
       {...props}
@@ -27,7 +27,7 @@ export function FilterChip({
       {dotColor && (
         <span
           className="h-2.5 w-2.5 rounded-full shrink-0 border border-black/15"
-          style={{ backgroundColor: active ? '#fff' : dotColor }}
+          style={{ backgroundColor: active ? '#fffcf5' : dotColor }}
         />
       )}
       {children}

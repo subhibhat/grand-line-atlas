@@ -1,63 +1,90 @@
 @import "tailwindcss";
 
 @theme {
-  /* Bright Thousand Sunny & Grand Line Light Theme */
-  --color-background: #fbf6ea;
-  --color-foreground: #1e140a;
-  --color-card: #fffdf7;
-  --color-card-foreground: #1e140a;
-  --color-popover: #fffdf7;
-  --color-popover-foreground: #1e140a;
-  --color-primary: #d97706;
-  --color-primary-foreground: #ffffff;
-  --color-secondary: #f3e8cf;
-  --color-secondary-foreground: #3f2b15;
-  --color-muted: #f3ead6;
-  --color-muted-foreground: #6b533b;
-  --color-accent: #fef3c7;
-  --color-accent-foreground: #78350f;
-  --color-destructive: #dc2626;
-  --color-destructive-foreground: #ffffff;
-  --color-border: rgba(180, 120, 40, 0.25);
-  --color-input: rgba(180, 120, 40, 0.35);
-  --color-ring: #d97706;
+  /* Nautical Parchment & Ink Design System (inspired by Log Pose Ohara) */
+  --color-background: #f7f1e4;
+  --color-foreground: #162538;
+  --color-card: #fffcf5;
+  --color-card-foreground: #162538;
+  --color-popover: #fffcf5;
+  --color-popover-foreground: #162538;
+  --color-primary: #a33826;
+  --color-primary-foreground: #fffcf5;
+  --color-secondary: #efe5d1;
+  --color-secondary-foreground: #162538;
+  --color-muted: #efe7d6;
+  --color-muted-foreground: #726a5d;
+  --color-accent: #f5e7c6;
+  --color-accent-foreground: #7a4e15;
+  --color-destructive: #902f21;
+  --color-destructive-foreground: #fffcf5;
+  --color-border: #e2d7c4;
+  --color-input: #dccfb9;
+  --color-ring: #a33826;
+}
+
+:root {
+  --navy: #0b1b2a;
+  --navy-elev: #12273c;
+  --paper: #f7f1e4;
+  --cream: #fffcf5;
+  --ink: #162538;
+  --body: #3b4145;
+  --muted-taupe: #726a5d;
+  --crimson: #a33826;
+  --crimson-hover: #902f21;
+  --gold: #ab782e;
+  --gold-light: #f5e7c6;
+  --logo-gold: #ffdfa0;
+  --rule: #dccfb9;
 }
 
 @layer base {
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
-    font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    background-image:
-      radial-gradient(circle at 88% 6%, rgba(14, 165, 233, 0.12) 0%, transparent 40%),
-      radial-gradient(circle at 10% 85%, rgba(245, 158, 11, 0.12) 0%, transparent 45%),
-      linear-gradient(180deg, #fdfaf2 0%, #f4ebd4 100%);
+    background-color: var(--paper);
+    color: var(--body);
+    font-family: "Anuphan", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Kanit", "Anuphan", system-ui, sans-serif;
+    color: var(--ink);
   }
 }
 
-/* Bright Grand Line Nautical Sea Chart */
-.sea-chart-bg {
-  background-color: #e8f3fa;
-  background-image:
-    linear-gradient(rgba(3, 105, 161, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(3, 105, 161, 0.08) 1px, transparent 1px),
-    radial-gradient(circle at center, #f4fafe 0%, #d8ecf8 85%);
-  background-size: 52px 52px, 52px 52px, 100% 100%;
+.font-pirate {
+  font-family: "Pirata One", Georgia, serif;
 }
 
-/* Sunny Logbook Parchment Card */
-.logbook-card {
-  background: linear-gradient(145deg, #fffdf8 0%, #f9f0db 100%);
-  box-shadow: 0 8px 22px rgba(120, 80, 30, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-}
-
-/* Wanted Poster Parchment */
-.wanted-poster {
-  background: linear-gradient(165deg, #faefd7 0%, #ead5a8 100%);
-  box-shadow: 0 8px 22px rgba(90, 55, 20, 0.16), inset 0 0 26px rgba(160, 105, 45, 0.16);
+.font-display {
+  font-family: "Kanit", "Anuphan", system-ui, sans-serif;
 }
 
 .wanted-serif {
   font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Nautical Sea Chart for Relationship Graph */
+.sea-chart-bg {
+  background-color: #edf3f7;
+  background-image:
+    linear-gradient(rgba(11, 27, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 27, 42, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at center, #f8fbfd 0%, #e4edf4 88%);
+  background-size: 52px 52px, 52px 52px, 100% 100%;
+}
+
+/* Editorial Cream Card */
+.editorial-card {
+  background-color: var(--cream);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 2px 10px rgba(22, 37, 56, 0.04);
+}
+
+/* Wanted Poster Parchment */
+.wanted-poster {
+  background: linear-gradient(165deg, #fbf3df 0%, #efe0be 100%);
+  box-shadow: 0 6px 18px rgba(22, 37, 56, 0.1), inset 0 0 24px rgba(171, 120, 46, 0.14);
 }

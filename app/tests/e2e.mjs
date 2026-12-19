@@ -119,7 +119,7 @@ async function run() {
   await page.getByRole('tab', { name: /ใบประกาศจับ/ }).click()
   await page.waitForSelector('text=WANTED')
   await page.waitForTimeout(450)
-  const posterCount = await page.locator('button.wanted-poster').count()
+  const posterCount = await page.locator('.wanted-poster').count()
   assert.equal(posterCount, 62, `Expected 62 Wanted Posters, got ${posterCount}`)
   await checkImages(page, 'Wanted Grid')
   await page.screenshot({ path: path.join(SHOT_DIR, '06-desktop-wanted-grid.png') })
@@ -135,13 +135,13 @@ async function run() {
   // Sort by bounty descending
   await page.getByRole('option', { name: 'เรียง: ค่าหัวสูงสุด → ต่ำสุด' }).click()
   await page.waitForTimeout(350)
-  const firstPoster = await page.locator('button.wanted-poster').first().innerText()
+  const firstPoster = await page.locator('.wanted-poster').first().innerText()
   assert.ok(firstPoster.includes('GOL D. ROGER'), `Expected Roger first, got: ${firstPoster}`)
 
   // Test Conqueror Haki filter
   await page.getByRole('button', { name: /มีฮาคิราชันย์/ }).click()
-  await page.waitForFunction(() => document.querySelectorAll('button.wanted-poster').length === 17)
-  assert.equal(await page.locator('button.wanted-poster').count(), 17, 'Expected 17 Conqueror Haki users')
+  await page.waitForFunction(() => document.querySelectorAll('.wanted-poster').length === 17)
+  assert.equal(await page.locator('.wanted-poster').count(), 17, 'Expected 17 Conqueror Haki users')
 
   // Mobile Viewport 390x844
   console.log('5. Testing Mobile Viewport (390x844)...')

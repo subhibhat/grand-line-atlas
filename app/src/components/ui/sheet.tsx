@@ -40,7 +40,7 @@ export function Sheet({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 bg-stone-950/45 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0b1b2a]/55 backdrop-blur-xs"
             onClick={() => onOpenChange(false)}
           />
           {children}
@@ -65,7 +65,6 @@ export function SheetContent({
   const closeBtnRef = React.useRef<HTMLButtonElement>(null)
 
   React.useEffect(() => {
-    // Move initial focus inside dialog for screen readers & keyboard users
     const timer = window.setTimeout(() => {
       closeBtnRef.current?.focus()
     }, 30)
@@ -103,7 +102,7 @@ export function SheetContent({
       exit={{ x: '100%', opacity: 0.5 }}
       transition={{ type: 'spring', stiffness: 360, damping: 34 }}
       className={cn(
-        'fixed inset-y-0 right-0 z-50 w-[92vw] sm:w-full max-w-[460px] border-l-2 border-amber-500/40 bg-gradient-to-b from-[#fffdf8] to-[#f7edd6] p-4 sm:p-6 shadow-2xl overflow-y-auto text-foreground outline-none',
+        'fixed inset-y-0 right-0 z-50 w-[92vw] sm:w-full max-w-[490px] border-l border-[#dccfb9] bg-[#f7f1e4] p-4 sm:p-6 shadow-2xl overflow-y-auto text-[#162538] outline-none',
         className
       )}
     >
@@ -114,7 +113,7 @@ export function SheetContent({
         whileTap={{ scale: 0.92 }}
         onClick={onClose}
         aria-label="ปิดหน้าต่าง"
-        className="sticky top-0 float-right inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground hover:border-primary hover:text-primary cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"
+        className="sticky top-0 float-right inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#e2d7c4] bg-[#fffcf5] text-[#162538] hover:border-[#a33826] hover:text-[#a33826] cursor-pointer focus-visible:ring-2 focus-visible:ring-ring shadow-2xs"
       >
         <X className="h-4 w-4" />
       </motion.button>
