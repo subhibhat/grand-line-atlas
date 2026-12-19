@@ -217,21 +217,33 @@ export function App() {
         {/* Deep Sea Navy Editorial Header */}
         <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0b1b2a]/95 text-white backdrop-blur-md shadow-md">
           <div className="mx-auto max-w-[1280px] px-4 sm:px-6 py-3 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4">
-            {/* Brand */}
+            {/* Brand Home Link */}
             <div className="flex items-center justify-between gap-3 shrink-0">
-              <div className="flex items-center gap-2.5">
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#12273c] border border-[#ab782e]/50 text-[#ffdfa0]">
+              <a
+                href="/"
+                aria-label="กลับหน้าหลัก Grand Line Atlas"
+                onClick={(e) => {
+                  e.preventDefault()
+                  setTab('graph')
+                  setBookmarksOnly(false)
+                  setQuery('')
+                  closeSheets()
+                  window.scrollTo({ top: 0, behavior: 'smooth' })
+                }}
+                className="group flex items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#ffdfa0]"
+              >
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#12273c] border border-[#ab782e]/50 text-[#ffdfa0] transition-transform group-hover:scale-105 group-hover:border-[#ffdfa0]">
                   <Compass className="h-5 w-5" />
                 </span>
                 <div>
-                  <h1 className="font-pirate text-xl sm:text-2xl tracking-wide text-[#ffdfa0] leading-none">
+                  <h1 className="font-pirate text-xl sm:text-2xl tracking-wide text-[#ffdfa0] leading-none group-hover:text-white transition-colors">
                     Grand Line Atlas
                   </h1>
                   <span className="text-[10px] tracking-wider text-slate-300 uppercase">
                     One Piece Explorer
                   </span>
                 </div>
-              </div>
+              </a>
 
               {/* Mobile Bookmark Pill */}
               <button
