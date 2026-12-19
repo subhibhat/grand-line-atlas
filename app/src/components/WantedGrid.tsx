@@ -9,7 +9,6 @@ import { FilterChip } from '@/components/shared/FilterChip'
 import {
   type AtlasData,
   type CharacterStatus,
-  HAKI_META,
   STATUS_META,
 } from '@/types'
 import { cn } from '@/lib/utils'
@@ -125,8 +124,8 @@ export function WantedGrid({
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.94 }}
                   transition={{ duration: 0.25, delay: Math.min(idx * 0.015, 0.22) }}
-                  whileHover={{ y: -5, rotate: -0.4, scale: 1.01 }}
-                  className="wanted-poster group relative flex flex-col rounded-xl border border-[#d6c3a0] bg-[#fffcf5] p-2 shadow-md transition-shadow hover:shadow-xl text-[#162538]"
+                  whileHover={{ y: -6, rotate: -0.5, scale: 1.02 }}
+                  className="wanted-poster group relative"
                 >
                   <button
                     type="button"
@@ -137,10 +136,10 @@ export function WantedGrid({
                       onToggleBookmark(c.slug)
                     }}
                     className={cn(
-                      'absolute top-3.5 right-3.5 z-30 grid h-7 w-7 place-items-center rounded-lg border transition-colors cursor-pointer shadow-xs',
+                      'absolute top-2.5 right-2.5 z-30 grid h-7 w-7 place-items-center rounded-full border transition-all cursor-pointer shadow-sm',
                       isSaved
-                        ? 'border-[#a33826] bg-[#a33826] text-white'
-                        : 'border-[#ab782e]/50 bg-[#fffcf5]/90 text-[#726a5d] hover:text-[#162538]'
+                        ? 'border-[#a33826] bg-[#a33826] text-white opacity-100'
+                        : 'border-[#5c4022]/40 bg-[#f6ead0]/90 text-[#3a2614] opacity-0 group-hover:opacity-100 focus-visible:opacity-100 hover:bg-[#fffcf5]'
                     )}
                   >
                     <Bookmark className="h-3.5 w-3.5" fill={isSaved ? 'currentColor' : 'none'} />
@@ -153,7 +152,7 @@ export function WantedGrid({
                       onSelectCharacter(c.slug)
                     }}
                     aria-label={`เปิดใบประกาศจับ ${c.name_th} (${c.name_en}) ค่าหัว ${formatPosterBounty(c.bounty_num)}`}
-                    className="relative block w-full aspect-[772/1154] overflow-hidden rounded-lg bg-[#e8d6b2] cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-ring"
+                    className="relative block w-full aspect-[772/1154] cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-ring rounded-[2px] drop-shadow-[0_10px_18px_rgba(22,37,56,0.18)] transition-[filter] duration-300 group-hover:drop-shadow-[0_18px_28px_rgba(22,37,56,0.28)]"
                   >
                     {/* Character art inside the official transparent photo window */}
                     <div className="absolute left-[9.58%] top-[21.84%] w-[82.64%] h-[41.94%] overflow-hidden bg-gradient-to-b from-[#f3e6c8] to-[#e4cfa2]">
@@ -161,7 +160,7 @@ export function WantedGrid({
                         src={c.image_url || c.face_url}
                         alt={c.name_th}
                         loading="lazy"
-                        className="h-full w-full object-contain p-1 mix-blend-multiply sepia-[0.1] contrast-[1.04] transition-transform duration-300 group-hover:scale-[1.04]"
+                        className="h-full w-full object-contain p-1 mix-blend-multiply sepia-[0.1] contrast-[1.04] transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     </div>
 
@@ -182,6 +181,13 @@ export function WantedGrid({
                     >
                       {st.label}
                     </span>
+
+                    {/* Cross Guild indicator inside top-right of photo window when applicable */}
+                    {c.bounty_issuer === 'cross_guild' && (
+                      <span className="absolute right-[11.5%] top-[23.4%] z-20 inline-flex items-center rounded-full border border-[#a33826]/40 bg-[#fff5f2]/90 px-2 py-0.5 text-[9px] font-extrabold text-[#a33826] shadow-xs">
+                        Cross Guild
+                      </span>
+                    )}
 
                     {/* Character English Name in official WANTED name slot */}
                     <div className="pointer-events-none absolute left-[10.5%] top-[71.58%] z-20 flex h-[9.88%] w-[77.5%] items-center justify-center px-1">
@@ -211,29 +217,6 @@ export function WantedGrid({
                       )}
                     </div>
                   </a>
-
-                  {/* Compact Thai name & Haki/Issuer metadata below poster */}
-                  <div className="mt-2 px-1 pb-0.5 flex items-center justify-between gap-2">
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold text-[#162538] truncate">{c.name_th}</div>
-                      {c.bounty_issuer === 'cross_guild' && (
-                        <div className="text-[10px] font-bold text-[#a33826] truncate">
-                          ค่าหัวล่าทหารเรือ (Cross Guild)
-                        </div>
-                      )}
-                    </div>
-                    <div className="flex flex-wrap justify-end gap-1 shrink-0">
-                      {c.haki?.slice(0, 3).map((h) => (
-                        <span
-                          key={h}
-                          title={HAKI_META[h]?.label}
-                          className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-[#162538]/10 text-[#162538]"
-                        >
-                          {HAKI_META[h]?.short}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
                 </motion.div>
               )
             })}

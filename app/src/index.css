@@ -83,8 +83,7 @@
   box-shadow: 0 2px 10px rgba(22, 37, 56, 0.04);
 }
 
-/* Wanted Poster Parchment */
+/* Wanted Poster (frameless poster wrapper) */
 .wanted-poster {
-  background: linear-gradient(165deg, #fbf3df 0%, #efe0be 100%);
-  box-shadow: 0 6px 18px rgba(22, 37, 56, 0.1), inset 0 0 24px rgba(171, 120, 46, 0.14);
+  background: transparent;
 }
