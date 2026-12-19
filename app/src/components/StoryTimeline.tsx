@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Anchor, ChevronRight, Skull, Sparkles, TrendingUp, Users } from 'lucide-react'
+import { Anchor, Skull, Sparkles, TrendingUp, Users } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
@@ -47,7 +47,7 @@ export function StoryTimeline({
             บันทึกการเดินเรือ 20 ภาค (Log Pose Timeline: East Blue → Elbaph)
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
-            เลือกดูได้ทั้งใครขึ้นเรือ ใครเสียชีวิต และจุดเปลี่ยนสำคัญในแต่ละภาค คลิกสลับแท็บในการ์ดหรือกด &ldquo;เจาะลึกภาคนี้&rdquo; ได้เลย
+            เลือกดูได้ทั้งใครขึ้นเรือ ใครเสียชีวิต และจุดเปลี่ยนสำคัญในแต่ละภาค คลิกสลับแท็บในการ์ดหรือคลิกที่การ์ดเพื่อเจาะลึกภาคนี้ได้เลย
           </p>
         </div>
         <Badge>แสดง {filteredStories.length} / {data.stories.length} ภาค</Badge>
@@ -115,7 +115,10 @@ export function StoryTimeline({
                 type="button"
                 whileHover={{ scale: 1.06, y: -1 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => onSelectCharacter(c.slug)}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onSelectCharacter(c.slug)
+                }}
                 className="inline-flex items-center gap-1.5 rounded-full border border-amber-700/20 bg-white py-1 pl-1 pr-3 text-xs font-medium text-stone-800 hover:border-amber-500 hover:bg-amber-50 transition-colors cursor-pointer shadow-2xs"
               >
                 <img
@@ -138,29 +141,21 @@ export function StoryTimeline({
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.28, delay: Math.min(idx * 0.025, 0.18) }}
             >
-              <Card className="logbook-card relative grid grid-cols-1 md:grid-cols-[240px_1fr] gap-5 p-4 hover:border-primary/70 transition-colors">
+              <Card
+                onClick={() => onSelectArc(s)}
+                className="logbook-card relative grid grid-cols-1 md:grid-cols-[240px_1fr] gap-5 p-4 hover:border-amber-500/80 hover:shadow-md transition-all cursor-pointer"
+              >
                 <span className="absolute -left-[29px] top-5 grid h-6 w-6 place-items-center rounded-full border-2 border-background bg-gradient-to-br from-yellow-300 to-amber-600 text-[11px] font-bold text-stone-950 shadow">
                   {s.order}
                 </span>
 
-                <div className="space-y-2">
-                  <div className="overflow-hidden rounded-lg border border-amber-700/25 bg-amber-50">
-                    <img
-                      src={s.image_url}
-                      alt={s.title_th}
-                      loading="lazy"
-                      className="h-36 w-full object-cover transition-transform duration-300 hover:scale-105"
-                    />
-                  </div>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="w-full justify-between text-xs bg-white/80"
-                    onClick={() => onSelectArc(s)}
-                  >
-                    <span>เจาะลึกภาคนี้</span>
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </Button>
+                <div className="overflow-hidden rounded-lg border border-amber-700/25 bg-amber-50 self-start">
+                  <img
+                    src={s.image_url}
+                    alt={s.title_th}
+                    loading="lazy"
+                    className="h-40 w-full object-cover transition-transform duration-300 hover:scale-105"
+                  />
                 </div>
 
                 <div className="flex flex-col justify-between gap-3">
@@ -199,7 +194,10 @@ export function StoryTimeline({
                         <button
                           key={id}
                           type="button"
-                          onClick={() => setCardTab(s.slug, id)}
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            setCardTab(s.slug, id)
+                          }}
                           className={cn(
                             'inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer',
                             activeTab === id
