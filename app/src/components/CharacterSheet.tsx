@@ -56,11 +56,11 @@ export function CharacterSheet({
               transition={{ type: 'spring', stiffness: 300, damping: 24 }}
               src={character.image_url}
               alt={character.name_th}
-              className="h-24 w-24 rounded-2xl border-2 border-primary object-cover bg-slate-950 shrink-0 shadow-lg"
+              className="h-24 w-24 rounded-2xl border-2 border-amber-500 object-cover bg-amber-50 shrink-0 shadow-md"
             />
             <div className="space-y-1.5">
-              <h2 className="text-xl font-bold text-white leading-tight">{character.name_th}</h2>
-              <div className="text-xs text-slate-400">{character.name_en}</div>
+              <h2 className="text-xl font-bold text-stone-900 leading-tight">{character.name_th}</h2>
+              <div className="text-xs text-stone-500">{character.name_en}</div>
               <div className="flex flex-wrap gap-1.5">
                 <span
                   className={cn(
@@ -71,7 +71,7 @@ export function CharacterSheet({
                   {st.label}
                 </span>
                 <span
-                  className="inline-flex items-center rounded-full border bg-slate-950/90 px-2.5 py-0.5 text-[11px] font-bold"
+                  className="inline-flex items-center rounded-full border bg-white px-2.5 py-0.5 text-[11px] font-bold"
                   style={{ color: f.color, borderColor: f.color }}
                 >
                   {f.name_th}
@@ -80,39 +80,39 @@ export function CharacterSheet({
             </div>
           </div>
 
-          <div className="text-sm font-semibold text-amber-300">{character.role_th}</div>
+          <div className="text-sm font-semibold text-amber-800">{character.role_th}</div>
 
-          <div className="rounded-lg border-l-[3px] border-primary bg-primary/10 px-3.5 py-3 text-sm leading-relaxed text-slate-100">
+          <div className="rounded-lg border-l-[3px] border-amber-500 bg-amber-100/70 px-3.5 py-3 text-sm leading-relaxed text-stone-800">
             {character.summary_th}
           </div>
 
           <div className="grid grid-cols-2 gap-2.5">
-            <div className="rounded-xl border border-border bg-card p-3">
-              <div className="text-[11px] text-yellow-300 mb-0.5">ค่าหัว (Bounty)</div>
-              <div className="text-sm font-semibold text-white">
+            <div className="rounded-xl border border-border bg-white/90 p-3 shadow-2xs">
+              <div className="text-[11px] font-semibold text-amber-700 mb-0.5">ค่าหัว (Bounty)</div>
+              <div className="text-sm font-bold text-stone-900">
                 {formatBountyTh(character.bounty_num)}
               </div>
             </div>
-            <div className="rounded-xl border border-border bg-card p-3">
-              <div className="text-[11px] text-yellow-300 mb-0.5">ผลปีศาจ (Devil Fruit)</div>
-              <div className="text-sm font-medium text-white">{character.devil_fruit_th}</div>
+            <div className="rounded-xl border border-border bg-white/90 p-3 shadow-2xs">
+              <div className="text-[11px] font-semibold text-amber-700 mb-0.5">ผลปีศาจ (Devil Fruit)</div>
+              <div className="text-sm font-medium text-stone-900">{character.devil_fruit_th}</div>
             </div>
-            <div className="rounded-xl border border-border bg-card p-3">
-              <div className="text-[11px] text-yellow-300 mb-0.5">อายุ / วันเกิด</div>
-              <div className="text-sm font-medium text-white">
+            <div className="rounded-xl border border-border bg-white/90 p-3 shadow-2xs">
+              <div className="text-[11px] font-semibold text-amber-700 mb-0.5">อายุ / วันเกิด</div>
+              <div className="text-sm font-medium text-stone-900">
                 {character.age_th} / {character.birthday_th}
               </div>
             </div>
-            <div className="rounded-xl border border-border bg-card p-3">
-              <div className="text-[11px] text-yellow-300 mb-0.5">ส่วนสูง / บ้านเกิด</div>
-              <div className="text-sm font-medium text-white">
+            <div className="rounded-xl border border-border bg-white/90 p-3 shadow-2xs">
+              <div className="text-[11px] font-semibold text-amber-700 mb-0.5">ส่วนสูง / บ้านเกิด</div>
+              <div className="text-sm font-medium text-stone-900">
                 {character.height_th} / {character.origin_th}
               </div>
             </div>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-yellow-200 mb-2.5">
+            <h4 className="text-sm font-bold text-amber-900 mb-2.5">
               ความสัมพันธ์ที่เกี่ยวข้อง ({rels.length})
             </h4>
             <div className="space-y-2">
@@ -121,10 +121,10 @@ export function CharacterSheet({
                   <motion.button
                     key={`${r.other.slug}-${idx}`}
                     type="button"
-                    whileHover={{ x: 4, borderColor: '#eab308' }}
+                    whileHover={{ x: 4, borderColor: '#d97706' }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => onSelectCharacter(r.other.slug)}
-                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-border/60 bg-card/90 px-3 py-2 text-left transition-colors cursor-pointer"
+                    className="flex w-full items-center justify-between gap-3 rounded-xl border border-border bg-white/85 px-3 py-2 text-left transition-colors cursor-pointer shadow-2xs"
                   >
                     <div className="flex items-center gap-2.5">
                       <img
@@ -133,8 +133,8 @@ export function CharacterSheet({
                         className="h-8 w-8 rounded-full object-cover"
                       />
                       <div>
-                        <div className="text-sm font-semibold text-white">{r.other.name_th}</div>
-                        <div className="text-xs text-muted-foreground">{r.label}</div>
+                        <div className="text-sm font-semibold text-stone-900">{r.other.name_th}</div>
+                        <div className="text-xs text-stone-600">{r.label}</div>
                       </div>
                     </div>
                     <span

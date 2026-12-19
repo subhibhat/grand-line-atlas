@@ -45,7 +45,7 @@ export function App() {
 
   if (!data) {
     return (
-      <div className="grid min-h-screen place-items-center text-yellow-200">
+      <div className="grid min-h-screen place-items-center text-amber-800 font-semibold">
         <motion.div
           animate={{ opacity: [0.5, 1, 0.5] }}
           transition={{ duration: 1.4, repeat: Infinity }}
@@ -60,13 +60,13 @@ export function App() {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 border-b-2 border-primary/50 bg-[#16100b]/95 backdrop-blur-md shadow-xl">
+      <header className="sticky top-0 z-40 border-b-2 border-amber-500/35 bg-[#fffcf4]/92 backdrop-blur-md shadow-sm">
         <div className="mx-auto flex max-w-[1520px] flex-wrap items-center justify-between gap-3 px-5 py-3">
           <div className="flex items-center gap-3">
             <motion.div
               whileHover={{ rotate: [-4, 4, -2, 0], scale: 1.06 }}
               transition={{ duration: 0.35 }}
-              className="grid h-11 w-11 place-items-center rounded-xl border-2 border-primary bg-slate-900 shadow-md shadow-amber-500/20 cursor-pointer"
+              className="grid h-11 w-11 place-items-center rounded-xl border-2 border-amber-500 bg-sky-50 shadow-sm cursor-pointer"
             >
               <svg viewBox="0 0 64 64" width="28" height="28" fill="none">
                 <ellipse cx="32" cy="40" rx="28" ry="8" fill="#facc15" stroke="#78350f" strokeWidth="2.5" />
@@ -76,7 +76,7 @@ export function App() {
             </motion.div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="wanted-serif text-lg font-extrabold tracking-wider text-yellow-200">
+                <h1 className="wanted-serif text-lg font-extrabold tracking-wider text-amber-950">
                   GRAND LINE ATLAS
                 </h1>
                 <span className="rounded bg-destructive px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-white">
@@ -129,7 +129,7 @@ export function App() {
                       <motion.button
                         key={c.slug}
                         type="button"
-                        whileHover={{ x: 3, backgroundColor: 'rgba(234, 179, 8, 0.1)' }}
+                        whileHover={{ x: 3, backgroundColor: 'rgba(245, 158, 11, 0.14)' }}
                         onClick={() => {
                           setSelectedSlug(c.slug)
                           setQuery('')
@@ -142,7 +142,7 @@ export function App() {
                           className="h-8 w-8 rounded-full border border-primary/50 object-cover"
                         />
                         <div>
-                          <div className="text-sm font-semibold text-white">{c.name_th}</div>
+                          <div className="text-sm font-semibold text-foreground">{c.name_th}</div>
                           <div className="text-[11px] text-muted-foreground">
                             {c.name_en} • {c.role_th}
                           </div>

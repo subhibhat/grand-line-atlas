@@ -43,7 +43,7 @@ export function StoryTimeline({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-yellow-200">
+          <h2 className="text-2xl font-bold text-amber-950">
             บันทึกการเดินเรือ 20 ภาค (Log Pose Timeline: East Blue → Elbaph)
           </h2>
           <p className="text-sm text-muted-foreground mt-1">
@@ -116,7 +116,7 @@ export function StoryTimeline({
                 whileHover={{ scale: 1.06, y: -1 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={() => onSelectCharacter(c.slug)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white/5 py-1 pl-1 pr-3 text-xs text-slate-100 hover:border-primary hover:bg-primary/15 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-amber-700/20 bg-white py-1 pl-1 pr-3 text-xs font-medium text-stone-800 hover:border-amber-500 hover:bg-amber-50 transition-colors cursor-pointer shadow-2xs"
               >
                 <img
                   src={c.face_url || c.image_url}
@@ -144,7 +144,7 @@ export function StoryTimeline({
                 </span>
 
                 <div className="space-y-2">
-                  <div className="overflow-hidden rounded-lg border border-primary/30 bg-slate-950">
+                  <div className="overflow-hidden rounded-lg border border-amber-700/25 bg-amber-50">
                     <img
                       src={s.image_url}
                       alt={s.title_th}
@@ -155,7 +155,7 @@ export function StoryTimeline({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="w-full justify-between text-xs"
+                    className="w-full justify-between text-xs bg-white/80"
                     onClick={() => onSelectArc(s)}
                   >
                     <span>เจาะลึกภาคนี้</span>
@@ -168,26 +168,26 @@ export function StoryTimeline({
                     <div className="mb-1.5 flex flex-wrap items-center gap-2">
                       <Badge>{s.saga_th}</Badge>
                       {s.joined_crew.length > 0 && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-950/80 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/40 bg-emerald-100 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-900">
                           <Anchor className="h-3 w-3" />+{s.joined_crew.length} ขึ้นเรือ
                         </span>
                       )}
                       {s.deaths.length > 0 && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/40 bg-rose-950/80 px-2.5 py-0.5 text-[11px] font-semibold text-rose-300">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-rose-500/40 bg-rose-100 px-2.5 py-0.5 text-[11px] font-semibold text-rose-900">
                           <Skull className="h-3 w-3" />
                           {s.deaths.length} เสียชีวิต
                         </span>
                       )}
                     </div>
-                    <h3 className="text-lg font-bold text-white mb-1">
+                    <h3 className="text-lg font-bold text-stone-900 mb-1">
                       ภาค {s.order}: {s.title_th}
                     </h3>
-                    <p className="text-sm text-slate-300 leading-relaxed">{s.summary_th}</p>
+                    <p className="text-sm text-stone-700 leading-relaxed">{s.summary_th}</p>
                   </div>
 
                   {/* Interactive Per-Card Tabs */}
-                  <div className="rounded-xl border border-border/60 bg-slate-950/45 p-2.5 space-y-2.5">
-                    <div className="flex flex-wrap gap-1.5 border-b border-border/40 pb-2">
+                  <div className="rounded-xl border border-amber-700/20 bg-amber-50/60 p-2.5 space-y-2.5">
+                    <div className="flex flex-wrap gap-1.5 border-b border-amber-700/15 pb-2">
                       {(
                         [
                           { id: 'chars', label: 'ตัวละครเด่น', icon: Users },
@@ -203,8 +203,8 @@ export function StoryTimeline({
                           className={cn(
                             'inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer',
                             activeTab === id
-                              ? 'bg-primary text-primary-foreground'
-                              : 'text-slate-400 hover:text-white hover:bg-white/5'
+                              ? 'bg-primary text-primary-foreground shadow-xs'
+                              : 'text-stone-600 hover:text-stone-900 hover:bg-amber-200/40'
                           )}
                         >
                           <Icon className="h-3 w-3" />
@@ -228,14 +228,14 @@ export function StoryTimeline({
                         {activeTab === 'deaths' &&
                           renderChips(s.deaths, 'ไม่มีตัวละครหลักเสียชีวิตในภาคนี้', '#f43f5e')}
                         {activeTab === 'points' && (
-                          <div className="space-y-1 text-xs text-slate-200 w-full">
+                          <div className="space-y-1 text-xs text-stone-700 w-full">
                             {s.bounty_milestone && (
-                              <div className="font-semibold text-amber-300">
+                              <div className="font-bold text-amber-800">
                                 💰 {s.bounty_milestone}
                               </div>
                             )}
                             {s.turning_points.map((pt, i) => (
-                              <div key={i} className="text-slate-300">
+                              <div key={i} className="text-stone-700">
                                 • {pt}
                               </div>
                             ))}

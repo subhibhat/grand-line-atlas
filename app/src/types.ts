@@ -82,10 +82,10 @@ export const STATUS_META: Record<
   CharacterStatus,
   { label: string; badgeClass: string }
 > = {
-  alive: { label: '🟢 ยังมีชีวิต', badgeClass: 'bg-emerald-950/90 text-emerald-300 border-emerald-600/40' },
-  deceased: { label: '⚫ เสียชีวิต', badgeClass: 'bg-slate-800 text-slate-300 border-slate-600/50' },
-  missing: { label: '🟡 หายสาบสูญ/หลบซ่อน', badgeClass: 'bg-amber-950/90 text-amber-300 border-amber-600/40' },
-  unknown: { label: '🟣 ไม่ทราบแน่ชัด', badgeClass: 'bg-purple-950/90 text-purple-300 border-purple-600/40' },
+  alive: { label: '🟢 ยังมีชีวิต', badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-400/60' },
+  deceased: { label: '⚫ เสียชีวิต', badgeClass: 'bg-slate-200 text-slate-800 border-slate-400/60' },
+  missing: { label: '🟡 หายสาบสูญ/หลบซ่อน', badgeClass: 'bg-amber-100 text-amber-900 border-amber-400/60' },
+  unknown: { label: '🟣 ไม่ทราบแน่ชัด', badgeClass: 'bg-purple-100 text-purple-900 border-purple-400/60' },
 }
 
 export function formatBountyTh(num: number): string {

@@ -131,7 +131,7 @@ export function WantedGrid({
                     {st.label}
                   </span>
                   <span
-                    className="inline-flex items-center rounded-full border bg-slate-950/90 px-2 py-0.5 text-[10.5px] font-bold"
+                    className="inline-flex items-center rounded-full border bg-white/95 px-2 py-0.5 text-[10.5px] font-bold"
                     style={{ color: f.color, borderColor: f.color }}
                   >
                     {f.name_th}

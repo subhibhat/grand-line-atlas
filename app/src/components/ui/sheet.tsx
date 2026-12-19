@@ -29,7 +29,7 @@ export function Sheet({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 bg-slate-950/75 backdrop-blur-sm"
+            className="fixed inset-0 bg-stone-950/45 backdrop-blur-sm"
             onClick={() => onOpenChange(false)}
           />
           {children}
@@ -57,7 +57,7 @@ export function SheetContent({
       exit={{ x: '100%', opacity: 0.5 }}
       transition={{ type: 'spring', stiffness: 360, damping: 34 }}
       className={cn(
-        'fixed inset-y-0 right-0 z-50 w-full max-w-[480px] border-l-2 border-primary/50 bg-gradient-to-b from-[#211811] to-[#130e0a] p-6 shadow-2xl overflow-y-auto',
+        'fixed inset-y-0 right-0 z-50 w-full max-w-[480px] border-l-2 border-amber-500/40 bg-gradient-to-b from-[#fffdf8] to-[#f7edd6] p-6 shadow-2xl overflow-y-auto text-foreground',
         className
       )}
     >

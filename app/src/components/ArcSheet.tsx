@@ -33,7 +33,7 @@ export function ArcSheet({
             whileHover={{ x: 3, borderColor: '#eab308' }}
             whileTap={{ scale: 0.98 }}
             onClick={() => onSelectCharacter(c.slug)}
-            className="flex items-center gap-2.5 rounded-xl border border-border/70 bg-card/90 p-2 text-left cursor-pointer"
+            className="flex items-center gap-2.5 rounded-xl border border-border bg-white/90 p-2 text-left cursor-pointer shadow-2xs"
           >
             <img
               src={c.face_url || c.image_url}
@@ -42,8 +42,8 @@ export function ArcSheet({
               style={{ borderColor: accent }}
             />
             <div className="min-w-0">
-              <div className="text-xs font-bold text-white truncate">{c.name_th}</div>
-              <div className="text-[11px] text-muted-foreground truncate">{c.role_th}</div>
+              <div className="text-xs font-bold text-stone-900 truncate">{c.name_th}</div>
+              <div className="text-[11px] text-stone-600 truncate">{c.role_th}</div>
             </div>
           </motion.button>
         ))}
@@ -69,27 +69,27 @@ export function ArcSheet({
 
           <div>
             <Badge className="mb-2">{arc.saga_th}</Badge>
-            <h2 className="text-xl font-bold text-white">
+            <h2 className="text-xl font-bold text-stone-900">
               ภาค {arc.order}: {arc.title_th}
             </h2>
           </div>
 
-          <div className="rounded-lg border-l-[3px] border-primary bg-primary/10 px-3.5 py-3 text-sm leading-relaxed text-slate-100">
+          <div className="rounded-lg border-l-[3px] border-amber-500 bg-amber-100/70 px-3.5 py-3 text-sm leading-relaxed text-stone-800">
             {arc.summary_th}
           </div>
 
           {arc.bounty_milestone && (
-            <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-amber-300 mb-1">
+            <div className="rounded-xl border border-amber-400/50 bg-amber-100/80 p-3">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-amber-800 mb-1">
                 <TrendingUp className="h-3.5 w-3.5" />
                 ความเคลื่อนไหวค่าหัว / สถานะโลก
               </div>
-              <p className="text-sm text-amber-100">{arc.bounty_milestone}</p>
+              <p className="text-sm text-stone-800 font-medium">{arc.bounty_milestone}</p>
             </div>
           )}
 
           <div>
-            <div className="flex items-center gap-1.5 text-sm font-semibold text-emerald-300 mb-2">
+            <div className="flex items-center gap-1.5 text-sm font-bold text-emerald-800 mb-2">
               <Anchor className="h-4 w-4" />
               ลูกเรือที่ขึ้นเรือในภาคนี้ ({arc.joined_crew.length})
             </div>
@@ -97,7 +97,7 @@ export function ArcSheet({
           </div>
 
           <div>
-            <div className="flex items-center gap-1.5 text-sm font-semibold text-rose-300 mb-2">
+            <div className="flex items-center gap-1.5 text-sm font-bold text-rose-800 mb-2">
               <Skull className="h-4 w-4" />
               ตัวละครสำคัญที่เสียชีวิต / ปิดฉาก ({arc.deaths.length})
             </div>
@@ -106,11 +106,11 @@ export function ArcSheet({
 
           {arc.turning_points.length > 0 && (
             <div>
-              <div className="flex items-center gap-1.5 text-sm font-semibold text-yellow-200 mb-2">
+              <div className="flex items-center gap-1.5 text-sm font-bold text-amber-900 mb-2">
                 <Sparkles className="h-4 w-4" />
                 จุดเปลี่ยนสำคัญของเรื่อง
               </div>
-              <ul className="space-y-1.5 text-sm text-slate-200 list-disc pl-5">
+              <ul className="space-y-1.5 text-sm text-stone-700 list-disc pl-5">
                 {arc.turning_points.map((pt, i) => (
                   <li key={i}>{pt}</li>
                 ))}
@@ -119,7 +119,7 @@ export function ArcSheet({
           )}
 
           <div>
-            <div className="text-sm font-semibold text-slate-200 mb-2">
+            <div className="text-sm font-bold text-stone-900 mb-2">
               ตัวละครเด่นในภาคนี้ ({arc.key_characters.length})
             </div>
             {renderCharList(arc.key_characters, '-', '#eab308')}

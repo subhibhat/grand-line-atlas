@@ -141,8 +141,8 @@ export function RelationshipGraph({
           y: event.clientY - rect.top + 12,
           html: (
             <div>
-              <div className="font-semibold text-yellow-300">{d.label}</div>
-              <div className="text-slate-300 text-xs">
+              <div className="font-semibold text-amber-800">{d.label}</div>
+              <div className="text-stone-600 text-xs">
                 {s.name_th} ↔ {t.name_th}
               </div>
             </div>
@@ -192,13 +192,13 @@ export function RelationshipGraph({
           y: event.clientY - rect.top + 12,
           html: (
             <div className="space-y-0.5">
-              <div className="font-bold text-white">
-                {d.name_th} <span className="text-slate-400 font-normal">({d.name_en})</span>
+              <div className="font-bold text-stone-900">
+                {d.name_th} <span className="text-stone-500 font-normal">({d.name_en})</span>
               </div>
-              <div className="text-xs" style={{ color: f?.color }}>
-                {f?.name_th} • <span className="text-slate-200">{st.label}</span>
+              <div className="text-xs font-semibold" style={{ color: f?.color }}>
+                {f?.name_th} • <span className="text-stone-700">{st.label}</span>
               </div>
-              <div className="text-xs font-semibold text-amber-300">
+              <div className="text-xs font-semibold text-amber-700">
                 {formatBountyTh(d.bounty_num)}
               </div>
             </div>
@@ -241,8 +241,8 @@ export function RelationshipGraph({
     nodeSel
       .append('circle')
       .attr('r', (d) => d.radius)
-      .attr('fill', '#07152b')
-      .attr('stroke', (d) => data.factions[d.faction]?.color || '#eab308')
+      .attr('fill', '#ffffff')
+      .attr('stroke', (d) => data.factions[d.faction]?.color || '#d97706')
       .attr('stroke-width', 3)
 
     nodeSel
@@ -260,11 +260,13 @@ export function RelationshipGraph({
       .text((d) => d.name_th.split(' (')[0])
       .attr('y', (d) => d.radius + 14)
       .attr('text-anchor', 'middle')
-      .attr('fill', '#f1f5f9')
+      .attr('fill', '#1e293b')
       .attr('font-size', '11px')
-      .attr('font-weight', '600')
+      .attr('font-weight', '700')
       .style('pointer-events', 'none')
-      .style('text-shadow', '0 1px 4px #000')
+      .style('paint-order', 'stroke')
+      .style('stroke', '#ffffff')
+      .style('stroke-width', '3px')
 
     svg.on('click', () => {
       nodeSel.attr('opacity', 1)
@@ -351,21 +353,21 @@ export function RelationshipGraph({
 
       <div
         ref={stageRef}
-        className="sea-chart-bg relative h-[calc(100vh-205px)] min-h-[540px] w-full overflow-hidden rounded-2xl border-2 border-primary/35 shadow-inner"
+        className="sea-chart-bg relative h-[calc(100vh-205px)] min-h-[540px] w-full overflow-hidden rounded-2xl border-2 border-sky-700/25 shadow-md"
       >
-        <div className="pointer-events-none absolute right-5 top-5 opacity-20">
-          <Compass className="h-24 w-24 text-yellow-400 animate-[spin_60s_linear_infinite]" strokeWidth={1.1} />
+        <div className="pointer-events-none absolute right-5 top-5 opacity-25">
+          <Compass className="h-24 w-24 text-sky-700 animate-[spin_60s_linear_infinite]" strokeWidth={1.2} />
         </div>
         <svg ref={svgRef} className="relative z-10 h-full w-full cursor-grab active:cursor-grabbing" />
         {tooltip && (
           <div
-            className="pointer-events-none absolute z-30 max-w-[260px] rounded-xl border border-primary/70 bg-slate-950/95 px-3 py-2 text-xs shadow-2xl"
+            className="pointer-events-none absolute z-30 max-w-[260px] rounded-xl border border-amber-400 bg-white/95 px-3 py-2 text-xs shadow-xl backdrop-blur-sm"
             style={{ left: tooltip.x, top: tooltip.y }}
           >
             {tooltip.html}
           </div>
         )}
-        <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg border border-border bg-background/85 px-3 py-1.5 text-[11px] text-slate-300 backdrop-blur-sm">
+        <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg border border-sky-700/20 bg-white/85 px-3 py-1.5 text-[11px] font-medium text-stone-700 backdrop-blur-sm shadow-sm">
           🧭 ลากโหนดเพื่อจัดวาง • เลื่อนลูกกลิ้งเพื่อซูม • คลิกตัวละครเพื่อดูใบประกาศจับและประวัติ
         </div>
       </div>
