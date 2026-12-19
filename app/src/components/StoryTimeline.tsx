@@ -173,8 +173,17 @@ export function StoryTimeline({
               {/* Right Card Column */}
               <div className={cn('flex-1 min-w-0', !isLast && 'pb-5')}>
                 <Card
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`เจาะลึกภาค ${s.order}: ${s.title_th}`}
                   onClick={() => onSelectArc(s)}
-                  className="logbook-card grid grid-cols-1 md:grid-cols-[230px_1fr] gap-4 sm:gap-5 p-4 sm:p-5 hover:border-amber-500/80 hover:shadow-md transition-all cursor-pointer"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      onSelectArc(s)
+                    }
+                  }}
+                  className="logbook-card grid grid-cols-1 md:grid-cols-[230px_1fr] gap-4 sm:gap-5 p-4 sm:p-5 hover:border-amber-500/80 hover:shadow-md transition-all cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-ring"
                 >
                   <div className="overflow-hidden rounded-xl border border-amber-700/25 bg-amber-50 self-start">
                     <img

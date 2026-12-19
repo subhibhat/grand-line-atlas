@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import * as d3 from 'd3'
-import { RotateCcw, Compass } from 'lucide-react'
+import { RotateCcw, Compass, ZoomIn, ZoomOut, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   type AtlasData,
@@ -31,10 +31,12 @@ export function RelationshipGraph({
 }) {
   const stageRef = useRef<HTMLDivElement>(null)
   const svgRef = useRef<SVGSVGElement>(null)
+  const zoomRef = useRef<d3.ZoomBehavior<SVGSVGElement, unknown> | null>(null)
   const [activeFaction, setActiveFaction] = useState<'all' | FactionId>('all')
   const [activeRels, setActiveRels] = useState<Set<RelType>>(
     () => new Set(Object.keys(REL_META) as RelType[])
   )
+  const [focusedNode, setFocusedNode] = useState<{ name: string; neighbors: number } | null>(null)
   const [tooltip, setTooltip] = useState<{
     x: number
     y: number
@@ -56,6 +58,16 @@ export function RelationshipGraph({
   const resetView = () => {
     setActiveFaction('all')
     setActiveRels(new Set(Object.keys(REL_META) as RelType[]))
+    setFocusedNode(null)
+    if (svgRef.current && zoomRef.current) {
+      d3.select(svgRef.current).transition().duration(300).call(zoomRef.current.transform, d3.zoomIdentity)
+    }
+  }
+
+  const handleZoom = (factor: number) => {
+    if (svgRef.current && zoomRef.current) {
+      d3.select(svgRef.current).transition().duration(220).call(zoomRef.current.scaleBy, factor)
+    }
   }
 
   useEffect(() => {
@@ -79,6 +91,7 @@ export function RelationshipGraph({
       .on('zoom', (event) => {
         gZoom.attr('transform', event.transform.toString())
       })
+    zoomRef.current = zoom
     svg.call(zoom)
 
     const nodes: SimNode[] = data.characters
@@ -223,6 +236,7 @@ export function RelationshipGraph({
           if (s === d.slug) connected.add(t)
           if (t === d.slug) connected.add(s)
         })
+        setFocusedNode({ name: d.name_th, neighbors: connected.size - 1 })
         nodeSel.attr('opacity', (n) => (connected.has(n.slug) ? 1 : 0.16))
         linkSel
           .attr('stroke-opacity', (l) => {
@@ -269,9 +283,18 @@ export function RelationshipGraph({
       .style('stroke-width', '3px')
 
     svg.on('click', () => {
+      setFocusedNode(null)
       nodeSel.attr('opacity', 1)
       linkSel.attr('stroke-opacity', 0.55).attr('stroke-width', 2)
     })
+
+    const ro = new ResizeObserver((entries) => {
+      const rect = entries[0]?.contentRect
+      if (rect && rect.width > 0 && rect.height > 0) {
+        svg.attr('viewBox', `0 0 ${rect.width} ${rect.height}`)
+      }
+    })
+    ro.observe(stage)
 
     simulation.on('tick', () => {
       linkSel
@@ -284,6 +307,7 @@ export function RelationshipGraph({
     })
 
     return () => {
+      ro.disconnect()
       simulation.stop()
     }
   }, [data, activeFaction, activeRels, onSelectCharacter])
@@ -329,9 +353,10 @@ export function RelationshipGraph({
                 <button
                   key={key}
                   type="button"
+                  aria-pressed={on}
                   onClick={() => toggleRel(key)}
                   className={cn(
-                    'inline-flex items-center gap-1.5 rounded-md px-2 py-1 border border-transparent hover:border-border transition-opacity cursor-pointer',
+                    'inline-flex min-h-[32px] items-center gap-1.5 rounded-md px-2 py-1 border border-transparent hover:border-border transition-opacity cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
                     !on && 'opacity-35'
                   )}
                 >
@@ -358,7 +383,46 @@ export function RelationshipGraph({
         <div className="pointer-events-none absolute right-3 top-3 sm:right-5 sm:top-5 opacity-25">
           <Compass className="h-14 w-14 sm:h-24 sm:w-24 text-sky-700 animate-[spin_60s_linear_infinite]" strokeWidth={1.2} />
         </div>
-        <svg ref={svgRef} className="relative z-10 h-full w-full cursor-grab active:cursor-grabbing" />
+
+        {/* Accessible Zoom & Active Focus Controls */}
+        <div className="absolute top-3 left-3 z-20 flex flex-wrap items-center gap-2">
+          <div className="inline-flex items-center rounded-lg border border-sky-700/25 bg-white/90 p-0.5 shadow-sm backdrop-blur-xs">
+            <button
+              type="button"
+              onClick={() => handleZoom(1.25)}
+              aria-label="ซูมเข้า"
+              className="grid h-8 w-8 place-items-center rounded-md text-stone-700 hover:bg-amber-100 cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <ZoomIn className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleZoom(0.8)}
+              aria-label="ซูมออก"
+              className="grid h-8 w-8 place-items-center rounded-md text-stone-700 hover:bg-amber-100 cursor-pointer focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <ZoomOut className="h-4 w-4" />
+            </button>
+          </div>
+
+          {focusedNode && (
+            <div className="inline-flex items-center gap-2 rounded-lg border border-amber-400 bg-white/95 px-3 py-1.5 text-xs font-semibold text-stone-800 shadow-sm">
+              <span>
+                โฟกัส: <strong className="text-amber-800">{focusedNode.name}</strong> (เชื่อม {focusedNode.neighbors} คน)
+              </span>
+              <button
+                type="button"
+                onClick={resetView}
+                aria-label="ล้างการโฟกัส"
+                className="inline-flex h-5 w-5 items-center justify-center rounded-full hover:bg-amber-100 text-stone-600 cursor-pointer"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
+        </div>
+
+        <svg ref={svgRef} role="img" aria-label="แผนที่ความสัมพันธ์ตัวละคร One Piece" className="relative z-10 h-full w-full cursor-grab active:cursor-grabbing" />
         {tooltip && (
           <div
             className="pointer-events-none absolute z-30 max-w-[230px] sm:max-w-[260px] rounded-xl border border-amber-400 bg-white/95 px-3 py-2 text-xs shadow-xl backdrop-blur-sm"

@@ -75,42 +75,57 @@ export function WantedGrid({
           </Button>
         </div>
 
-        <div className="flex items-center gap-2 text-sm text-muted-foreground shrink-0">
-          <label htmlFor="charSort">เรียงตาม:</label>
-          <select
-            id="charSort"
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value as 'default' | 'bounty_desc' | 'name')}
-            className="h-9 rounded-lg border border-border bg-white px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring"
-          >
-            <option value="default">ตัวละครหลักแนะนำ</option>
-            <option value="bounty_desc">ค่าหัวสูงสุด → ต่ำสุด</option>
-            <option value="name">ชื่อ (ก-ฮ / A-Z)</option>
-          </select>
-        </div>
+          <div className="flex items-center gap-2 text-sm text-muted-foreground shrink-0">
+            <span className="text-xs font-medium text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full">
+              แสดง {filtered.length} / {data.characters.length}
+            </span>
+            <label htmlFor="charSort">เรียงตาม:</label>
+            <select
+              id="charSort"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as 'default' | 'bounty_desc' | 'name')}
+              className="h-9 rounded-lg border border-border bg-white px-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <option value="default">ตัวละครหลักแนะนำ</option>
+              <option value="bounty_desc">ค่าหัวสูงสุด → ต่ำสุด</option>
+              <option value="name">ชื่อ (ก-ฮ / A-Z)</option>
+            </select>
+          </div>
       </div>
 
       {/* Authentic Anime/Manga Wanted Posters Grid */}
-      <motion.div
-        layout
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-      >
-        <AnimatePresence mode="popLayout">
-          {filtered.map((c, idx) => {
-            const st = STATUS_META[c.status]
-            return (
-              <motion.div
-                layout
-                key={c.slug}
-                initial={{ opacity: 0, y: 18, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.25, delay: Math.min(idx * 0.015, 0.22) }}
-                whileHover={{ y: -6, rotate: -0.6, scale: 1.015 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => onSelectCharacter(c.slug)}
-                className="wanted-poster group relative flex flex-col justify-between rounded-sm border-[3px] border-[#5c3d1e] px-4 py-3.5 text-[#2b1d0e] cursor-pointer"
-              >
+      {filtered.length === 0 ? (
+        <div className="rounded-2xl border border-border bg-white/80 p-10 text-center space-y-3">
+          <p className="text-sm font-medium text-stone-700">
+            ไม่พบใบประกาศจับที่ตรงกับตัวกรองที่เลือก
+          </p>
+          <Button size="sm" variant="outline" onClick={() => setStatusFilter('all')}>
+            แสดงตัวละครทั้งหมด
+          </Button>
+        </div>
+      ) : (
+        <motion.div
+          layout
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+        >
+          <AnimatePresence mode="popLayout">
+            {filtered.map((c, idx) => {
+              const st = STATUS_META[c.status]
+              return (
+                <motion.button
+                  type="button"
+                  layout
+                  key={c.slug}
+                  initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.94 }}
+                  transition={{ duration: 0.25, delay: Math.min(idx * 0.015, 0.22) }}
+                  whileHover={{ y: -6, rotate: -0.6, scale: 1.015 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => onSelectCharacter(c.slug)}
+                  aria-label={`เปิดใบประกาศจับ ${c.name_th} (${c.name_en}) ค่าหัว ${formatPosterBounty(c.bounty_num)}`}
+                  className="wanted-poster group relative flex flex-col justify-between text-left rounded-sm border-[3px] border-[#5c3d1e] px-4 py-3.5 text-[#2b1d0e] cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-ring"
+                >
                 {/* Top WANTED Banner */}
                 <div>
                   <div className="wanted-serif text-center text-[28px] leading-none font-black tracking-[0.2em] text-[#2a1808] pb-1.5 border-b-2 border-[#6e4c28]">
@@ -173,11 +188,12 @@ export function WantedGrid({
                     </span>
                   </div>
                 </div>
-              </motion.div>
-            )
-          })}
-        </AnimatePresence>
-      </motion.div>
+                </motion.button>
+              )
+            })}
+          </AnimatePresence>
+        </motion.div>
+      )}
     </div>
   )
 }

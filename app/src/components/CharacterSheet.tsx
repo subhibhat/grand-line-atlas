@@ -43,7 +43,7 @@ export function CharacterSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent onClose={() => onOpenChange(false)}>
+      <SheetContent aria-labelledby="char-sheet-title" onClose={() => onOpenChange(false)}>
         <motion.div
           key={character.slug}
           initial={{ opacity: 0, y: 10 }}
@@ -61,7 +61,7 @@ export function CharacterSheet({
               className="h-24 w-24 rounded-2xl border-2 border-amber-500 object-cover bg-amber-50 shrink-0 shadow-md"
             />
             <div className="space-y-1.5">
-              <h2 className="text-xl font-bold text-stone-900 leading-tight">{character.name_th}</h2>
+              <h2 id="char-sheet-title" className="text-xl font-bold text-stone-900 leading-tight">{character.name_th}</h2>
               <div className="text-xs text-stone-500">{character.name_en}</div>
               <div className="flex flex-wrap gap-1.5">
                 <span

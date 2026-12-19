@@ -53,7 +53,7 @@ export function ArcSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent onClose={() => onOpenChange(false)}>
+      <SheetContent aria-labelledby="arc-sheet-title" onClose={() => onOpenChange(false)}>
         <motion.div
           key={arc.slug}
           initial={{ opacity: 0, y: 10 }}
@@ -69,7 +69,7 @@ export function ArcSheet({
 
           <div>
             <Badge className="mb-2">{arc.saga_th}</Badge>
-            <h2 className="text-xl font-bold text-stone-900">
+            <h2 id="arc-sheet-title" className="text-xl font-bold text-stone-900">
               ภาค {arc.order}: {arc.title_th}
             </h2>
           </div>
