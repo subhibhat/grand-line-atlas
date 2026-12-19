@@ -289,8 +289,8 @@ export function RelationshipGraph({
   }, [data, activeFaction, activeRels, onSelectCharacter])
 
   return (
-    <div className="space-y-3">
-      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3">
+    <div className="mx-auto max-w-[1440px] space-y-4">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3 rounded-2xl border border-border bg-white/75 p-3 sm:p-4 shadow-xs backdrop-blur-xs">
         <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1 sm:pb-0">
           <Button
             size="sm"

@@ -6,9 +6,13 @@ import {
   type CharacterStatus,
   HAKI_META,
   STATUS_META,
-  formatBountyTh,
 } from '@/types'
 import { cn } from '@/lib/utils'
+
+function formatPosterBounty(num: number): string {
+  if (!num) return 'NO BOUNTY'
+  return `฿ ${num.toLocaleString('en-US')}-`
+}
 
 export function WantedGrid({
   data,
@@ -36,8 +40,9 @@ export function WantedGrid({
   }, [data.characters, statusFilter, sortBy])
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div className="mx-auto max-w-[1380px] space-y-6">
+      {/* Toolbar Container */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-2xl border border-border bg-white/75 p-3 sm:p-4 shadow-xs backdrop-blur-xs">
         <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1 sm:pb-0">
           <Button
             size="sm"
@@ -70,13 +75,13 @@ export function WantedGrid({
           </Button>
         </div>
 
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+        <div className="flex items-center gap-2 text-sm text-muted-foreground shrink-0">
           <label htmlFor="charSort">เรียงตาม:</label>
           <select
             id="charSort"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as 'default' | 'bounty_desc' | 'name')}
-            className="h-9 rounded-lg border border-border bg-card px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring"
+            className="h-9 rounded-lg border border-border bg-white px-3 text-sm text-foreground outline-none focus:ring-2 focus:ring-ring"
           >
             <option value="default">ตัวละครหลักแนะนำ</option>
             <option value="bounty_desc">ค่าหัวสูงสุด → ต่ำสุด</option>
@@ -85,13 +90,13 @@ export function WantedGrid({
         </div>
       </div>
 
+      {/* Authentic Anime/Manga Wanted Posters Grid */}
       <motion.div
         layout
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
       >
         <AnimatePresence mode="popLayout">
           {filtered.map((c, idx) => {
-            const f = data.factions[c.faction]
             const st = STATUS_META[c.status]
             return (
               <motion.div
@@ -100,74 +105,74 @@ export function WantedGrid({
                 initial={{ opacity: 0, y: 18, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.25, delay: Math.min(idx * 0.018, 0.25) }}
+                transition={{ duration: 0.25, delay: Math.min(idx * 0.015, 0.22) }}
                 whileHover={{ y: -6, rotate: -0.6, scale: 1.015 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => onSelectCharacter(c.slug)}
-                className="wanted-poster group flex flex-col gap-2 rounded-xl border-[3px] border-[#6b4c23] p-3.5 text-[#2b1d0e] cursor-pointer"
+                className="wanted-poster group relative flex flex-col justify-between rounded-sm border-[3px] border-[#5c3d1e] px-4 py-3.5 text-[#2b1d0e] cursor-pointer"
               >
-                <div className="wanted-serif border-b-2 border-[#7c582b] pb-0.5 text-center text-xl font-extrabold tracking-[0.18em] text-[#3a230b]">
-                  WANTED
-                </div>
-
-                <div className="relative h-40 w-full overflow-hidden rounded border-2 border-[#5c3d1a] bg-[#2b1d0e]">
-                  <img
-                    src={c.image_url}
-                    alt={c.name_th}
-                    loading="lazy"
-                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-
-                <div className="wanted-serif text-center text-[10px] font-bold tracking-[0.2em] text-[#5c3d1a]">
-                  DEAD OR ALIVE
-                </div>
-
-                <div className="text-center leading-tight">
-                  <div className="text-base font-bold text-[#1e1206]">{c.name_th}</div>
-                  <div className="text-[11px] font-semibold text-[#6b4c23]">{c.name_en}</div>
-                </div>
-
-                <div className="wanted-serif rounded border border-dashed border-[#7c2d12]/35 bg-[#7c2d12]/10 py-1 px-2 text-center text-sm font-extrabold text-[#7c2d12]">
-                  {formatBountyTh(c.bounty_num)}
-                </div>
-
-                <div className="flex flex-wrap justify-center gap-1.5">
-                  <span
-                    className={cn(
-                      'inline-flex items-center rounded-full border px-2 py-0.5 text-[10.5px] font-bold',
-                      st.badgeClass
-                    )}
-                  >
-                    {st.label}
-                  </span>
-                  <span
-                    className="inline-flex items-center rounded-full border bg-white/95 px-2 py-0.5 text-[10.5px] font-bold"
-                    style={{ color: f.color, borderColor: f.color }}
-                  >
-                    {f.name_th}
-                  </span>
-                </div>
-
-                <div className="text-center text-xs font-semibold text-[#452c11]">{c.role_th}</div>
-                {c.haki && c.haki.length > 0 && (
-                  <div className="flex flex-wrap justify-center gap-1">
-                    {c.haki.map((h) => (
-                      <span
-                        key={h}
-                        className={cn(
-                          'inline-flex items-center rounded-full border px-1.5 py-0.5 text-[9.5px] font-bold',
-                          HAKI_META[h]?.cls
-                        )}
-                      >
-                        {HAKI_META[h]?.short}
-                      </span>
-                    ))}
+                {/* Top WANTED Banner */}
+                <div>
+                  <div className="wanted-serif text-center text-[28px] leading-none font-black tracking-[0.2em] text-[#2a1808] pb-1.5 border-b-2 border-[#6e4c28]">
+                    WANTED
                   </div>
-                )}
-                <p className="text-center text-[11.5px] leading-snug text-[#4a3520] line-clamp-3">
-                  {c.summary_th}
-                </p>
+
+                  {/* Portrait Frame */}
+                  <div className="relative mt-2.5 h-48 w-full overflow-hidden border-[3px] border-[#4a3016] bg-[#24170b] shadow-inner">
+                    <img
+                      src={c.image_url}
+                      alt={c.name_th}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    />
+                    {/* Subtle status corner pill */}
+                    <span
+                      className={cn(
+                        'absolute top-1.5 right-1.5 inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold shadow-sm',
+                        st.badgeClass
+                      )}
+                    >
+                      {st.label}
+                    </span>
+                  </div>
+
+                  {/* DEAD OR ALIVE */}
+                  <div className="wanted-serif mt-2 text-center text-[13px] font-extrabold tracking-[0.24em] text-[#3a220b]">
+                    DEAD OR ALIVE
+                  </div>
+
+                  {/* Character Name */}
+                  <div className="mt-1 text-center">
+                    <div className="wanted-serif text-lg font-black uppercase tracking-wide text-[#1a0f05] leading-tight">
+                      {c.name_en}
+                    </div>
+                    <div className="text-xs font-bold text-[#5c3d1e] mt-0.5">{c.name_th}</div>
+                  </div>
+                </div>
+
+                {/* Bounty & Marine Footer */}
+                <div className="mt-2.5 pt-2 border-t border-[#7c582b]/40">
+                  <div className="wanted-serif text-center text-[18px] font-black tracking-wide text-[#2a1606]">
+                    {formatPosterBounty(c.bounty_num)}
+                  </div>
+
+                  <div className="mt-2 flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap gap-1">
+                      {c.haki?.slice(0, 3).map((h) => (
+                        <span
+                          key={h}
+                          title={HAKI_META[h]?.label}
+                          className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#4a3016]/10 text-[#3a220b]"
+                        >
+                          {HAKI_META[h]?.short}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="wanted-serif text-[11px] font-black tracking-[0.22em] text-[#4a3016] shrink-0">
+                      MARINE
+                    </span>
+                  </div>
+                </div>
               </motion.div>
             )
           })}

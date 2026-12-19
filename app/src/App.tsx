@@ -61,7 +61,7 @@ export function App() {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b-2 border-amber-500/35 bg-[#fffcf4]/92 backdrop-blur-md shadow-sm">
-        <div className="mx-auto flex max-w-[1520px] flex-wrap items-center justify-between gap-2.5 sm:gap-3 px-3 sm:px-5 py-2.5 sm:py-3">
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2.5 sm:gap-3 px-4 sm:px-6 py-2.5 sm:py-3">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <motion.div
               whileHover={{ rotate: [-4, 4, -2, 0], scale: 1.06 }}
@@ -161,7 +161,7 @@ export function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1520px] px-3 sm:px-5 py-4 sm:py-5 pb-10 sm:pb-12">
+      <main className="mx-auto max-w-[1440px] px-4 sm:px-6 py-5 sm:py-6 pb-12">
         <AnimatePresence mode="wait">
           <motion.div
             key={tab}
