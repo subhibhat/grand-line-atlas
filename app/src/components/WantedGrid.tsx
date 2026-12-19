@@ -123,8 +123,8 @@ export function WantedGrid({
                   initial={{ opacity: 0, y: 18, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ duration: 0.25, delay: Math.min(idx * 0.015, 0.22) }}
-                  whileHover={{ y: -6, rotate: -0.5, scale: 1.02 }}
+                  transition={{ duration: 0.22, delay: Math.min(idx * 0.015, 0.22) }}
+                  whileHover={{ scale: 1.03 }}
                   className="wanted-poster group relative"
                 >
                   <button
@@ -152,15 +152,18 @@ export function WantedGrid({
                       onSelectCharacter(c.slug)
                     }}
                     aria-label={`เปิดใบประกาศจับ ${c.name_th} (${c.name_en}) ค่าหัว ${formatPosterBounty(c.bounty_num)}`}
-                    className="relative block w-full aspect-[772/1154] cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-ring rounded-[2px] drop-shadow-[0_10px_18px_rgba(22,37,56,0.18)] transition-[filter] duration-300 group-hover:drop-shadow-[0_18px_28px_rgba(22,37,56,0.28)]"
+                    className="relative block w-full aspect-[772/1154] cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-ring rounded-[2px] shadow-[0_10px_22px_rgba(22,37,56,0.18)]"
                   >
                     {/* Character art inside the official transparent photo window */}
-                    <div className="absolute left-[9.58%] top-[21.84%] w-[82.64%] h-[41.94%] overflow-hidden bg-gradient-to-b from-[#f3e6c8] to-[#e4cfa2]">
+                    <div
+                      className="absolute left-[9.58%] top-[21.84%] w-[82.64%] h-[41.94%] overflow-hidden bg-cover bg-center"
+                      style={{ backgroundImage: "url('/assets/wanted/paper.png')" }}
+                    >
                       <img
                         src={c.image_url || c.face_url}
                         alt={c.name_th}
                         loading="lazy"
-                        className="h-full w-full object-contain p-1 mix-blend-multiply sepia-[0.1] contrast-[1.04] transition-transform duration-300 group-hover:scale-[1.03]"
+                        className="h-full w-full object-contain p-1 mix-blend-multiply"
                       />
                     </div>
 
