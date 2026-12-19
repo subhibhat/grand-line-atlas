@@ -56,6 +56,10 @@ export interface StoryArc {
   summary_th: string
   image_url: string
   key_characters: string[]
+  joined_crew: string[]
+  deaths: string[]
+  bounty_milestone: string
+  turning_points: string[]
 }
 
 export interface AtlasData {

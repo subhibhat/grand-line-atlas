@@ -323,6 +323,195 @@ STORY_META = {
     "elbaph": ("ดินแดนคนยักษ์ เอลบัฟ", "Final Saga", "มุ่งหน้าสู่เกาะคนยักษ์ที่ใฝ่ฝัน เผชิญปริศนาเจ้าชายโลกิ ตำนานฮาราลด์ และการรุกรานของภาคีอัศวินเทพ", ["luffy", "loki", "Harald", "Saint_Figarland_Shamrock", "St_Figarland_Garling"]),
 }
 
+# Per-arc interactive events: joined_crew, deaths, bounty_milestone, turning_points
+ARC_EVENTS = {
+    "east_blue": {
+        "joined_crew": ["zoro", "nami", "usopp", "sanji"],
+        "deaths": ["Gold_Roger"],
+        "bounty_milestone": "ลูฟี่ได้ค่าหัวแรก ฿ 30 ล้าน เบรี",
+        "turning_points": [
+            "โกล ดี โรเจอร์ ถูกประหาร จุดชนวนยุคสมัยแห่งโจรสลัด",
+            "แชงค์สมอบหมวกฟางให้ลูฟี่",
+            "รวมพลกลุ่มหมวกฟาง 5 คนแรกก่อนเข้าสู่แกรนด์ไลน์",
+        ],
+    },
+    "alabasta": {
+        "joined_crew": ["chopper", "robin"],
+        "deaths": [],
+        "bounty_milestone": "ลูฟี่ค่าหัวพุ่งเป็น ฿ 100 ล้าน / โซโล ฿ 60 ล้าน",
+        "turning_points": [
+            "ช็อปเปอร์ (จากเกาะดรัม) และ นิโค โรบิน ขึ้นเรือเป็นลูกเรือ",
+            "ลูฟี่โค่นเจ็ดเทพโจรสลัดคนแรก (คร็อกโคไดล์)",
+            "เจ้าหญิงบีบีกลายเป็นพวกพ้องตลอดกาลของกลุ่มหมวกฟาง",
+        ],
+    },
+    "skypiea": {
+        "joined_crew": [],
+        "deaths": [],
+        "bounty_milestone": "ยังไม่ปรับค่าหัว (เหตุการณ์เกิดเหนือเมฆ 10,000 เมตร)",
+        "turning_points": [
+            "พบข้อความของโรเจอร์สลักไว้ที่ระฆังทองคำ",
+            "ลูฟี่ปราบเอเนลู (ผู้ใช้พลังสายฟ้า) ด้วยคุณสมบัติของยาง",
+        ],
+    },
+    "davy_back_fight": {
+        "joined_crew": [],
+        "deaths": [],
+        "bounty_milestone": "ไม่มีการปรับค่าหัว",
+        "turning_points": [
+            "เผชิญหน้าพลเรือเอกอาโอคิยิ (คุซัน) เป็นครั้งแรกและพ่ายแพ้อย่างหมดรูป",
+            "ปูทางสู่วิกฤตของนิโค โรบินในวอเตอร์เซเว่น",
+        ],
+    },
+    "water_seven": {
+        "joined_crew": [],
+        "deaths": [],
+        "bounty_milestone": "ไม่มีการปรับค่าหัว (ช่วงวิกฤตภายในกลุ่ม)",
+        "turning_points": [
+            "เรือโกอิ้งแมรี่เสียหายหนักจนไม่สามารถเดินเรือต่อได้",
+            "โรบินยอมมอบตัวกับ CP9 เพื่อปกป้องพวกพ้อง",
+        ],
+    },
+    "enies_lobby": {
+        "joined_crew": ["franky"],
+        "deaths": [],
+        "bounty_milestone": "ลูฟี่ ฿ 300 ล้าน • ทั้งกลุ่มมีค่าหัวครบทุกคนเป็นครั้งแรก!",
+        "turning_points": [
+            "ประกาศสงครามกับรัฐบาลโลกด้วยการยิงธงรัฐบาลโลกทิ้ง",
+            "ลูฟี่เปิดตัว Gear 2 & Gear 3 โค่นร็อบ ลุจจิ",
+            "ได้เรือเทาซันด์ซันนี่ และแฟรงกี้ขึ้นเรือเป็นช่างต่อเรือ",
+        ],
+    },
+    "thriller_bark": {
+        "joined_crew": ["brook"],
+        "deaths": [],
+        "bounty_milestone": "ไม่มีการปรับค่าหัว (รัฐบาลโลกปิดข่าว)",
+        "turning_points": [
+            "บรู๊คขึ้นเรือเป็นนักดนตรีคนที่ 8",
+            "โซโลรับความเจ็บปวดทั้งหมดของลูฟี่จากคุมะ ('ไม่มีอะไรเกิดขึ้น')",
+        ],
+    },
+    "sabaody": {
+        "joined_crew": [],
+        "deaths": [],
+        "bounty_milestone": "เปิดตัว 11 ซูเปอร์โนวา (ลูฟี่, ลอว์, คิด, บอนนี่ ฯลฯ)",
+        "turning_points": [
+            "ลูฟี่ต่อยเผ่ามังกรฟ้า ปลุกพลเอกคิซารุบุกเกาะ",
+            "คุมะส่งกลุ่มหมวกฟางกระจัดกระจายไปคนละทิศเพื่อช่วยชีวิต",
+        ],
+    },
+    "amazon_lily": {
+        "joined_crew": [],
+        "deaths": [],
+        "bounty_milestone": "ไม่มีการปรับค่าหัว",
+        "turning_points": [
+            "ลูฟี่ได้ใจเจ็ดเทพฯ โบอา แฮนค็อก และลอบเข้าคุกอิมเพลล์ดาวน์",
+        ],
+    },
+    "impel_down": {
+        "joined_crew": [],
+        "deaths": [],
+        "bounty_milestone": "หนวดดำบุกอิมเพลล์ดาวน์ ชิงตัวชิริวและนักโทษระดับ 6",
+        "turning_points": [
+            "ลูฟี่ร่วมมือกับจินเบ อิวานคอฟ บากี้ และคร็อกโคไดล์ แหกคุกนรก",
+        ],
+    },
+    "marineford": {
+        "joined_crew": [],
+        "deaths": ["ace", "edward_newgate"],
+        "bounty_milestone": "ลูฟี่ค่าหัวเพิ่มเป็น ฿ 400 ล้าน เบรีหลังจบสงคราม",
+        "turning_points": [
+            "เอสและหนวดขาวเสียชีวิต ปิดฉากยุคเก่าของโจรสลัด",
+            "หนวดดำชิงพลังผลสั่นสะเทือนมาครอบครองเป็น 2 ผลปีศาจ",
+            "แชงค์สปรากฏตัวหยุดสงคราม • กลุ่มหมวกฟางตกลงฝึกวิชา 2 ปี",
+        ],
+    },
+    "fishman_island": {
+        "joined_crew": [],
+        "deaths": [],
+        "bounty_milestone": "กลุ่มหมวกฟางรวมตัวหลัง 2 ปี พร้อมฮาคิเต็มรูปแบบ",
+        "turning_points": [
+            "เปิดเผยอาวุธโบราณ 'โพไซดอน' (เจ้าหญิงชิราโฮชิ)",
+            "ลูฟี่ชวนจินเบขึ้นเรือ (จินเบรับปากจะตามไปสมทบภายหลัง)",
+        ],
+    },
+    "punk_hazard": {
+        "joined_crew": [],
+        "deaths": [],
+        "bounty_milestone": "ลอว์ได้เป็นเจ็ดเทพโจรสลัด ก่อนประกาศพันธมิตรกับลูฟี่",
+        "turning_points": [
+            "ก่อตั้งพันธมิตรโจรสลัด ลูฟี่-ลอว์ เป้าหมายโค่น 4 จักรพรรดิไคโด",
+            "พบโคสึกิ โมโมโนะสุเกะ",
+        ],
+    },
+    "dressrosa": {
+        "joined_crew": [],
+        "deaths": [],
+        "bounty_milestone": "ลูฟี่ ฿ 500 ล้าน • ลอว์ ฿ 500 ล้าน • ซาโบ้ ฿ 602 ล้าน",
+        "turning_points": [
+            "ซาโบ้ยังมีชีวิตอยู่! และสืบทอดผลเมระ เมระ ต่อจากเอส",
+            "ลูฟี่เปิดตัว Gear 4 โค่นโดฟลามิงโก้",
+            "ก่อตั้ง 'กองเรือใหญ่หมวกฟาง' 5,600 คน",
+        ],
+    },
+    "zou": {
+        "joined_crew": [],
+        "deaths": [],
+        "bounty_milestone": "ไม่มีการปรับค่าหัว",
+        "turning_points": [
+            "เปิดเผยความลับของ 'โรดโพเนกลีฟ' สีแดง 4 ก้อนสู่เกาะสุดท้ายราฟเทล",
+            "ซันจิถูกบังคับไปแต่งงานที่เกาะโฮลเค้ก",
+        ],
+    },
+    "wholecakeisland": {
+        "joined_crew": ["Jinbe"],
+        "deaths": [],
+        "bounty_milestone": "ลูฟี่พุ่งเป็น ฿ 1.5 พันล้าน เบรี (ถูกขนานนามว่า 'จักรพรรดิคนที่ 5')",
+        "turning_points": [
+            "จินเบประกาศลาออกจากกลุ่มบิ๊กมัมและขึ้นเรือหมวกฟางอย่างเป็นทางการ",
+            "ลูฟี่ดวลชนะคาตาคุริและพัฒนาฮาคิสังเกตมองเห็นอนาคต",
+        ],
+    },
+    "levely": {
+        "joined_crew": [],
+        "deaths": [],
+        "bounty_milestone": "ระบบ 7 เทพโจรสลัดถูกยกเลิกอย่างเป็นทางการ!",
+        "turning_points": [
+            "เผยโฉม 'ท่านอิม' ผู้ปกครองโลกตัวจริงบนบัลลังก์ว่างเปล่า",
+            "เจ้าหญิงบีบีหายตัวไปหลังเหตุการณ์ลอบสังหารคอบร้า",
+        ],
+    },
+    "land_of_wano": {
+        "joined_crew": [],
+        "deaths": ["Kozuki_Oden"],
+        "bounty_milestone": "ลูฟี่ ฿ 3 พันล้าน (ขึ้นเป็น 4 จักรพรรดิ!) • บากี้ขึ้นเป็น 4 จักรพรรดิ!",
+        "turning_points": [
+            "ลูฟี่ปลุกพลัง 'Gear 5 / เทพพระอาทิตย์นิกะ' โค่นไคโดสำเร็จ",
+            "ลอว์และคิดร่วมมือโค่นบิ๊กมัม • จินเบสมทบกลุ่มหมวกฟางครบ 10 คน",
+            "เปิดเผยโศกนาฏกรรมของโคสึกิ โอเด้ง และโมโมโนะสุเกะขึ้นเป็นโชกุน",
+        ],
+    },
+    "egghead": {
+        "joined_crew": [],
+        "deaths": ["St_Jaygarcia_Saturn"],
+        "bounty_milestone": "โลกปั่นป่วนจากการถ่ายทอดความจริงของ ดร. เวก้าพังค์",
+        "turning_points": [
+            "เวก้าพังค์เปิดเผยความลับว่าโลกกำลังจะจมลงใต้ทะเล",
+            "เซนต์ แซทเทิร์น ถูกท่านอิมลงทัณฑ์จนเสียชีวิต และการ์ลิงขึ้นเป็น 5 ผู้เฒ่าแทน",
+            "เปิดเผยอดีตอันแสนเศร้าของคุมะและบอนนี่",
+        ],
+    },
+    "elbaph": {
+        "joined_crew": [],
+        "deaths": ["Harald"],
+        "bounty_milestone": "กลุ่มหมวกฟางก้าวเข้าสู่เกาะคนยักษ์ในตำนาน",
+        "turning_points": [
+            "เผชิญหน้าเจ้าชายโลกิผู้ต้องคำสาป และตำนานกษัตริย์ฮาราลด์ในอดีต",
+            "ภาคีอัศวินเทพ (นำโดยเซนต์ แชมร็อก) บุกรุกเอลบัฟ",
+        ],
+    },
+}
+
 
 def parse_bounty(bounty_jp: str) -> int:
     if not bounty_jp:
@@ -403,6 +592,7 @@ def main():
             if os.path.exists(f"/Users/subhibhat/Desktop/onepiece/web/assets/stories/{slug}{ext}"):
                 local_story = f"assets/stories/{slug}{ext}"
                 break
+        ev = ARC_EVENTS.get(slug, {})
         stories_out.append({
             **s,
             "image_url": local_story or s.get("image_url", ""),
@@ -410,6 +600,10 @@ def main():
             "saga_th": saga_th,
             "summary_th": summary_th,
             "key_characters": [k for k in key_chars if k in valid_slugs],
+            "joined_crew": [k for k in ev.get("joined_crew", []) if k in valid_slugs],
+            "deaths": [k for k in ev.get("deaths", []) if k in valid_slugs],
+            "bounty_milestone": ev.get("bounty_milestone", ""),
+            "turning_points": ev.get("turning_points", []),
         })
 
     dataset = {
@@ -420,12 +614,15 @@ def main():
         "stories": stories_out,
     }
 
-    out_path = "/Users/subhibhat/Desktop/onepiece/web/data.json"
-    os.makedirs("/Users/subhibhat/Desktop/onepiece/web", exist_ok=True)
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(dataset, f, ensure_ascii=False, indent=2)
+    for out_path in (
+        "/Users/subhibhat/Desktop/onepiece/web/data.json",
+        "/Users/subhibhat/Desktop/onepiece/app/public/data.json",
+    ):
+        os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        with open(out_path, "w", encoding="utf-8") as f:
+            json.dump(dataset, f, ensure_ascii=False, indent=2)
 
-    print(f"Built dataset: {len(chars_out)} chars, {len(links_out)} relationships, {len(stories_out)} stories -> {out_path}")
+    print(f"Built dataset: {len(chars_out)} chars, {len(links_out)} relationships, {len(stories_out)} stories")
 
 
 if __name__ == "__main__":

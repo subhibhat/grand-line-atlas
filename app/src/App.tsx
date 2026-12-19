@@ -7,13 +7,15 @@ import { RelationshipGraph } from '@/components/RelationshipGraph'
 import { StoryTimeline } from '@/components/StoryTimeline'
 import { WantedGrid } from '@/components/WantedGrid'
 import { CharacterSheet } from '@/components/CharacterSheet'
-import type { AtlasData, Character } from '@/types'
+import { ArcSheet } from '@/components/ArcSheet'
+import type { AtlasData, Character, StoryArc } from '@/types'
 
 export function App() {
   const [data, setData] = useState<AtlasData | null>(null)
   const [tab, setTab] = useState('graph')
   const [query, setQuery] = useState('')
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null)
+  const [selectedArc, setSelectedArc] = useState<StoryArc | null>(null)
 
   useEffect(() => {
     fetch('/data.json')
@@ -176,6 +178,7 @@ export function App() {
                 data={data}
                 charMap={charMap}
                 onSelectCharacter={(slug) => setSelectedSlug(slug)}
+                onSelectArc={(arc) => setSelectedArc(arc)}
               />
             )}
             {tab === 'characters' && (
@@ -184,6 +187,19 @@ export function App() {
           </motion.div>
         </AnimatePresence>
       </main>
+
+      <ArcSheet
+        arc={selectedArc}
+        charMap={charMap}
+        open={Boolean(selectedArc)}
+        onOpenChange={(open) => {
+          if (!open) setSelectedArc(null)
+        }}
+        onSelectCharacter={(slug) => {
+          setSelectedArc(null)
+          setSelectedSlug(slug)
+        }}
+      />
 
       <CharacterSheet
         character={selectedChar}
