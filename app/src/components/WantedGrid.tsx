@@ -146,9 +146,12 @@ export function WantedGrid({
                     <Bookmark className="h-3.5 w-3.5" fill={isSaved ? 'currentColor' : 'none'} />
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={() => onSelectCharacter(c.slug)}
+                  <a
+                    href={`#char-${c.slug}`}
+                    onClick={(e) => {
+                      e.preventDefault()
+                      onSelectCharacter(c.slug)
+                    }}
                     aria-label={`เปิดใบประกาศจับ ${c.name_th} (${c.name_en}) ค่าหัว ${formatPosterBounty(c.bounty_num)}`}
                     className="flex flex-col justify-between h-full text-left cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-ring rounded-lg"
                   >
@@ -157,12 +160,12 @@ export function WantedGrid({
                         WANTED
                       </div>
 
-                      <div className="relative mt-2.5 h-44 w-full overflow-hidden rounded-lg border-2 border-[#8b6234]/80 bg-gradient-to-b from-[#f5ebd4] to-[#e9d8b3] shadow-inner">
+                      <div className="relative mt-2.5 aspect-[6/5] w-full overflow-hidden rounded-lg border-2 border-[#8b6234]/80 bg-gradient-to-b from-[#f5ebd4] to-[#e9d8b3] shadow-inner">
                         <img
-                          src={c.face_url || c.image_url}
+                          src={c.image_url || c.face_url}
                           alt={c.name_th}
                           loading="lazy"
-                          className="h-full w-full object-cover object-top mix-blend-multiply sepia-[0.14] contrast-[1.04] transition-transform duration-300 group-hover:scale-105"
+                          className="h-full w-full object-contain p-1 mix-blend-multiply sepia-[0.12] contrast-[1.04] transition-transform duration-300 group-hover:scale-[1.04]"
                         />
                         <span
                           className={cn(
@@ -222,7 +225,7 @@ export function WantedGrid({
                         </span>
                       </div>
                     </div>
-                  </button>
+                  </a>
                 </motion.div>
               )
             })}
