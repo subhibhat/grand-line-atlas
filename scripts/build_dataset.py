@@ -4,6 +4,10 @@
 import json
 import os
 import re
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
 
 DEVIL_FRUIT_TH = {
     "ゴムゴムの実 ヒトヒトの実 幻獣種 モデル 〝ニカ〟": "ผลโกมุ โกมุ (ยาง) / ผลฮิโตะ ฮิโตะ สัตว์มายา โมเดล \"นิกะ\"",
@@ -213,6 +217,82 @@ CHAR_META = {
 
     "loki": ("เจ้าชายโลกิ", "Loki", "allies_kingdoms", "alive", "เจ้าชายต้องคำสาปแห่งเอลบัฟ", "เจ้าชายยักษ์แห่งเอลบัฟที่ถูกผนึกไว้ และเป็นกุญแจสำคัญในภาคเอลบัฟ"),
     "Harald": ("กษัตริย์ฮาราลด์", "Harald", "allies_kingdoms", "deceased", "อดีตกษัตริย์แห่งเอลบัฟ (เสียชีวิต)", "กษัตริย์ผู้ยิ่งใหญ่ในอดีตของเอลบัฟ พ่อของโลกิที่มีบทบาทในปริศนาประวัติศาสตร์เอลบัฟ"),
+}
+
+# Powers: (haki_list, devil_fruit_type, abilities_th)
+# haki_list items: "conqueror" (ราชันย์), "armament" (เกราะ), "observation" (สังเกต)
+# devil_fruit_type: "paramecia" | "zoan" | "mythical_zoan" | "logia" | "artificial" | "none"
+POWERS_META = {
+    "luffy": (["conqueror", "armament", "observation"], "mythical_zoan", "เกียร์ 2-5 (เทพนิกะ), เคลือบฮาคิราชันย์, ฮาคิสังเกตมองอนาคต"),
+    "zoro": (["conqueror", "armament", "observation"], "none", "วิชาสามดาบ, เคลือบฮาคิราชันย์ (ราชาแห่งนรก), ดาบเอ็นมะ"),
+    "nami": ([], "none", "คุริมาแทคท์ควบคุมสภาพอากาศ + วิญญาณเมฆสายฟ้า 'ซุส'"),
+    "usopp": (["observation"], "none", "พลซุ่มยิงระยะไกล, กระสุนป๊อปกรีน, ฮาคิสังเกต"),
+    "sanji": (["armament", "observation"], "none", "เพลงเตะขาไฟ (Ifrit Jambe), ยีนดัดแปลงเจอร์ม่า 66, ล่องหนความเร็วสูง"),
+    "chopper": ([], "zoan", "เปลี่ยนร่าง 7 รูปแบบ (Rumble Ball + Monster Point), แพทย์อัจฉริยะ"),
+    "robin": (["armament"], "paramecia", "แตกหน่ออวัยวะไม่จำกัด, วิชาฝ่ามือฟิชแมน (Demonio Fleur), อ่านโพเนกลีฟ"),
+    "franky": ([], "none", "ไซบอร์กอาวุธหนัก (Radical Beam), นายพลแฟรงกี้, สุดยอดช่างต่อเรือ"),
+    "brook": ([], "paramecia", "วิญญาณออกจากร่าง, เพลงดาบเยือกแข็งแห่งยมโลก, ดนตรีสะกดจิต"),
+    "Jinbe": (["armament", "observation"], "none", "ปรมาจารย์คาราเต้มนุษย์เงือก, ควบคุมกระแสน้ำ, นายท้ายเรือระดับตำนาน"),
+
+    "Nefeltari_Vivi": ([], "none", "การทูตและภาวะผู้นำ, อาวุธพีด็อก (Peacock Slashers)"),
+    "Kouduki_momonosuke": (["observation"], "artificial", "แปลงร่างเป็นมังกรยักษ์ (เมฆเพลิง), ได้ยินเสียงสรรพสิ่ง, วิชาดาบ"),
+    "YAMATO": (["conqueror", "armament", "observation"], "mythical_zoan", "เคลือบฮาคิราชันย์, ไอเย็นน้ำแข็งเทพหมาป่า, กระบองอัสนี"),
+    "carrot": ([], "none", "นักรบเผ่ามิงค์ (Electro สายฟ้า) และร่างซูลอง (Sulong) คืนจันทร์เต็มดวง"),
+    "Laboon": ([], "none", "พลังกายขนาดมหึมา, ว่ายทวนน้ำรีเวิร์สเมาน์เทน"),
+
+    "Shanks": (["conqueror", "armament", "observation"], "none", "ฮาคิราชันย์ระดับสูงสุด (ฆ่าฮาคิสังเกตศัตรู), เพลงดาบ 'คามุซาริ'"),
+    "Buggy": ([], "paramecia", "แยกส่วนร่างกายหลบคมดาบ, ดวงมหาเฮงระดับจักรพรรดิ"),
+    "Marshall_D_Teech": (["armament", "observation"], "logia", "ถือครอง 2 ผลปีศาจ (ดูดกลืนความมืด + สั่นสะเทือนทำลายล้าง)"),
+    "Kaido": (["conqueror", "armament", "observation"], "mythical_zoan", "ร่างมังกรฟ้า & กายเหล็ก, เคลือบฮาคิราชันย์, มองอนาคต"),
+    "CharlotteLinlin": (["conqueror", "armament", "observation"], "paramecia", "ดึงวิญญาณ/อายุขัย, ควบคุม 3 โฮมมี่ระดับเทพ (ซุส, โพรมีธีอุส, นโปเลียน)"),
+    "edward_newgate": (["conqueror", "armament", "observation"], "paramecia", "สร้างแผ่นดินไหว/สึนามิ, เคลือบฮาคิราชันย์, ง้าวระดับสูงสุด"),
+    "Gold_Roger": (["conqueror", "armament", "observation"], "none", "จุดสูงสุดของฮาคิทั้ง 3 รูปแบบ, ดาบเอซ, ได้ยินเสียงสรรพสิ่ง"),
+    "Silvers_Rayleigh": (["conqueror", "armament", "observation"], "none", "ปรมาจารย์ฮาคิทั้ง 3 รูปแบบ (ทำลายจากภายใน), เพลงดาบ"),
+    "Kozuki_Oden": (["conqueror", "armament", "observation"], "none", "วิชาสองดาบโอเด้ง (ดาบเอ็นมะ & อาเมะโนะฮาบาคิริ), ฮาคิราชันย์"),
+
+    "Ben_Beckman": (["armament", "observation"], "none", "สติปัญญาระดับอัจฉริยะ, ปืนไรเฟิลเคลือบฮาคิ"),
+    "UTA": ([], "paramecia", "ดึงจิตวิญญาณผู้ฟังเข้าสู่โลกความฝันผ่านเสียงเพลง"),
+    "Shiryu": (["armament", "observation"], "paramecia", "เพลงดาบอำมหิต, ล่องหนซุ่มโจมตี"),
+    "marco": (["armament", "observation"], "mythical_zoan", "เปลวไฟสีฟ้าฟื้นฟูบาดแผลตัวเองและผู้อื่น, บินต่อสู้กลางอากาศ"),
+    "ace": (["conqueror", "armament", "observation"], "logia", "ควบคุมเปลวเพลิงมหาศาล (หมัดอัคคี / จักรพรรดิเพลิง)"),
+    "Charlotte_Katakuri": (["conqueror", "armament", "observation"], "paramecia", "ฮาคิสังเกตมองเห็นอนาคต, ดัดแปลงร่างกายเป็นโมจิหลบฮาคิ"),
+
+    "Monkey_D_Dragon": ([], "none", "ผู้บัญชาการสูงสุดคณะปฏิวัติ, คาดว่าเกี่ยวข้องกับพลังควบคุมลม/พายุ"),
+    "sabo": (["armament", "observation"], "logia", "กรงเล็บมังกร (ริวโซเคน) + พลังเปลวเพลิงผลเมระ เมระ"),
+    "Emporio_Ivankov": ([], "paramecia", "ควบคุมฮอร์โมน (เปลี่ยนเพศ, รักษา, เร่งอะดรีนาลีน), Death Wink"),
+    "Koala": ([], "none", "ครูฝึกคาราเต้มนุษย์เงือก, ข่าวกรองคณะปฏิวัติ"),
+    "Bartholomew_Kuma": (["armament"], "paramecia", "ปัดเป่าทุกสิ่ง (ความเจ็บปวด, อากาศ, วาร์ปข้ามเกาะ), ไซบอร์กแปซิฟิสต้า"),
+
+    "Monkey_D_Garp": (["conqueror", "armament", "observation"], "none", "หมัดเปล่าทำลายเกาะ (Galaxy Impact), เคลือบฮาคิราชันย์"),
+    "Sengoku": (["conqueror", "armament", "observation"], "mythical_zoan", "คลื่นกระแทกฝ่ามือพระพุทธรูปทองคำ, นักวางกลยุทธ์"),
+    "Sakazuki": (["armament", "observation"], "logia", "แม็กมาหลอมละลายทุกสรรพสิ่ง, พลังทำลายล้างระดับสูงสุด"),
+    "Borsalino": (["armament", "observation"], "logia", "เคลื่อนที่และโจมตีด้วยความเร็วแสง, ดาบแสง & เลเซอร์"),
+    "kuzan": (["armament", "observation"], "logia", "แช่แข็งท้องทะเลและศัตรูในพริบตา, พลังหมัดระดับการ์ป"),
+    "fujitora": (["armament", "observation"], "paramecia", "ควบคุมแรงโน้มถ่วง & เรียกอุกกาบาตจากอวกาศ, ฮาคิสังเกตขั้นสูง"),
+    "Aramaki": (["armament", "observation"], "logia", "สร้างป่าไม้และดูดกลืนสารอาหารจากศัตรู"),
+    "Coby": (["armament", "observation"], "none", "ฮาคิสังเกตขั้นสูง, วิชา 6 รูปแบบ, หมัด Honesty Impact"),
+    "smoker": (["armament", "observation"], "logia", "ควบคุมควัน + พล่องหินไคโร"),
+    "tashigi": (["armament", "observation"], "none", "วิชาดาบ (อิไอ) และความรู้เรื่องดาบมีชื่อ"),
+
+    "Imu": ([], "none", "พลังลึกลับเหนือห้าผู้เฒ่า (อมตะ, ถ่ายโอนพลังและลงทัณฑ์จากระยะไกล)"),
+    "St_Jaygarcia_Saturn": ([], "none", "พลังปีศาจแมงมุม-วัว (อุชิโอนิ), ฟื้นฟูอมตะ, วงเวทอัญเชิญ"),
+    "St_Figarland_Garling": ([], "none", "ผู้นำภาคีอัศวินเทพสู่ตำแหน่ง 5 ผู้เฒ่า, วิชาดาบ"),
+    "Saint_Figarland_Shamrock": ([], "none", "ผู้บัญชาการภาคีอัศวินเทพ, วิชาดาบ (ดาบพลังเซอร์เบอรัส)"),
+    "Rob_Lucci": (["armament", "observation"], "zoan", "ปรมาจารย์วิชา 6 รูปแบบ, ร่างตื่นผลเสือดาว"),
+    "Vegapunk": ([], "paramecia", "สมองใหญ่จุความรู้ไม่จำกัด, สร้างเซราฟิม/แปซิฟิสต้าและเทคโนโลยีอนาคต"),
+
+    "law": (["armament", "observation"], "paramecia", "สร้างห้อง 'ROOM' ผ่าตัด/สลับตำแหน่ง/ทำลายจากภายใน (ร่างตื่น K-ROOM)"),
+    "kid": (["conqueror", "armament", "observation"], "paramecia", "ควบคุมสนามแม่เหล็กสร้างแขนจักรกล & ปืนใหญ่แม่เหล็กไฟฟ้า (ร่างตื่น)"),
+    "Jewelry_Bonney": ([], "paramecia", "ปรับเปลี่ยนอายุตัวเองและผู้อื่น, เลียนแบบอนาคต 'นิกะ' (Distorted Future)"),
+    "Dracule_Mihawk": (["armament", "observation"], "none", "นักดาบอันดับ 1 ของโลก, ดาบดำ 'โยรุ' (12 ดาบชั้นเลิศ)"),
+    "Boa_Hancock": (["conqueror", "armament", "observation"], "paramecia", "ทำให้ผู้หลงใหลกลายเป็นหิน, เพลงเตะผสานฮาคิ"),
+    "Crocodile": ([], "logia", "ควบคุมทรายและดูดความชื้นจนแห้งเหือด, ตะขออาบพิษ"),
+    "doflamingo": (["conqueror", "armament", "observation"], "paramecia", "ควบคุมเส้นด้ายเชิดหุ่น/ตัดทุกสิ่ง, กรงนก (ร่างตื่น)"),
+    "Gecko_Moria": ([], "paramecia", "ตัดและสลับเงา, สร้างกองทัพซอมบี้"),
+    "Eneru": (["observation"], "logia", "ควบคุมสายฟ้า 200 ล้านโวลต์ + ฮาคิสังเกต 'มันตรา' ครอบคลุมทั้งเกาะ"),
+
+    "loki": ([], "none", "พลังกายเผ่าคนยักษ์โบราณ, ผลไม้ต้องห้ามในตำนานเอลบัฟ"),
+    "Harald": ([], "none", "กษัตริย์นักรบในตำนานของเผ่ายักษ์เอลบัฟ"),
 }
 
 # Relationships: (source, target, type, label_th)
@@ -531,8 +611,28 @@ def parse_bounty(bounty_jp: str) -> int:
     return total
 
 
+def ensure_local_image(url: str, rel_no_ext: str) -> str:
+    if not url or not url.startswith("http"):
+        return url
+    ext = os.path.splitext(url.split("?")[0])[1] or ".jpg"
+    rel = f"{rel_no_ext}{ext}"
+    dest_app = ROOT / "app" / "public" / rel
+    dest_web = ROOT / "web" / rel
+    if dest_app.exists() and dest_app.stat().st_size > 400:
+        return rel
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://one-piece.com/"})
+        data = urllib.request.urlopen(req, timeout=15).read()
+        for dest in (dest_app, dest_web):
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+        return rel
+    except Exception:
+        return url
+
+
 def main():
-    with open("/Users/subhibhat/Desktop/onepiece/data/raw_official.json", encoding="utf-8") as f:
+    with open(ROOT / "data" / "raw_official.json", encoding="utf-8") as f:
         raw = json.load(f)
 
     chars_out = []
@@ -546,19 +646,21 @@ def main():
         df_jp = c.get("devil_fruit_jp", "")
         orig_jp = c.get("origin_jp", "")
 
-        # Prefer local cached images if available
-        local_main = None
-        local_face = None
-        for ext in (".jpg", ".png", ".jpeg", ".webp"):
-            if os.path.exists(f"/Users/subhibhat/Desktop/onepiece/web/assets/chars/{slug}_main{ext}"):
-                local_main = f"assets/chars/{slug}_main{ext}"
-            if os.path.exists(f"/Users/subhibhat/Desktop/onepiece/web/assets/chars/{slug}_face{ext}"):
-                local_face = f"assets/chars/{slug}_face{ext}"
+        haki_list, df_type, abilities_th = POWERS_META.get(slug, ([], "none", ""))
+        merged_haki = list(dict.fromkeys([*haki_list, *c.get("haki_detected", [])]))
+
+        local_main = ensure_local_image(c.get("image_url", ""), f"assets/chars/{slug}_main")
+        face_raw = c.get("face_url", "")
+        local_face = (
+            ensure_local_image(face_raw, f"assets/chars/{slug}_face")
+            if face_raw and face_raw != c.get("image_url", "")
+            else local_main
+        )
 
         chars_out.append({
             **c,
-            "image_url": local_main or c.get("image_url", ""),
-            "face_url": local_face or local_main or c.get("face_url", ""),
+            "image_url": local_main,
+            "face_url": local_face,
             "name_th": name_th,
             "name_en": name_en,
             "faction": faction,
@@ -567,6 +669,9 @@ def main():
             "summary_th": summary_th,
             "bounty_num": bounty_num,
             "devil_fruit_th": DEVIL_FRUIT_TH.get(df_jp, df_jp) if df_jp else "ไม่มี / ไม่เปิดเผย",
+            "devil_fruit_type": df_type,
+            "haki": merged_haki,
+            "abilities_th": abilities_th,
             "age_th": to_age_th(c.get("age_jp", "")),
             "birthday_th": to_birthday_th(c.get("birthday_jp", "")),
             "height_th": to_height_th(c.get("height_jp", "")),
@@ -586,16 +691,15 @@ def main():
     stories_out = []
     for s in raw["stories"]:
         slug = s["slug"]
-        title_th, saga_th, summary_th, key_chars = STORY_META.get(slug, (s["title_jp"], "", "", []))
-        local_story = None
-        for ext in (".png", ".jpg", ".jpeg", ".webp"):
-            if os.path.exists(f"/Users/subhibhat/Desktop/onepiece/web/assets/stories/{slug}{ext}"):
-                local_story = f"assets/stories/{slug}{ext}"
-                break
+        title_th, saga_th, summary_th, key_chars = STORY_META.get(
+            slug,
+            (s["title_jp"], "Official Update", s.get("highlights_jp", [""])[0] if s.get("highlights_jp") else "ภาคใหม่ล่าสุดจาก one-piece.com", []),
+        )
+        local_story = ensure_local_image(s.get("image_url", ""), f"assets/stories/{slug}")
         ev = ARC_EVENTS.get(slug, {})
         stories_out.append({
             **s,
-            "image_url": local_story or s.get("image_url", ""),
+            "image_url": local_story,
             "title_th": title_th,
             "saga_th": saga_th,
             "summary_th": summary_th,
@@ -608,6 +712,7 @@ def main():
 
     dataset = {
         "source": "https://one-piece.com/",
+        "official_stats": raw.get("official_stats", {}),
         "factions": FACTIONS,
         "characters": chars_out,
         "relationships": links_out,
@@ -615,10 +720,10 @@ def main():
     }
 
     for out_path in (
-        "/Users/subhibhat/Desktop/onepiece/web/data.json",
-        "/Users/subhibhat/Desktop/onepiece/app/public/data.json",
+        ROOT / "web" / "data.json",
+        ROOT / "app" / "public" / "data.json",
     ):
-        os.makedirs(os.path.dirname(out_path), exist_ok=True)
+        out_path.parent.mkdir(parents=True, exist_ok=True)
         with open(out_path, "w", encoding="utf-8") as f:
             json.dump(dataset, f, ensure_ascii=False, indent=2)
 

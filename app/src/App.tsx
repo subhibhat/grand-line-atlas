@@ -211,6 +211,16 @@ export function App() {
         }}
         onSelectCharacter={(slug) => setSelectedSlug(slug)}
       />
+
+      {data.official_stats && (
+        <footer className="border-t border-border bg-white/60 py-3 px-4 text-center text-[11px] text-muted-foreground">
+          ซิงก์ข้อมูลอัตโนมัติจาก <span className="font-semibold text-amber-800">one-piece.com</span> •
+          ตัวละครทั้งหมด {data.official_stats.total_characters.toLocaleString()} •
+          อนิเมะ {data.official_stats.total_anime.toLocaleString()} ตอน •
+          มังงะ {data.official_stats.total_comics.toLocaleString()} เล่ม •
+          อัปเดตล่าสุด {new Date(data.official_stats.synced_at).toLocaleDateString('th-TH')}
+        </footer>
+      )}
     </div>
   )
 }

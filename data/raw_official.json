@@ -1,5 +1,14 @@
 {
   "source": "https://one-piece.com/",
+  "official_stats": {
+    "synced_at": "2026-12-19T06:32:05Z",
+    "total_characters": 997,
+    "total_anime": 1177,
+    "total_comics": 115,
+    "total_figures": 2690,
+    "total_news": 10083,
+    "total_stories": 20
+  },
   "characters": [
     {
       "slug": "luffy",
@@ -16,7 +25,9 @@
       "origin_jp": "東の海 フーシャ村",
       "favorite_food_jp": "肉全般",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": [
+        "conqueror"
+      ]
     },
     {
       "slug": "zoro",
@@ -33,7 +44,7 @@
       "origin_jp": "東の海 シモツキ村",
       "favorite_food_jp": "白米、海獣の肉、酒に合う物",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "nami",
@@ -50,7 +61,7 @@
       "origin_jp": "東の海 ココヤシ村",
       "favorite_food_jp": "みかん、フルーツ全般",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "usopp",
@@ -67,7 +78,7 @@
       "origin_jp": "東の海 シロップ村",
       "favorite_food_jp": "秋島のサンマ・旬の魚",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "sanji",
@@ -84,7 +95,7 @@
       "origin_jp": "北の海",
       "favorite_food_jp": "辛口海鮮パスタ、紅茶に合う物",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "chopper",
@@ -101,7 +112,7 @@
       "origin_jp": "偉大なる航路 サクラ王国(旧ドラム王国)",
       "favorite_food_jp": "わたあめ、チョコレート、甘いもの全般",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "robin",
@@ -118,7 +129,7 @@
       "origin_jp": "西の海 オハラ",
       "favorite_food_jp": "サンドウィッチ、甘すぎないケーキ、コーヒーに合う物",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "franky",
@@ -135,7 +146,7 @@
       "origin_jp": "南の海",
       "favorite_food_jp": "ハンバーガー・フライドポテト、コーラに合う物",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "brook",
@@ -152,7 +163,7 @@
       "origin_jp": "西の海",
       "favorite_food_jp": "カレー",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Jinbe",
@@ -169,7 +180,7 @@
       "origin_jp": "リュウグウ王国",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Nefeltari_Vivi",
@@ -186,7 +197,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Kouduki_momonosuke",
@@ -203,7 +214,7 @@
       "origin_jp": "ワノ国",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "YAMATO",
@@ -220,7 +231,7 @@
       "origin_jp": "",
       "favorite_food_jp": "おでん、サーモン(生まるかじり）",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "carrot",
@@ -237,7 +248,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Laboon",
@@ -254,7 +265,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Shanks",
@@ -271,7 +282,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Buggy",
@@ -288,7 +299,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Marshall_D_Teech",
@@ -305,7 +316,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Kaido",
@@ -322,7 +333,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "CharlotteLinlin",
@@ -339,7 +350,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "edward_newgate",
@@ -356,7 +367,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Gold_Roger",
@@ -373,7 +384,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Silvers_Rayleigh",
@@ -390,7 +401,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Kozuki_Oden",
@@ -407,7 +418,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Ben_Beckman",
@@ -424,7 +435,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "UTA",
@@ -441,7 +452,7 @@
       "origin_jp": "",
       "favorite_food_jp": "ホイップましましのパンケーキ",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Shiryu",
@@ -458,7 +469,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "marco",
@@ -475,7 +486,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "ace",
@@ -492,7 +503,7 @@
       "origin_jp": "南の海(サウスブルー) バテリラ",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Charlotte_Katakuri",
@@ -509,7 +520,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Monkey_D_Dragon",
@@ -526,7 +537,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "sabo",
@@ -543,7 +554,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Emporio_Ivankov",
@@ -560,7 +571,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Koala",
@@ -577,7 +588,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Bartholomew_Kuma",
@@ -594,7 +605,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Monkey_D_Garp",
@@ -611,7 +622,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Sengoku",
@@ -628,7 +639,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Sakazuki",
@@ -645,7 +656,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Borsalino",
@@ -662,7 +673,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "kuzan",
@@ -679,7 +690,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "fujitora",
@@ -696,7 +707,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Aramaki",
@@ -713,7 +724,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Coby",
@@ -730,7 +741,9 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": [
+        "observation"
+      ]
     },
     {
       "slug": "smoker",
@@ -747,7 +760,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "tashigi",
@@ -764,7 +777,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Imu",
@@ -781,7 +794,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "St_Jaygarcia_Saturn",
@@ -798,7 +811,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "St_Figarland_Garling",
@@ -815,7 +828,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Saint_Figarland_Shamrock",
@@ -832,7 +845,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Rob_Lucci",
@@ -849,7 +862,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Vegapunk",
@@ -866,7 +879,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "law",
@@ -883,7 +896,7 @@
       "origin_jp": "北の海(ノースブルー) フレバンス",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "kid",
@@ -900,7 +913,7 @@
       "origin_jp": "南の海(サウスブルー)",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Jewelry_Bonney",
@@ -917,7 +930,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Dracule_Mihawk",
@@ -934,7 +947,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Boa_Hancock",
@@ -951,7 +964,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Crocodile",
@@ -968,7 +981,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "doflamingo",
@@ -985,7 +998,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Gecko_Moria",
@@ -1002,7 +1015,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Eneru",
@@ -1019,7 +1032,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "loki",
@@ -1036,7 +1049,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": []
+      "haki_detected": []
     },
     {
       "slug": "Harald",
@@ -1053,13 +1066,7 @@
       "origin_jp": "",
       "favorite_food_jp": "",
       "affiliations_jp": "",
-      "story_highlights_jp": [
-        "ウォーランド王国",
-        "ロキ",
-        "ハラルド",
-        "オススメコンテンツ",
-        "作品概要"
-      ]
+      "haki_detected": []
     }
   ],
   "stories": [

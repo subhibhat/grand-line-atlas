@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button'
 import {
   type AtlasData,
   type CharacterStatus,
+  HAKI_META,
   STATUS_META,
   formatBountyTh,
 } from '@/types'
@@ -16,13 +17,15 @@ export function WantedGrid({
   data: AtlasData
   onSelectCharacter: (slug: string) => void
 }) {
-  const [statusFilter, setStatusFilter] = useState<'all' | CharacterStatus>('all')
+  const [statusFilter, setStatusFilter] = useState<'all' | CharacterStatus | 'conqueror'>('all')
   const [sortBy, setSortBy] = useState<'default' | 'bounty_desc' | 'name'>('default')
 
   const filtered = useMemo(() => {
-    const base = data.characters.filter(
-      (c) => statusFilter === 'all' || c.status === statusFilter
-    )
+    const base = data.characters.filter((c) => {
+      if (statusFilter === 'all') return true
+      if (statusFilter === 'conqueror') return c.haki?.includes('conqueror')
+      return c.status === statusFilter
+    })
     if (sortBy === 'bounty_desc') {
       return [...base].sort((a, b) => b.bounty_num - a.bounty_num)
     }
@@ -57,6 +60,14 @@ export function WantedGrid({
               </Button>
             )
           )}
+          <Button
+            size="sm"
+            variant={statusFilter === 'conqueror' ? 'default' : 'outline'}
+            className="rounded-full shrink-0"
+            onClick={() => setStatusFilter('conqueror')}
+          >
+            👑 มีฮาคิราชันย์ ({data.characters.filter((c) => c.haki?.includes('conqueror')).length})
+          </Button>
         </div>
 
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -139,6 +150,21 @@ export function WantedGrid({
                 </div>
 
                 <div className="text-center text-xs font-semibold text-[#452c11]">{c.role_th}</div>
+                {c.haki && c.haki.length > 0 && (
+                  <div className="flex flex-wrap justify-center gap-1">
+                    {c.haki.map((h) => (
+                      <span
+                        key={h}
+                        className={cn(
+                          'inline-flex items-center rounded-full border px-1.5 py-0.5 text-[9.5px] font-bold',
+                          HAKI_META[h]?.cls
+                        )}
+                      >
+                        {HAKI_META[h]?.short}
+                      </span>
+                    ))}
+                  </div>
+                )}
                 <p className="text-center text-[11.5px] leading-snug text-[#4a3520] line-clamp-3">
                   {c.summary_th}
                 </p>

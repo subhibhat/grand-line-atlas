@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, Flame, Shield, Sparkles } from 'lucide-react'
 import { Sheet, SheetContent } from '@/components/ui/sheet'
 import {
   type AtlasData,
   type Character,
+  DF_TYPE_META,
+  HAKI_META,
   REL_META,
   STATUS_META,
   formatBountyTh,
@@ -96,6 +98,16 @@ export function CharacterSheet({
             <div className="rounded-xl border border-border bg-white/90 p-3 shadow-2xs">
               <div className="text-[11px] font-semibold text-amber-700 mb-0.5">ผลปีศาจ (Devil Fruit)</div>
               <div className="text-sm font-medium text-stone-900">{character.devil_fruit_th}</div>
+              {character.devil_fruit_type && character.devil_fruit_type !== 'none' && (
+                <span
+                  className={cn(
+                    'mt-1 inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold',
+                    DF_TYPE_META[character.devil_fruit_type]?.cls
+                  )}
+                >
+                  {DF_TYPE_META[character.devil_fruit_type]?.label}
+                </span>
+              )}
             </div>
             <div className="rounded-xl border border-border bg-white/90 p-3 shadow-2xs">
               <div className="text-[11px] font-semibold text-amber-700 mb-0.5">อายุ / วันเกิด</div>
@@ -109,6 +121,44 @@ export function CharacterSheet({
                 {character.height_th} / {character.origin_th}
               </div>
             </div>
+          </div>
+
+          {/* Haki & Special Abilities */}
+          <div className="rounded-xl border border-amber-500/30 bg-white/90 p-3.5 space-y-2.5 shadow-2xs">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-amber-800">
+              <Shield className="h-3.5 w-3.5" />
+              ฮาคิที่มี (Haki)
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {character.haki && character.haki.length > 0 ? (
+                character.haki.map((h) => (
+                  <span
+                    key={h}
+                    className={cn(
+                      'inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold',
+                      HAKI_META[h]?.cls
+                    )}
+                  >
+                    {HAKI_META[h]?.label}
+                  </span>
+                ))
+              ) : (
+                <span className="text-xs text-stone-500">ไม่มีข้อมูลฮาคิ</span>
+              )}
+            </div>
+
+            {character.abilities_th && (
+              <div className="pt-1 border-t border-amber-500/15">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-amber-800 mb-1">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  พลังและความสามารถพิเศษ
+                </div>
+                <p className="text-xs sm:text-sm text-stone-700 leading-relaxed flex items-start gap-1.5">
+                  <Flame className="h-3.5 w-3.5 text-orange-500 shrink-0 mt-0.5" />
+                  <span>{character.abilities_th}</span>
+                </p>
+              </div>
+            )}
           </div>
 
           <div>
