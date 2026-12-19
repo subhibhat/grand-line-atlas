@@ -61,52 +61,52 @@ export function App() {
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b-2 border-amber-500/35 bg-[#fffcf4]/92 backdrop-blur-md shadow-sm">
-        <div className="mx-auto flex max-w-[1520px] flex-wrap items-center justify-between gap-3 px-5 py-3">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-[1520px] flex-wrap items-center justify-between gap-2.5 sm:gap-3 px-3 sm:px-5 py-2.5 sm:py-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <motion.div
               whileHover={{ rotate: [-4, 4, -2, 0], scale: 1.06 }}
               transition={{ duration: 0.35 }}
-              className="grid h-11 w-11 place-items-center rounded-xl border-2 border-amber-500 bg-sky-50 shadow-sm cursor-pointer"
+              className="grid h-9 w-9 sm:h-11 sm:w-11 shrink-0 place-items-center rounded-xl border-2 border-amber-500 bg-sky-50 shadow-sm cursor-pointer"
             >
-              <svg viewBox="0 0 64 64" width="28" height="28" fill="none">
+              <svg viewBox="0 0 64 64" className="h-6 w-6 sm:h-7 sm:w-7" fill="none">
                 <ellipse cx="32" cy="40" rx="28" ry="8" fill="#facc15" stroke="#78350f" strokeWidth="2.5" />
                 <path d="M14 38 C14 20, 50 20, 50 38 Z" fill="#fde047" stroke="#78350f" strokeWidth="2.5" />
                 <path d="M15 33 Q32 37 49 33 L50 38 Q32 42 14 38 Z" fill="#dc2626" />
               </svg>
             </motion.div>
-            <div>
+            <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="wanted-serif text-lg font-extrabold tracking-wider text-amber-950">
+                <h1 className="wanted-serif text-base sm:text-lg font-extrabold tracking-wider text-amber-950 truncate">
                   GRAND LINE ATLAS
                 </h1>
-                <span className="rounded bg-destructive px-1.5 py-0.5 text-[10px] font-bold tracking-wider text-white">
+                <span className="rounded bg-destructive px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold tracking-wider text-white shrink-0">
                   ONE PIECE
                 </span>
               </div>
-              <p className="text-xs text-muted-foreground">
+              <p className="hidden sm:block text-xs text-muted-foreground">
                 คู่มือความสัมพันธ์ สถานะตัวละคร &amp; ไทม์ไลน์ (แปลไทยครบ • ข้อมูลจาก one-piece.com)
               </p>
             </div>
           </div>
 
-          <Tabs value={tab} onValueChange={setTab} className="w-auto">
-            <TabsList>
-              <TabsTrigger value="graph">
-                <Compass className="h-3.5 w-3.5" />
-                แผนที่ความสัมพันธ์
+          <Tabs value={tab} onValueChange={setTab} className="w-full md:w-auto order-3 md:order-2">
+            <TabsList className="w-full md:w-auto grid grid-cols-3 md:inline-flex">
+              <TabsTrigger value="graph" className="px-2 sm:px-3.5 text-[11px] sm:text-sm">
+                <Compass className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">ความสัมพันธ์</span>
               </TabsTrigger>
-              <TabsTrigger value="timeline">
-                <ScrollText className="h-3.5 w-3.5" />
-                ไทม์ไลน์ 20 ภาค
+              <TabsTrigger value="timeline" className="px-2 sm:px-3.5 text-[11px] sm:text-sm">
+                <ScrollText className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">ไทม์ไลน์ 20 ภาค</span>
               </TabsTrigger>
-              <TabsTrigger value="characters">
-                <Skull className="h-3.5 w-3.5" />
-                ใบประกาศจับ &amp; สถานะ
+              <TabsTrigger value="characters" className="px-2 sm:px-3.5 text-[11px] sm:text-sm">
+                <Skull className="h-3.5 w-3.5 shrink-0" />
+                <span className="truncate">ใบประกาศจับ</span>
               </TabsTrigger>
             </TabsList>
           </Tabs>
 
-          <div className="relative w-full sm:w-72">
+          <div className="relative w-full sm:w-64 lg:w-72 order-2 md:order-3">
             <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
               type="search"
@@ -161,7 +161,7 @@ export function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-[1520px] px-5 py-5 pb-12">
+      <main className="mx-auto max-w-[1520px] px-3 sm:px-5 py-4 sm:py-5 pb-10 sm:pb-12">
         <AnimatePresence mode="wait">
           <motion.div
             key={tab}

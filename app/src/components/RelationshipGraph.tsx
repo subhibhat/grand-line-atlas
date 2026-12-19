@@ -290,12 +290,12 @@ export function RelationshipGraph({
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 sm:gap-3">
+        <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1 sm:pb-0">
           <Button
             size="sm"
             variant={activeFaction === 'all' ? 'default' : 'outline'}
-            className="rounded-full"
+            className="rounded-full shrink-0"
             onClick={() => setActiveFaction('all')}
           >
             ทั้งหมด ({data.characters.length})
@@ -308,7 +308,7 @@ export function RelationshipGraph({
                 key={f.id}
                 size="sm"
                 variant={active ? 'default' : 'outline'}
-                className="rounded-full"
+                className="rounded-full shrink-0"
                 onClick={() => setActiveFaction(f.id)}
               >
                 <span
@@ -321,7 +321,7 @@ export function RelationshipGraph({
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs text-muted-foreground">
           {(Object.entries(REL_META) as [RelType, { label: string; color: string }][]).map(
             ([key, meta]) => {
               const on = activeRels.has(key)
@@ -353,22 +353,22 @@ export function RelationshipGraph({
 
       <div
         ref={stageRef}
-        className="sea-chart-bg relative h-[calc(100vh-205px)] min-h-[540px] w-full overflow-hidden rounded-2xl border-2 border-sky-700/25 shadow-md"
+        className="sea-chart-bg relative h-[62vh] min-h-[420px] sm:h-[calc(100vh-205px)] sm:min-h-[540px] w-full overflow-hidden rounded-2xl border-2 border-sky-700/25 shadow-md"
       >
-        <div className="pointer-events-none absolute right-5 top-5 opacity-25">
-          <Compass className="h-24 w-24 text-sky-700 animate-[spin_60s_linear_infinite]" strokeWidth={1.2} />
+        <div className="pointer-events-none absolute right-3 top-3 sm:right-5 sm:top-5 opacity-25">
+          <Compass className="h-14 w-14 sm:h-24 sm:w-24 text-sky-700 animate-[spin_60s_linear_infinite]" strokeWidth={1.2} />
         </div>
         <svg ref={svgRef} className="relative z-10 h-full w-full cursor-grab active:cursor-grabbing" />
         {tooltip && (
           <div
-            className="pointer-events-none absolute z-30 max-w-[260px] rounded-xl border border-amber-400 bg-white/95 px-3 py-2 text-xs shadow-xl backdrop-blur-sm"
+            className="pointer-events-none absolute z-30 max-w-[230px] sm:max-w-[260px] rounded-xl border border-amber-400 bg-white/95 px-3 py-2 text-xs shadow-xl backdrop-blur-sm"
             style={{ left: tooltip.x, top: tooltip.y }}
           >
             {tooltip.html}
           </div>
         )}
-        <div className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-lg border border-sky-700/20 bg-white/85 px-3 py-1.5 text-[11px] font-medium text-stone-700 backdrop-blur-sm shadow-sm">
-          🧭 ลากโหนดเพื่อจัดวาง • เลื่อนลูกกลิ้งเพื่อซูม • คลิกตัวละครเพื่อดูใบประกาศจับและประวัติ
+        <div className="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 sm:right-auto sm:bottom-3 sm:left-3 z-20 rounded-lg border border-sky-700/20 bg-white/85 px-2.5 sm:px-3 py-1.5 text-[10px] sm:text-[11px] font-medium text-stone-700 backdrop-blur-sm shadow-sm">
+          🧭 ลากโหนดเพื่อจัดวาง • ซูมเข้า-ออกได้ • คลิกตัวละครเพื่อดูประวัติ
         </div>
       </div>
     </div>

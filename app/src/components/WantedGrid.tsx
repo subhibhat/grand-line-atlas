@@ -34,12 +34,12 @@ export function WantedGrid({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1 sm:pb-0">
           <Button
             size="sm"
             variant={statusFilter === 'all' ? 'default' : 'outline'}
-            className="rounded-full"
+            className="rounded-full shrink-0"
             onClick={() => setStatusFilter('all')}
           >
             สถานะทั้งหมด ({data.characters.length})
@@ -50,7 +50,7 @@ export function WantedGrid({
                 key={key}
                 size="sm"
                 variant={statusFilter === key ? 'default' : 'outline'}
-                className="rounded-full"
+                className="rounded-full shrink-0"
                 onClick={() => setStatusFilter(key)}
               >
                 {meta.label}

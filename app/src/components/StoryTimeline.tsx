@@ -43,10 +43,10 @@ export function StoryTimeline({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-amber-950">
-            บันทึกการเดินเรือ 20 ภาค (Log Pose Timeline: East Blue → Elbaph)
+          <h2 className="text-xl sm:text-2xl font-bold text-amber-950">
+            บันทึกการเดินเรือ 20 ภาค (Log Pose Timeline)
           </h2>
-          <p className="text-sm text-muted-foreground mt-1">
+          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
             เลือกดูได้ทั้งใครขึ้นเรือ ใครเสียชีวิต และจุดเปลี่ยนสำคัญในแต่ละภาค คลิกสลับแท็บในการ์ดหรือคลิกที่การ์ดเพื่อเจาะลึกภาคนี้ได้เลย
           </p>
         </div>
@@ -92,7 +92,7 @@ export function StoryTimeline({
         </Button>
       </div>
 
-      <div className="relative flex flex-col gap-5 pl-8 before:absolute before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:rounded-full before:bg-gradient-to-b before:from-red-500 before:via-yellow-400 before:to-purple-500">
+      <div className="relative flex flex-col gap-4 sm:gap-5 pl-6 sm:pl-8 before:absolute before:left-2 sm:before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:rounded-full before:bg-gradient-to-b before:from-red-500 before:via-yellow-400 before:to-purple-500">
         {filteredStories.map((s, idx) => {
           const activeTab: CardTab =
             cardTabs[s.slug] ??
@@ -143,9 +143,9 @@ export function StoryTimeline({
             >
               <Card
                 onClick={() => onSelectArc(s)}
-                className="logbook-card relative grid grid-cols-1 md:grid-cols-[240px_1fr] gap-5 p-4 hover:border-amber-500/80 hover:shadow-md transition-all cursor-pointer"
+                className="logbook-card relative grid grid-cols-1 md:grid-cols-[240px_1fr] gap-4 sm:gap-5 p-3 sm:p-4 hover:border-amber-500/80 hover:shadow-md transition-all cursor-pointer"
               >
-                <span className="absolute -left-[29px] top-5 grid h-6 w-6 place-items-center rounded-full border-2 border-background bg-gradient-to-br from-yellow-300 to-amber-600 text-[11px] font-bold text-stone-950 shadow">
+                <span className="absolute -left-[25px] sm:-left-[29px] top-4 sm:top-5 grid h-5 w-5 sm:h-6 sm:w-6 place-items-center rounded-full border-2 border-background bg-gradient-to-br from-yellow-300 to-amber-600 text-[10px] sm:text-[11px] font-bold text-stone-950 shadow">
                   {s.order}
                 </span>
 
