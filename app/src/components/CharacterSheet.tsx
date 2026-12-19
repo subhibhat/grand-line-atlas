@@ -94,6 +94,11 @@ export function CharacterSheet({
               <div className="text-sm font-bold text-stone-900">
                 {formatBountyTh(character.bounty_num)}
               </div>
+              {character.bounty_issuer === 'cross_guild' && (
+                <span className="mt-1 inline-flex items-center rounded-full border border-red-300 bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-900">
+                  ตั้งโดย Cross Guild (ล่าทหารเรือ)
+                </span>
+              )}
             </div>
             <div className="rounded-xl border border-border bg-white/90 p-3 shadow-2xs">
               <div className="text-[11px] font-semibold text-amber-700 mb-0.5">ผลปีศาจ (Devil Fruit)</div>

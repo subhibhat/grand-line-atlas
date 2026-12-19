@@ -215,6 +215,9 @@ export function RelationshipGraph({
               </div>
               <div className="text-xs font-semibold text-amber-700">
                 {formatBountyTh(d.bounty_num)}
+                {d.bounty_issuer === 'cross_guild' && (
+                  <span className="ml-1 text-red-700">(Cross Guild)</span>
+                )}
               </div>
             </div>
           ),

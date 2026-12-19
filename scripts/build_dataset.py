@@ -642,7 +642,14 @@ def main():
         valid_slugs.add(slug)
         meta = CHAR_META.get(slug, (c["name_jp"], slug, "allies_kingdoms", "alive", "", ""))
         name_th, name_en, faction, status, role_th, summary_th = meta
-        bounty_num = parse_bounty(c.get("bounty_jp", ""))
+        bounty_jp = c.get("bounty_jp", "")
+        bounty_num = parse_bounty(bounty_jp)
+        if "クロスギルド" in bounty_jp:
+            bounty_issuer = "cross_guild"
+        elif bounty_num > 0:
+            bounty_issuer = "marine"
+        else:
+            bounty_issuer = "none"
         df_jp = c.get("devil_fruit_jp", "")
         orig_jp = c.get("origin_jp", "")
 
@@ -668,6 +675,7 @@ def main():
             "role_th": role_th,
             "summary_th": summary_th,
             "bounty_num": bounty_num,
+            "bounty_issuer": bounty_issuer,
             "devil_fruit_th": DEVIL_FRUIT_TH.get(df_jp, df_jp) if df_jp else "ไม่มี / ไม่เปิดเผย",
             "devil_fruit_type": df_type,
             "haki": merged_haki,

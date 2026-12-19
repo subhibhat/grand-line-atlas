@@ -161,6 +161,11 @@ export function WantedGrid({
                     <div className="wanted-serif text-center text-[18px] font-black tracking-wide text-[#2a1606]">
                       {formatPosterBounty(c.bounty_num)}
                     </div>
+                    {c.bounty_issuer === 'cross_guild' && (
+                      <div className="mt-0.5 text-center text-[10px] font-bold text-red-800">
+                        ค่าหัวล่าทหารเรือ (Cross Guild)
+                      </div>
+                    )}
 
                     <div className="mt-2 flex items-center justify-between gap-2">
                       <div className="flex flex-wrap gap-1">
@@ -174,8 +179,17 @@ export function WantedGrid({
                           </span>
                         ))}
                       </div>
-                      <span className="wanted-serif text-[11px] font-black tracking-[0.22em] text-[#4a3016] shrink-0">
-                        MARINE
+                      <span
+                        className={cn(
+                          'wanted-serif text-[11px] font-black tracking-[0.18em] shrink-0',
+                          c.bounty_issuer === 'cross_guild' ? 'text-red-800' : 'text-[#4a3016]'
+                        )}
+                      >
+                        {c.bounty_issuer === 'cross_guild'
+                          ? 'CROSS GUILD'
+                          : c.bounty_issuer === 'marine'
+                          ? 'MARINE'
+                          : 'OFFICIAL'}
                       </span>
                     </div>
                   </div>

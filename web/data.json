@@ -86,6 +86,7 @@
       "role_th": "กัปตัน / 4 จักรพรรดิ",
       "summary_th": "พระเอกของเรื่อง ผู้มีพลังผลนิกะ (ยาง/เทพพระอาทิตย์) เป้าหมายคือเป็นราชาโจรสลัด",
       "bounty_num": 3000000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลโกมุ โกมุ (ยาง) / ผลฮิโตะ ฮิโตะ สัตว์มายา โมเดล \"นิกะ\"",
       "devil_fruit_type": "mythical_zoan",
       "haki": [
@@ -122,6 +123,7 @@
       "role_th": "นักดาบ / มือขวา",
       "summary_th": "นักดาบ 3 ดาบ ผู้ฝันจะเป็นนักดาบอันดับหนึ่งของโลก เป็นลูกเรือคนแรกของลูฟี่",
       "bounty_num": 1111000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [
@@ -158,6 +160,7 @@
       "role_th": "ต้นหนเรือ",
       "summary_th": "ต้นหนเรืออัจฉริยะที่อ่านสภาพอากาศได้แม่นยำ ฝันจะเขียนแผนที่โลกให้สมบูรณ์",
       "bounty_num": 366000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [],
@@ -190,6 +193,7 @@
       "role_th": "พลซุ่มยิง",
       "summary_th": "นักแม่นปืนและนักประดิษฐ์ประจำเรือ ผู้ฝันจะเป็นนักรบผู้กล้าหาญแห่งท้องทะเล",
       "bounty_num": 500000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [
@@ -224,6 +228,7 @@
       "role_th": "กุ๊กประจำเรือ",
       "summary_th": "สุดยอดเชฟที่ใช้เพลงเตะต่อสู้ไม่ใช้มือ ฝันจะค้นพบทะเลออลบลู",
       "bounty_num": 1032000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [
@@ -259,6 +264,7 @@
       "role_th": "หมอประจำเรือ",
       "summary_th": "กวางเรนเดียร์ที่กินผลมนุษย์ ฝันจะเป็นหมอที่รักษาได้ทุกโรคในโลก",
       "bounty_num": 1000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลฮิโตะ ฮิโตะ (มนุษย์)",
       "devil_fruit_type": "zoan",
       "haki": [],
@@ -291,6 +297,7 @@
       "role_th": "นักโบราณคดี",
       "summary_th": "ผู้รอดชีวิตจากโอฮารา และเป็นคนเดียวในกลุ่มที่อ่านอักษรโบราณโพเนกลีฟได้",
       "bounty_num": 930000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลฮานะ ฮานะ (งอกอวัยวะ)",
       "devil_fruit_type": "paramecia",
       "haki": [
@@ -325,6 +332,7 @@
       "role_th": "ช่างต่อเรือ",
       "summary_th": "ไซบอร์กผู้สร้างเรือเทาซันด์ซันนี่ ฝันจะสร้างเรือที่แล่นไปจนสุดขอบโลก",
       "bounty_num": 394000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [],
@@ -357,6 +365,7 @@
       "role_th": "นักดนตรี",
       "summary_th": "โครงกระดูกมีชีวิตจากผลคืนชีพ มีสัญญาที่ต้องกลับไปหาปลาวาฬลาบูน",
       "bounty_num": 383000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลโยมิ โยมิ (คืนชีพ)",
       "devil_fruit_type": "paramecia",
       "haki": [],
@@ -389,6 +398,7 @@
       "role_th": "นายท้ายเรือ / อดีตเจ็ดเทพฯ",
       "summary_th": "มนุษย์เงือกอดีตเจ็ดเทพโจรสลัด ผู้เชี่ยวชาญคาราเต้มนุษย์เงือกและเป็นเสาหลักของกลุ่ม",
       "bounty_num": 1100000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [
@@ -424,6 +434,7 @@
       "role_th": "เจ้าหญิงแห่งอลาบาสตา",
       "summary_th": "เพื่อนร่วมเดินทางคนสำคัญที่กลุ่มหมวกฟางนับเป็นพวกพ้อง ปัจจุบันกำลังหลบซ่อนตัวหลังเหตุการณ์ที่แมรีจัวส์",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [],
@@ -456,6 +467,7 @@
       "role_th": "โชกุนแห่งวาโนะคุนิ",
       "summary_th": "ลูกชายของโอเด้ง เติบโตขึ้นเป็นโชกุนผู้ปกครองวาโนะคุนิและเป็นพันธมิตรของลูฟี่",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ผลปีศาจเทียม (แบบล้มเหลวของเวก้าพังค์)",
       "devil_fruit_type": "artificial",
       "haki": [
@@ -490,6 +502,7 @@
       "role_th": "ผู้พิทักษ์วาโนะคุนิ",
       "summary_th": "ลูกของไคโดที่เทิดทูนโอเด้ง และเลือกอยู่ปกป้องอาณาจักรวาโนะคุนิ",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ผลอินุ อินุ สัตว์มายา โมเดล \"โอคุจิ โนะ มาคามิ\"",
       "devil_fruit_type": "mythical_zoan",
       "haki": [
@@ -526,6 +539,7 @@
       "role_th": "ผู้นำเผ่ามิงค์",
       "summary_th": "นักรบเผ่ามิงค์จากเกาะโซที่ร่วมผจญภัยกับกลุ่มหมวกฟางในภาคโฮลเค้กและวาโนะ",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [],
@@ -558,6 +572,7 @@
       "role_th": "ปลาวาฬยักษ์",
       "summary_th": "ปลาวาฬที่รอคอยกลุ่มโจรสลัดรัมบาร์ (กลุ่มเก่าของบรู๊ค) อยู่ที่แหลมแฝดมานานกว่า 50 ปี",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [],
@@ -590,6 +605,7 @@
       "role_th": "4 จักรพรรดิ",
       "summary_th": "ผู้มอบหมวกฟางให้ลูฟี่ และเป็นแรงบันดาลใจให้ลูฟี่ออกทะเล ปัจจุบันเริ่มเคลื่อนไหวชิงวันพีซ",
       "bounty_num": 4048900000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [
@@ -626,6 +642,7 @@
       "role_th": "4 จักรพรรดิ / ผู้นำครอสกิลด์",
       "summary_th": "อดีตเด็กฝึกหัดเรือโรเจอร์ที่ดวงดีจนได้เป็น 4 จักรพรรดิ ร่วมก่อตั้ง Cross Guild กับมิฮอว์คและคร็อกโคไดล์",
       "bounty_num": 3189000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลบาระ บาระ (แยกส่วน)",
       "devil_fruit_type": "paramecia",
       "haki": [],
@@ -658,6 +675,7 @@
       "role_th": "4 จักรพรรดิ",
       "summary_th": "โจรสลัดผู้ใช้พลังผลปีศาจได้ถึง 2 ชนิด (ความมืด + สั่นสะเทือน) ศัตรูตัวฉกาจของลูฟี่",
       "bounty_num": 3996000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลกุระ กุระ (สั่นสะเทือน) & ผลยามิ ยามิ (ความมืด)",
       "devil_fruit_type": "logia",
       "haki": [
@@ -693,6 +711,7 @@
       "role_th": "อดีต 4 จักรพรรดิ",
       "summary_th": "สิ่งมีชีวิตที่แข็งแกร่งที่สุดในโลก ผู้ครองวาโนะคุนีก่อนพ่ายแพ้ให้ลูฟี่ (Gear 5)",
       "bounty_num": 4611100000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลอุโอะ อุโอะ สัตว์มายา โมเดล \"มังกรฟ้า\"",
       "devil_fruit_type": "mythical_zoan",
       "haki": [
@@ -729,6 +748,7 @@
       "role_th": "อดีต 4 จักรพรรดิ",
       "summary_th": "ราชินีแห่งท็อตโตะแลนด์ แม่ของลูกๆ นับสิบคน พ่ายแพ้ให้ลอว์และคิดที่วาโนะคุนิ",
       "bounty_num": 4388000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลโซรุ โซรุ (วิญญาณ)",
       "devil_fruit_type": "paramecia",
       "haki": [
@@ -765,6 +785,7 @@
       "role_th": "อดีต 4 จักรพรรดิ (เสียชีวิต)",
       "summary_th": "ชายที่แข็งแกร่งที่สุดในโลกยุคก่อน เสียชีวิตในสงครามมารีนฟอร์ดเพื่อช่วยเอส",
       "bounty_num": 5046000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลกุระ กุระ (สั่นสะเทือน)",
       "devil_fruit_type": "paramecia",
       "haki": [
@@ -801,6 +822,7 @@
       "role_th": "ราชาโจรสลัด (เสียชีวิต)",
       "summary_th": "ผู้พิชิตแกรนด์ไลน์และจุดชนวนยุคสมัยแห่งโจรสลัดก่อนถูกประหาร",
       "bounty_num": 5564800000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [
@@ -837,6 +859,7 @@
       "role_th": "อดีตรองกัปตันกลุ่มโรเจอร์",
       "summary_th": "ราชานรก ผู้ฝึกสอนการใช้ฮาคิทั้ง 3 รูปแบบให้ลูฟี่ในช่วง 2 ปี",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [
@@ -873,6 +896,7 @@
       "role_th": "ไดเมียวแห่งวาโนะ (เสียชีวิต)",
       "summary_th": "ซามูไรระดับตำนานที่เคยขึ้นเรือทั้งหนวดขาวและโรเจอร์เพื่อไปยังเกาะสุดท้าย",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [
@@ -909,6 +933,7 @@
       "role_th": "รองกัปตันกลุ่มผมแดง",
       "summary_th": "มือขวาของแชงค์ส ผู้มีสติปัญญาและฝีมือทัดเทียมจักรพรรดิ",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [
@@ -944,6 +969,7 @@
       "role_th": "นักร้องระดับโลก / ลูกสาวแชงค์ส",
       "summary_th": "นักร้องสาวเสียงสวรรค์จากภาค Film Red และเพื่อนสมัยเด็กของลูฟี่",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ผลอุตะ อุตะ (เสียงเพลง)",
       "devil_fruit_type": "paramecia",
       "haki": [],
@@ -976,6 +1002,7 @@
       "role_th": "กัปตันเรือที่ 2 กลุ่มหนวดดำ",
       "summary_th": "อดีตหัวหน้าผู้คุมอิมเพลล์ดาวน์ ผู้ครอบครองผลล่องหน",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ผลสุเกะ สุเกะ (ล่องหน)",
       "devil_fruit_type": "paramecia",
       "haki": [
@@ -1011,6 +1038,7 @@
       "role_th": "อดีตหัวหน้าหน่วยที่ 1 หนวดขาว",
       "summary_th": "ผู้ครอบครองผลนกฟีนิกซ์ พันธมิตรคนสำคัญที่ช่วยลูฟี่ทั้งในมารีนฟอร์ดและวาโนะ",
       "bounty_num": 1374000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลโทริ โทริ สัตว์มายา โมเดล \"นกฟีนิกซ์\"",
       "devil_fruit_type": "mythical_zoan",
       "haki": [
@@ -1046,6 +1074,7 @@
       "role_th": "พี่ชายร่วมสาบานของลูฟี่ (เสียชีวิต)",
       "summary_th": "ลูกชายแท้ๆ ของโรเจอร์และหัวหน้าหน่วยที่ 2 หนวดขาว เสียชีวิตขณะปกป้องลูฟี่",
       "bounty_num": 550000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลเมระ เมระ (ไฟ)",
       "devil_fruit_type": "logia",
       "haki": [
@@ -1082,6 +1111,7 @@
       "role_th": "แม่ทัพขนมหวานกลุ่มบิ๊กมัม",
       "summary_th": "ลูกชายคนเก่งของบิ๊กมัม ผู้มองเห็นอนาคตได้และต่อสู้กับลูฟี่อย่างสมศักดิ์ศรี",
       "bounty_num": 1057000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลโมจิ โมจิ (โมจิ)",
       "devil_fruit_type": "paramecia",
       "haki": [
@@ -1118,6 +1148,7 @@
       "role_th": "ผู้บัญชาการคณะปฏิวัติ",
       "summary_th": "พ่อแท้ๆ ของลูฟี่ และลูกชายของการ์ป อาชญากรที่รัฐบาลโลกต้องการตัวมากที่สุด",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [],
@@ -1150,6 +1181,7 @@
       "role_th": "เสนาธิการคณะปฏิวัติ (อันดับ 2)",
       "summary_th": "พี่ชายร่วมสาบานอีกคนของลูฟี่และเอส ผู้สืบทอดพลังผลไฟต่อจากเอส",
       "bounty_num": 602000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลเมระ เมระ (ไฟ)",
       "devil_fruit_type": "logia",
       "haki": [
@@ -1185,6 +1217,7 @@
       "role_th": "ผู้บัญชาการกองทัพ G",
       "summary_th": "ราชินีกระเทยและแกนนำคณะปฏิวัติ ผู้ช่วยชีวิตลูฟี่ในอิมเพลล์ดาวน์",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ผลโฮรุ โฮรุ (ฮอร์โมน)",
       "devil_fruit_type": "paramecia",
       "haki": [],
@@ -1217,6 +1250,7 @@
       "role_th": "ครูฝึกคาราเต้มนุษย์เงือก",
       "summary_th": "เจ้าหน้าที่คณะปฏิวัติที่ทำงานคู่กับซาโบ้และอดีตทาสที่ได้รับการปลดปล่อย",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [],
@@ -1249,6 +1283,7 @@
       "role_th": "ผู้ก่อตั้งคณะปฏิวัติ / อดีตเจ็ดเทพฯ",
       "summary_th": "ผู้เสียสละตัวเองเป็นไซบอร์กและปกป้องกลุ่มหมวกฟางที่ชาบอนดี้ พ่อบุญธรรมของบอนนี่",
       "bounty_num": 296000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลนิคิว นิคิว (อุ้งเท้าผลัก)",
       "devil_fruit_type": "paramecia",
       "haki": [
@@ -1283,6 +1318,7 @@
       "role_th": "วีรบุรุษกองทัพเรือ",
       "summary_th": "ปู่ของลูฟี่และพ่อของดราก้อน ล่าสุดหายสาบสูญที่เกาะฮาจิโนะสึหลังช่วยโคบี้",
       "bounty_num": 3000000000,
+      "bounty_issuer": "cross_guild",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [
@@ -1319,6 +1355,7 @@
       "role_th": "อดีตจอมพลเรือ",
       "summary_th": "อดีตผู้นำสูงสุดของกองทัพเรือ ปัจจุบันทำหน้าที่ผู้ตรวจการ",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ผลฮิโตะ ฮิโตะ สัตว์มายา โมเดล \"พระพุทธรูปทองคำ\"",
       "devil_fruit_type": "mythical_zoan",
       "haki": [
@@ -1355,6 +1392,7 @@
       "role_th": "จอมพลกองทัพเรือคนปัจจุบัน",
       "summary_th": "ผู้ยึดมั่นในความยุติธรรมแบบเด็ดขาด และเป็นผู้สังหารเอสในสงครามมารีนฟอร์ด",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ผลมากุ มากุ (แม็กมา)",
       "devil_fruit_type": "logia",
       "haki": [
@@ -1390,6 +1428,7 @@
       "role_th": "พลเรือเอก",
       "summary_th": "ผู้ใช้พลังผลแสง ผู้ปฏิบัติหน้าที่ในเหตุการณ์เอ็กเฮดด้วยความขัดแย้งในใจ",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ผลปิกะ ปิกะ (แสง)",
       "devil_fruit_type": "logia",
       "haki": [
@@ -1425,6 +1464,7 @@
       "role_th": "อดีตพลเรือเอก (เข้ากลุ่มหนวดดำ)",
       "summary_th": "อดีตพลเรือเอกผู้ใช้พลังน้ำแข็ง แยกทางกับกองทัพเรือหลังแพ้ซาคาสุกิและไปอยู่กับหนวดดำ",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ผลฮิเอะ ฮิเอะ (น้ำแข็ง)",
       "devil_fruit_type": "logia",
       "haki": [
@@ -1460,6 +1500,7 @@
       "role_th": "พลเรือเอก",
       "summary_th": "พลเอกตาบอดผู้ใช้พลังแรงโน้มถ่วง ผู้ผลักดันให้ยกเลิกระบบเจ็ดเทพโจรสลัด",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ผลซุชิ ซุชิ (แรงโน้มถ่วง)",
       "devil_fruit_type": "paramecia",
       "haki": [
@@ -1495,6 +1536,7 @@
       "role_th": "พลเรือเอก",
       "summary_th": "พลเอกผู้ใช้พลังป่าไม้ ผู้ภักดีต่อระบบชนชั้นของรัฐบาลโลก",
       "bounty_num": 3000000000,
+      "bounty_issuer": "cross_guild",
       "devil_fruit_th": "ผลโมริ โมริ (ป่าไม้)",
       "devil_fruit_type": "logia",
       "haki": [
@@ -1532,6 +1574,7 @@
       "role_th": "นาวาเอก / หน่วย SWORD",
       "summary_th": "เด็กหนุ่มที่ลูฟี่ช่วยไว้ในตอนแรกของเรื่อง เติบโตเป็นดาวรุ่งแห่งกองทัพเรือ",
       "bounty_num": 500000000,
+      "bounty_issuer": "cross_guild",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [
@@ -1567,6 +1610,7 @@
       "role_th": "พลเรือโท",
       "summary_th": "นายทหารเรือที่ไล่ล่าลูฟี่มาตั้งแต่โล้กทาวน์",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ผลโมคุ โมคุ (ควัน)",
       "devil_fruit_type": "logia",
       "haki": [
@@ -1602,6 +1646,7 @@
       "role_th": "นาวาเอก",
       "summary_th": "นักดาบหญิงแห่งกองทัพเรือ ผู้ช่วยคนสนิทของสโมคเกอร์",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [
@@ -1637,6 +1682,7 @@
       "role_th": "ราชาลึกลับผู้ปกครองโลก",
       "summary_th": "ตัวตนลึกลับที่นั่งบนบัลลังก์ว่างเปล่าเหนือห้าผู้เฒ่า เป็นบอสใหญ่ตัวจริงของรัฐบาลโลก",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [],
@@ -1669,6 +1715,7 @@
       "role_th": "อดีต 1 ใน 5 ผู้เฒ่า (เสียชีวิต)",
       "summary_th": "ผู้ดูแลด้านวิทยาศาสตร์และการป้องกันประเทศ ผู้มีบทบาทหลักในภาคเอ็กเฮด",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [],
@@ -1701,6 +1748,7 @@
       "role_th": "1 ใน 5 ผู้เฒ่าคนใหม่",
       "summary_th": "อดีตผู้บัญชาการสูงสุดของภาคีอัศวินเทพ เลื่อนขั้นขึ้นมาแทนแซทเทิร์น",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [],
@@ -1733,6 +1781,7 @@
       "role_th": "ผู้บัญชาการภาคีอัศวินเทพ",
       "summary_th": "ผู้บัญชาการภาคีอัศวินเทพที่มีใบหน้าคล้ายแชงค์ส ปรากฏตัวในภาคเอลบัฟ",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [],
@@ -1765,6 +1814,7 @@
       "role_th": "สายลับ CP0",
       "summary_th": "สุดยอดสายลับแห่งรัฐบาลโลก ศัตรูเก่าจากเอนิเอสล็อบบี้ที่กลับมาปะทะลูฟี่อีกครั้ง",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ผลเนโกะ เนโกะ โมเดล \"เสือดาว\"",
       "devil_fruit_type": "zoan",
       "haki": [
@@ -1800,6 +1850,7 @@
       "role_th": "นักวิทยาศาสตร์อัจฉริยะ",
       "summary_th": "ผู้ล่วงรู้ความลับของร้อยปีที่ว่างเปล่าและสร้างเทคโนโลยีล้ำหน้าให้รัฐบาลโลก",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ผลโนมิ โนมิ (สมองขยายความจำไม่จำกัด)",
       "devil_fruit_type": "paramecia",
       "haki": [],
@@ -1832,6 +1883,7 @@
       "role_th": "กัปตันกลุ่มฮาร์ท / ยุคเลวร้ายที่สุด",
       "summary_th": "พันธมิตรสำคัญของลูฟี่ตั้งแต่พังค์ฮาซาร์ดจนถึงวาโนะคุนิ ผู้ใช้พลังผลผ่าตัด",
       "bounty_num": 3000000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลโอเปะ โอเปะ (ผ่าตัด)",
       "devil_fruit_type": "paramecia",
       "haki": [
@@ -1867,6 +1919,7 @@
       "role_th": "กัปตันกลุ่มคิด / ยุคเลวร้ายที่สุด",
       "summary_th": "คู่แข่งของลูฟี่และลอว์ที่ร่วมโค่นบิ๊กมัม แต่พ่ายแพ้ให้กลุ่มผมแดงที่เอลบัฟ",
       "bounty_num": 3000000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลจิกิ จิกิ (แม่เหล็ก)",
       "devil_fruit_type": "paramecia",
       "haki": [
@@ -1903,6 +1956,7 @@
       "role_th": "กัปตันกลุ่มบอนนี่ / ลูกสาวคุมะ",
       "summary_th": "หญิงสาวผู้ใช้พลังปรับเปลี่ยนอายุ เดินทางเพื่อตามหาความจริงของพ่อ (คุมะ)",
       "bounty_num": 320000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลโทชิ โทชิ (ควบคุมอายุ)",
       "devil_fruit_type": "paramecia",
       "haki": [],
@@ -1935,6 +1989,7 @@
       "role_th": "นักดาบอันดับ 1 ของโลก / ครอสกิลด์",
       "summary_th": "เป้าหมายสูงสุดของโซโล และเป็นแกนนำตัวจริงด้านกำลังรบของกลุ่ม Cross Guild",
       "bounty_num": 3590000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [
@@ -1970,6 +2025,7 @@
       "role_th": "จักรพรรดินีโจรสลัด",
       "summary_th": "ผู้นำเผ่าคุจาแห่งอเมซอนลิลลี่ ผู้หลงรักและคอยช่วยเหลือลูฟี่",
       "bounty_num": 1659000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลเมโร เมโร (หลงใหลกลายเป็นหิน)",
       "devil_fruit_type": "paramecia",
       "haki": [
@@ -2006,6 +2062,7 @@
       "role_th": "อดีตเจ็ดเทพฯ / ครอสกิลด์",
       "summary_th": "บอสใหญ่ภาคอลาบาสตา ปัจจุบันร่วมก่อตั้ง Cross Guild เพื่อล่าค่าหัวทหารเรือ",
       "bounty_num": 1965000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลสุนะ สุนะ (ทราย)",
       "devil_fruit_type": "logia",
       "haki": [],
@@ -2038,6 +2095,7 @@
       "role_th": "อดีตเจ็ดเทพฯ (ถูกขังอิมเพลล์ดาวน์)",
       "summary_th": "อดีตเผ่ามังกรฟ้าและผู้ปกครองเดรสโรซ่า ปัจจุบันถูกจองจำอยู่ในคุกนรก",
       "bounty_num": 340000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลอิโตะ อิโตะ (ด้าย)",
       "devil_fruit_type": "paramecia",
       "haki": [
@@ -2074,6 +2132,7 @@
       "role_th": "อดีตเจ็ดเทพฯ",
       "summary_th": "บอสภาคทริลเลอร์บาร์ค ผู้ใช้พลังควบคุมเงา",
       "bounty_num": 320000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ผลคาเงะ คาเงะ (เงา)",
       "devil_fruit_type": "paramecia",
       "haki": [],
@@ -2106,6 +2165,7 @@
       "role_th": "อดีตเทพแห่งสกายเปีย",
       "summary_th": "ผู้ใช้พลังสายฟ้าที่พ่ายแพ้ให้ลูฟี่ (ยาง) และเดินทางไปยังดวงจันทร์",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ผลโกโร โกโร (สายฟ้า)",
       "devil_fruit_type": "logia",
       "haki": [
@@ -2140,6 +2200,7 @@
       "role_th": "เจ้าชายต้องคำสาปแห่งเอลบัฟ",
       "summary_th": "เจ้าชายยักษ์แห่งเอลบัฟที่ถูกผนึกไว้ และเป็นกุญแจสำคัญในภาคเอลบัฟ",
       "bounty_num": 2600000000,
+      "bounty_issuer": "marine",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [],
@@ -2172,6 +2233,7 @@
       "role_th": "อดีตกษัตริย์แห่งเอลบัฟ (เสียชีวิต)",
       "summary_th": "กษัตริย์ผู้ยิ่งใหญ่ในอดีตของเอลบัฟ พ่อของโลกิที่มีบทบาทในปริศนาประวัติศาสตร์เอลบัฟ",
       "bounty_num": 0,
+      "bounty_issuer": "none",
       "devil_fruit_th": "ไม่มี / ไม่เปิดเผย",
       "devil_fruit_type": "none",
       "haki": [],

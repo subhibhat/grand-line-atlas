@@ -10,6 +10,7 @@ export type FactionId =
 export type CharacterStatus = 'alive' | 'deceased' | 'missing' | 'unknown'
 export type RelType = 'crew' | 'family' | 'ally' | 'rival' | 'gov'
 export type HakiType = 'conqueror' | 'armament' | 'observation'
+export type BountyIssuer = 'marine' | 'cross_guild' | 'none'
 export type DevilFruitType =
   | 'paramecia'
   | 'zoan'
@@ -39,6 +40,7 @@ export interface Character {
   role_th: string
   summary_th: string
   bounty_num: number
+  bounty_issuer: BountyIssuer
   bounty_jp: string
   devil_fruit_th: string
   devil_fruit_type: DevilFruitType
