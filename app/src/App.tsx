@@ -216,75 +216,76 @@ export function App() {
 
         {/* Deep Sea Navy Editorial Header */}
         <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0b1b2a]/95 text-white backdrop-blur-md shadow-md">
-          <div className="mx-auto max-w-[1280px] px-4 sm:px-6 py-3 md:py-0 md:h-16 flex flex-col md:flex-row md:items-center md:justify-between gap-3 md:gap-4">
+          <div className="mx-auto max-w-[1280px] px-3 sm:px-6 py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5 lg:gap-4">
             {/* Brand Home Link */}
-            <div className="flex items-center justify-between gap-3 shrink-0">
-              <a
-                href="/"
-                aria-label="กลับหน้าหลัก Grand Line Atlas"
-                onClick={(e) => {
-                  e.preventDefault()
-                  setTab('graph')
-                  setBookmarksOnly(false)
-                  setQuery('')
-                  closeSheets()
-                  window.scrollTo({ top: 0, behavior: 'smooth' })
-                }}
-                className="group flex items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#ffdfa0]"
-              >
-                <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#12273c] border border-[#ab782e]/50 text-[#ffdfa0] transition-transform group-hover:scale-105 group-hover:border-[#ffdfa0]">
-                  <Compass className="h-5 w-5" />
+            <a
+              href="/"
+              aria-label="กลับหน้าหลัก Grand Line Atlas"
+              onClick={(e) => {
+                e.preventDefault()
+                setTab('graph')
+                setBookmarksOnly(false)
+                setQuery('')
+                closeSheets()
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }}
+              className="group flex items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[#ffdfa0] shrink-0"
+            >
+              <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#12273c] border border-[#ab782e]/50 text-[#ffdfa0] transition-transform group-hover:scale-105 group-hover:border-[#ffdfa0]">
+                <Compass className="h-5 w-5" />
+              </span>
+              <div>
+                <h1 className="font-pirate text-xl sm:text-2xl tracking-wide text-[#ffdfa0] leading-none group-hover:text-white transition-colors">
+                  Grand Line Atlas
+                </h1>
+                <span className="text-[10px] tracking-wider text-slate-300 uppercase">
+                  One Piece Explorer
                 </span>
-                <div>
-                  <h1 className="font-pirate text-xl sm:text-2xl tracking-wide text-[#ffdfa0] leading-none group-hover:text-white transition-colors">
-                    Grand Line Atlas
-                  </h1>
-                  <span className="text-[10px] tracking-wider text-slate-300 uppercase">
-                    One Piece Explorer
-                  </span>
-                </div>
-              </a>
+              </div>
+            </a>
 
-              {/* Mobile Bookmark Pill */}
-              <button
-                type="button"
-                onClick={() => {
-                  setBookmarksOnly((b) => !b)
-                  if (tab === 'graph') setTab('timeline')
-                }}
-                aria-pressed={bookmarksOnly}
-                className={cn(
-                  'md:hidden inline-flex h-9 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold cursor-pointer',
-                  bookmarksOnly
-                    ? 'border-[#a33826] bg-[#a33826] text-white'
-                    : 'border-white/15 bg-[#12273c] text-slate-200'
-                )}
-              >
-                <Bookmark className="h-3.5 w-3.5" />
-                <span>{bookmarks.size}</span>
-              </button>
-            </div>
+            {/* Mobile/Tablet Bookmark Pill (shown < lg) */}
+            <button
+              type="button"
+              onClick={() => {
+                setBookmarksOnly((b) => !b)
+                if (tab === 'graph') setTab('timeline')
+              }}
+              aria-pressed={bookmarksOnly}
+              className={cn(
+                'lg:hidden inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold cursor-pointer shrink-0',
+                bookmarksOnly
+                  ? 'border-[#a33826] bg-[#a33826] text-white'
+                  : 'border-white/15 bg-[#12273c] text-slate-200'
+              )}
+            >
+              <Bookmark className="h-3.5 w-3.5" />
+              <span>บุ๊กมาร์ก</span>
+              <span className="rounded-full bg-[#ffdfa0] px-1.5 text-[10px] font-bold text-[#0b1b2a]">
+                {bookmarks.size}
+              </span>
+            </button>
 
-            {/* Center Navigation */}
-            <Tabs value={tab} onValueChange={setTab} className="w-full md:w-auto flex justify-center">
-              <TabsList className="w-full md:w-auto grid grid-cols-3 md:inline-flex">
-                <TabsTrigger value="graph" className="px-2 sm:px-3.5 text-[11px] sm:text-sm">
+            {/* Center Navigation (full row below < lg, centered inline >= lg) */}
+            <Tabs value={tab} onValueChange={setTab} className="w-full lg:w-auto order-3 lg:order-2 flex justify-center">
+              <TabsList className="w-full lg:w-auto grid grid-cols-3 lg:inline-flex">
+                <TabsTrigger value="graph" className="px-2 sm:px-3">
                   <Compass className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">ความสัมพันธ์</span>
                 </TabsTrigger>
-                <TabsTrigger value="timeline" className="px-2 sm:px-3.5 text-[11px] sm:text-sm">
+                <TabsTrigger value="timeline" className="px-2 sm:px-3">
                   <ScrollText className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">ไทม์ไลน์ 20 ภาค</span>
                 </TabsTrigger>
-                <TabsTrigger value="characters" className="px-2 sm:px-3.5 text-[11px] sm:text-sm">
+                <TabsTrigger value="characters" className="px-2 sm:px-3">
                   <Skull className="h-3.5 w-3.5 shrink-0" />
                   <span className="truncate">ใบประกาศจับ</span>
                 </TabsTrigger>
               </TabsList>
             </Tabs>
 
-            {/* Right: Bookmark Toggle + Search Combobox */}
-            <div className="flex items-center gap-2 w-full md:w-auto shrink-0">
+            {/* Right: Bookmark Toggle (lg+) + Search Combobox */}
+            <div className="flex items-center gap-2 w-full sm:w-auto lg:w-auto order-2 lg:order-3 shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -293,7 +294,7 @@ export function App() {
                 }}
                 aria-pressed={bookmarksOnly}
                 className={cn(
-                  'hidden md:inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer shrink-0',
+                  'hidden lg:inline-flex h-9 items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold transition-colors cursor-pointer shrink-0',
                   bookmarksOnly
                     ? 'border-[#a33826] bg-[#a33826] text-white'
                     : 'border-white/15 bg-[#12273c] text-slate-200 hover:border-[#ffdfa0]/50'
@@ -308,7 +309,7 @@ export function App() {
                 )}
               </button>
 
-              <div className="relative w-full md:w-56 lg:w-64">
+              <div className="relative w-full sm:w-56 lg:w-52 xl:w-64">
                 <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
                   ref={searchRef}

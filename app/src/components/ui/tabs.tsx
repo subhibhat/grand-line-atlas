@@ -102,7 +102,7 @@ export function TabsTrigger({
       whileTap={{ scale: 0.97 }}
       onClick={() => ctx?.onValueChange(value)}
       className={cn(
-        'relative inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-3.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#ffdfa0]',
+        'relative inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 sm:px-3 text-xs sm:text-[13px] font-medium transition-colors cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#ffdfa0]',
         active ? 'text-[#0b1b2a] font-bold' : 'text-slate-300 hover:text-white',
         className
       )}
