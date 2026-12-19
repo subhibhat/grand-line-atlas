@@ -52,14 +52,16 @@ export function CharacterSheet({
           className="space-y-5 pt-1"
         >
           <div className="flex items-center gap-4">
-            <motion.img
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 24 }}
-              src={character.image_url}
-              alt={character.name_th}
-              className="h-24 w-24 rounded-2xl border-2 border-amber-500 object-cover bg-amber-50 shrink-0 shadow-md"
-            />
+            <div className="h-24 w-24 rounded-2xl border-2 border-amber-500 bg-gradient-to-b from-[#f5e7c8] to-[#ebd4a6] overflow-hidden shrink-0 shadow-sm">
+              <motion.img
+                initial={{ scale: 0.9, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+                src={character.face_url || character.image_url}
+                alt={character.name_th}
+                className="h-full w-full object-cover object-top mix-blend-multiply"
+              />
+            </div>
             <div className="space-y-1.5">
               <h2 id="char-sheet-title" className="text-xl font-bold text-stone-900 leading-tight">{character.name_th}</h2>
               <div className="text-xs text-stone-500">{character.name_en}</div>

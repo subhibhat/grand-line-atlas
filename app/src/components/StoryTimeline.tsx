@@ -145,17 +145,8 @@ export function StoryTimeline({
                       onSelectArc(s)
                     }
                   }}
-                  className="logbook-card grid grid-cols-1 md:grid-cols-[230px_1fr] gap-4 sm:gap-5 p-4 sm:p-5 hover:border-amber-500/80 hover:shadow-md transition-all cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-ring"
+                  className="logbook-card flex flex-col justify-between gap-3.5 p-4 sm:p-5 hover:border-amber-500/80 hover:shadow-md transition-all cursor-pointer outline-none focus-visible:ring-4 focus-visible:ring-ring"
                 >
-                  <div className="overflow-hidden rounded-xl border border-amber-700/25 bg-amber-50 self-start">
-                    <img
-                      src={s.image_url}
-                      alt={s.title_th}
-                      loading="lazy"
-                      className="h-44 md:h-40 w-full object-cover transition-transform duration-300 hover:scale-105"
-                    />
-                  </div>
-
                   <div className="flex flex-col justify-between gap-3 min-w-0">
                     <div>
                       <div className="mb-1.5 flex flex-wrap items-center gap-2">

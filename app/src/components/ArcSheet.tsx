@@ -61,11 +61,13 @@ export function ArcSheet({
           transition={{ duration: 0.2 }}
           className="space-y-5 pt-1"
         >
-          <img
-            src={arc.image_url}
-            alt={arc.title_th}
-            className="h-44 w-full rounded-xl border border-primary/40 object-cover bg-slate-950"
-          />
+          <div className="rounded-xl border border-amber-700/25 bg-gradient-to-b from-[#f7ebd1] to-[#ebd6ab] overflow-hidden">
+            <img
+              src={arc.image_url}
+              alt={arc.title_th}
+              className="h-44 w-full object-cover mix-blend-multiply"
+            />
+          </div>
 
           <div>
             <Badge className="mb-2">{arc.saga_th}</Badge>

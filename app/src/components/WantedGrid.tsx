@@ -129,12 +129,12 @@ export function WantedGrid({
                       WANTED
                     </div>
 
-                    <div className="relative mt-2.5 h-48 w-full overflow-hidden rounded-lg border-[3px] border-[#4a3016] bg-[#24170b] shadow-inner">
+                    <div className="relative mt-2.5 h-44 w-full overflow-hidden rounded-lg border-[2.5px] border-[#5c3d1e] bg-gradient-to-b from-[#efe0c0] to-[#e4cc9e] shadow-inner">
                       <img
-                        src={c.image_url}
+                        src={c.face_url || c.image_url}
                         alt={c.name_th}
                         loading="lazy"
-                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        className="h-full w-full object-cover object-top mix-blend-multiply sepia-[0.14] contrast-[1.04] transition-transform duration-300 group-hover:scale-105"
                       />
                       <span
                         className={cn(
