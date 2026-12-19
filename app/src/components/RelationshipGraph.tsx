@@ -329,7 +329,7 @@ export function RelationshipGraph({
           </Button>
         }
       >
-        <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+        <div className="flex flex-wrap gap-1.5">
           <FilterChip active={activeFaction === 'all'} onClick={() => setActiveFaction('all')}>
             ทั้งหมด ({data.characters.length})
           </FilterChip>

@@ -55,7 +55,7 @@ export function StoryTimeline({
           </Badge>
         }
       >
-        <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+        <div className="flex flex-wrap gap-1.5">
           <FilterChip active={filter === 'all'} onClick={() => setFilter('all')}>
             ทั้งหมด ({data.stories.length} ภาค)
           </FilterChip>

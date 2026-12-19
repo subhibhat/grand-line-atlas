@@ -66,7 +66,7 @@ export function WantedGrid({
           </>
         }
       >
-        <div className="flex flex-nowrap sm:flex-wrap gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+        <div className="flex flex-wrap gap-1.5">
           <FilterChip active={statusFilter === 'all'} onClick={() => setStatusFilter('all')}>
             สถานะทั้งหมด ({data.characters.length})
           </FilterChip>

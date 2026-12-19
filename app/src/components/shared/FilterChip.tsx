@@ -16,7 +16,7 @@ export function FilterChip({
       type="button"
       aria-pressed={active}
       className={cn(
-        'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
+        'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-all cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring',
         active
           ? 'border-amber-600 bg-primary text-primary-foreground shadow-xs'
           : 'border-border bg-white text-stone-700 hover:border-amber-500/60 hover:bg-amber-50',
