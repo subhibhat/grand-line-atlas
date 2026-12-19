@@ -79,15 +79,19 @@ def parse_character(slug: str) -> dict:
     h1 = re.search(r"<h1[^>]*>(.*?)</h1>", raw, re.S)
     name_jp = clean_text(h1.group(1)) if h1 else slug
 
-    # og:image and main character image
+    # og:image is always the canonical character portrait/thumbnail
     og_img = re.search(
         r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)["\']', raw
     )
     img_url = og_img.group(1) if og_img else ""
-    main_img = re.search(
-        r'<img[^>]+src=["\'](/o/assets/images/anime/character/data/[^"\']+)["\']', raw
-    )
-    portrait_url = f"https://one-piece.com{main_img.group(1)}" if main_img else img_url
+
+    # Only use /data/<slug>/img.jpg if it actually belongs to this character (not related carousel)
+    portrait_url = ""
+    for m in re.finditer(r'<img[^>]+src=["\'](/o/assets/images/anime/character/data/[^"\']+)["\']', raw):
+        cand = m.group(1)
+        if f"/{slug.lower()}/" in cand.lower() or slug.lower() in cand.lower().split("/")[-1]:
+            portrait_url = f"https://one-piece.com{cand}"
+            break
 
     # Extract profile <dt>/<dd> pairs strictly from the main profile container
     fields = {}

@@ -138,7 +138,7 @@ export function StoryTimeline({
               viewport={{ once: true, amount: 0.12 }}
               transition={{ duration: 0.28, delay: Math.min(idx * 0.025, 0.18) }}
             >
-              <Card className="relative grid grid-cols-1 md:grid-cols-[240px_1fr] gap-5 p-4 bg-gradient-to-br from-[#0f2240]/95 to-[#091529]/95 hover:border-primary/60 transition-colors">
+              <Card className="logbook-card relative grid grid-cols-1 md:grid-cols-[240px_1fr] gap-5 p-4 hover:border-primary/70 transition-colors">
                 <span className="absolute -left-[29px] top-5 grid h-6 w-6 place-items-center rounded-full border-2 border-background bg-gradient-to-br from-yellow-300 to-amber-600 text-[11px] font-bold text-stone-950 shadow">
                   {s.order}
                 </span>

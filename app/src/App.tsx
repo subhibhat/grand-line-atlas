@@ -60,7 +60,7 @@ export function App() {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 border-b-2 border-primary/40 bg-[#06101f]/92 backdrop-blur-md shadow-xl">
+      <header className="sticky top-0 z-40 border-b-2 border-primary/50 bg-[#16100b]/95 backdrop-blur-md shadow-xl">
         <div className="mx-auto flex max-w-[1520px] flex-wrap items-center justify-between gap-3 px-5 py-3">
           <div className="flex items-center gap-3">
             <motion.div

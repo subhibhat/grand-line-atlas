@@ -1,25 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #06101f;
-  --color-foreground: #f8fafc;
-  --color-card: #0c1b33;
-  --color-card-foreground: #f8fafc;
-  --color-popover: #0e203d;
-  --color-popover-foreground: #f8fafc;
-  --color-primary: #eab308;
-  --color-primary-foreground: #1c1004;
-  --color-secondary: #15294a;
-  --color-secondary-foreground: #e2e8f0;
-  --color-muted: #11223e;
-  --color-muted-foreground: #94a3b8;
-  --color-accent: #1a3158;
-  --color-accent-foreground: #fef08a;
-  --color-destructive: #dc2626;
+  /* Full One Piece Palette: Grand Line Ocean + Dark Oak Wood + Treasure Gold + Straw Hat Crimson */
+  --color-background: #0d1620;
+  --color-foreground: #fdf6e3;
+  --color-card: #1c1510;
+  --color-card-foreground: #fdf6e3;
+  --color-popover: #221912;
+  --color-popover-foreground: #fdf6e3;
+  --color-primary: #f5b82e;
+  --color-primary-foreground: #231405;
+  --color-secondary: #2b2016;
+  --color-secondary-foreground: #f5e6c4;
+  --color-muted: #241b13;
+  --color-muted-foreground: #c4b08f;
+  --color-accent: #362719;
+  --color-accent-foreground: #fde68a;
+  --color-destructive: #c81e1e;
   --color-destructive-foreground: #ffffff;
-  --color-border: rgba(234, 179, 8, 0.24);
-  --color-input: rgba(234, 179, 8, 0.28);
-  --color-ring: #eab308;
+  --color-border: rgba(212, 160, 36, 0.34);
+  --color-input: rgba(212, 160, 36, 0.38);
+  --color-ring: #f5b82e;
 }
 
 @layer base {
@@ -28,25 +29,33 @@
     color: var(--color-foreground);
     font-family: "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     background-image:
-      radial-gradient(circle at 85% 8%, rgba(234, 179, 8, 0.08) 0%, transparent 38%),
-      radial-gradient(circle at 12% 85%, rgba(220, 38, 38, 0.07) 0%, transparent 42%),
-      linear-gradient(180deg, #081529 0%, #050c18 100%);
+      radial-gradient(circle at 82% 8%, rgba(245, 184, 46, 0.11) 0%, transparent 40%),
+      radial-gradient(circle at 12% 82%, rgba(200, 30, 30, 0.09) 0%, transparent 45%),
+      linear-gradient(180deg, #101d2b 0%, #0a121c 100%);
     min-height: 100vh;
   }
 }
 
+/* Grand Line Antique Sea Chart */
 .sea-chart-bg {
-  background-color: #07152b;
+  background-color: #10202e;
   background-image:
-    linear-gradient(rgba(212, 160, 36, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(212, 160, 36, 0.06) 1px, transparent 1px),
-    radial-gradient(circle at center, #0e2444 0%, #050f20 85%);
-  background-size: 48px 48px, 48px 48px, 100% 100%;
+    linear-gradient(rgba(212, 160, 36, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 160, 36, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at center, #183044 0%, #0b1622 85%);
+  background-size: 52px 52px, 52px 52px, 100% 100%;
 }
 
+/* Pirate Logbook Wood Card */
+.logbook-card {
+  background: linear-gradient(145deg, rgba(35, 25, 17, 0.96) 0%, rgba(22, 16, 11, 0.98) 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(245, 184, 46, 0.12);
+}
+
+/* Wanted Poster Parchment */
 .wanted-poster {
-  background: linear-gradient(165deg, #f6ead0 0%, #e7d3a6 100%);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 0 26px rgba(139, 90, 43, 0.18);
+  background: linear-gradient(165deg, #f6ead0 0%, #e4cca0 100%);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), inset 0 0 28px rgba(139, 90, 43, 0.22);
 }
 
 .wanted-serif {

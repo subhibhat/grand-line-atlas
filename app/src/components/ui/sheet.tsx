@@ -57,7 +57,7 @@ export function SheetContent({
       exit={{ x: '100%', opacity: 0.5 }}
       transition={{ type: 'spring', stiffness: 360, damping: 34 }}
       className={cn(
-        'fixed inset-y-0 right-0 z-50 w-full max-w-[480px] border-l-2 border-primary/40 bg-gradient-to-b from-[#0b192e] to-[#06101f] p-6 shadow-2xl overflow-y-auto',
+        'fixed inset-y-0 right-0 z-50 w-full max-w-[480px] border-l-2 border-primary/50 bg-gradient-to-b from-[#211811] to-[#130e0a] p-6 shadow-2xl overflow-y-auto',
         className
       )}
     >
